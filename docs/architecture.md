@@ -74,6 +74,25 @@ The browser is where the application runs and where user-created projects are pr
 
 These are working recommendations, not dependencies already installed. Before implementation, check licenses, maintenance, browser behavior, and network activity. Confirm hosting terms and organizational policies before deployment. Test GEDCOM libraries only when planning Phase 2.
 
+### 3.1 Phase 1 dependency assessment
+
+The checked dependency versions in `apps/wevshistory/package-lock.json` are:
+
+| Dependency | Version | License | Assessment |
+|---|---:|---|---|
+| `idb` | 8.0.4 | ISC | Use for Promise-based IndexedDB access. It targets modern Chrome, Edge, Firefox, Safari, and engines derived from them; Internet Explorer is unsupported. |
+| Papa Parse | 5.7.1 | MIT | Use for browser-side CSV parsing and serialization. Verify Polish characters, separators, quotes, line breaks, and export encoding in the import/export tests. |
+| jsPDF | 4.2.1 | MIT | Use for browser-generated PDF downloads. Optional rendering integrations remain optional and must be tested only if the implementation uses them. |
+
+The dependencies are expected to execute in the browser and do not require a backend. `idb` only wraps browser storage; Papa Parse processes local file contents; jsPDF creates a local document. The app must still verify browser behavior and network activity in the manual quality checks:
+
+- support the current stable versions of Chrome, Edge, Firefox, and Safari;
+- treat unavailable or blocked IndexedDB as a save/read error and never report successful persistence when the transaction failed;
+- explain that browser storage may be unavailable in private mode or evicted by browser policy;
+- keep CSV/JSON import and PDF/PNG/CSV/JSON export local to the user's browser;
+- re-check jsPDF bundle size and optional dependencies before PDF work is considered complete;
+- do not install or evaluate GEDCOM parser packages in Phase 1. GEDCOM prototype work belongs to task 5.2.
+
 ## 4. Application layers
 
 ```mermaid
@@ -167,6 +186,29 @@ Exports are created as browser downloads. The app should not upload the exported
 
 Phase 1 CSV/JSON files should contain project metadata, tracks, point events, date ranges, and source citations. Rich media is not required for the comparison MVP; if media is added later, clearly distinguish a data export from a complete media backup.
 
+#### 5.4.1 Versioned data format
+
+The canonical JSON format version is `1`. A JSON export must contain `dataFormat: 1` and a `project` object whose `schemaVersion` is `1`. Project fields use stable IDs, ISO-like date strings, and independent date precision values:
+
+- project: `id`, `title`, optional `description`, `createdAt`, `updatedAt`, and `tracks`;
+- track: `id`, `title`, optional `description` and `subjectType`, `sortOrder`, and `events`;
+- event: `id`, `trackId`, `title`, optional `description` and `category`, `sources`, `startDate`, `startDatePrecision`, and optional `endDate`/`endDatePrecision`;
+- precision: `year`, `month`, or `day`;
+- sources: each source contains `citation` and optional `url` and `license`.
+
+The CSV format is also version `1`. The ordered headers are declared by `CSV_COLUMNS` in `src/types/dataSchema.ts`. One row represents one event source. An event with no source has one row with an empty source fields; an event with multiple sources has multiple rows. Project and track fields repeat on every row. Blank optional fields are represented as empty CSV cells, never as an invented date or text.
+
+Backward compatibility rules:
+
+- the importer accepts only schema/data-format versions it can interpret safely;
+- unknown future major versions are rejected with a clear version error;
+- missing optional fields such as descriptions, categories, subject types, source URLs/licenses, and event end fields remain unset;
+- legacy records may omit `endDate` and `endDatePrecision`; they must never gain an invented end date;
+- required IDs are assigned by the importer only when importing an older file that intentionally has no IDs; the file preview must identify this change;
+- unknown fields are ignored and retained nowhere, rather than silently interpreted;
+- imports are previewed and applied only after user confirmation; failed or cancelled imports leave existing projects unchanged;
+- exported files remain self-describing and include the format version even if all optional fields are blank.
+
 ### 5.5 GEDCOM import
 
 **Phase 2 only:** GEDCOM import reads a `.ged` file selected from the user's device and adds selected family-history events as a track that can be compared with other tracks. Parsing and conversion should happen in the browser. GEDCOM is not a Phase 1 dependency or release requirement.
@@ -239,6 +281,17 @@ flowchart LR
 ```
 
 The correction JSON should include only the dataset ID and version, event ID, proposed field changes, a short reason, and source references. It must not include the user's full project, unrelated tracks, or personal data. Show the complete file contents before export; do not send it to a server automatically. The user manually sends the downloaded file through a designated administrator contact channel.
+
+#### 5.6.1 Manual showcase maintainer process
+
+1. Preserve the submitted correction proposal and its event/dataset IDs.
+2. A human maintainer verifies each claim against the cited sources and records the review date and reviewer.
+3. Rejected proposals remain unchanged in the public dataset and receive no automatic feedback channel.
+4. Accepted proposals update only the versioned static showcase JSON, with a new dataset or collection version and updated review date.
+5. The maintainer runs the MVP tests and builds the app, then publishes the static files as a normal release.
+6. Opening or copying a showcase must never mutate the published collection or existing local copies.
+
+AI-assisted editorial drafting is optional and is never the factual source. It may only help draft prose after sources are supplied, and a human reviewer must approve the claims before publication.
 
 Example shape:
 

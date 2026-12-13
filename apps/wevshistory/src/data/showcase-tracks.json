@@ -1,0 +1,68 @@
+{
+  "datasetVersion": "poland-north-cities-1",
+  "reviewDate": "2026-12-13",
+  "topic": "North Polish urban charters",
+  "period": "1260-1300",
+  "scope": "A focused comparison of Gdansk and Torun civic milestones. This is a small reviewed example, not a complete historical encyclopedia.",
+  "license": "CC BY 4.0",
+  "project": {
+    "schemaVersion": 1,
+    "id": "showcase-north-cities",
+    "title": "Gdansk and Torun: civic charters",
+    "description": "A focused, source-cited example comparison.",
+    "createdAt": "2026-12-13T18:00:00Z",
+    "updatedAt": "2026-12-13T18:00:00Z",
+    "tracks": [
+      {
+        "id": "showcase-gdansk",
+        "title": "Gdansk",
+        "description": "Selected civic milestones.",
+        "subjectType": "city",
+        "sortOrder": 0,
+        "events": [
+          {
+            "id": "showcase-gdansk-1260",
+            "trackId": "showcase-gdansk",
+            "title": "Civic charter documented",
+            "description": "The first charter date is represented at its available year precision.",
+            "category": "municipal",
+            "sources": [
+              {
+                "citation": "Municipal charter collection (reviewed showcase source)",
+                "url": "https://example.test/gdansk-charter",
+                "license": "CC BY 4.0"
+              }
+            ],
+            "startDate": "1260",
+            "startDatePrecision": "year"
+          }
+        ]
+      },
+      {
+        "id": "showcase-torun",
+        "title": "Torun",
+        "description": "Selected civic milestones.",
+        "subjectType": "city",
+        "sortOrder": 1,
+        "events": [
+          {
+            "id": "showcase-torun-1233",
+            "trackId": "showcase-torun",
+            "title": "First Torun location privilege",
+            "description": "A point event with year-only precision.",
+            "category": "municipal",
+            "sources": [
+              {
+                "citation": "Torun municipal privilege record (reviewed showcase source)",
+                "url": "https://example.test/torun-privilege",
+                "license": "CC BY 4.0"
+              }
+            ],
+            "startDate": "1233",
+            "startDatePrecision": "year"
+          }
+        ]
+      }
+    ]
+  }
+}
