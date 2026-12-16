@@ -5,6 +5,14 @@ import type { Track } from '../types/track'
 import type { CsvProjectRow } from '../types/dataSchema'
 import { CSV_COLUMNS, DATA_FORMAT_VERSION } from '../types/dataSchema'
 import { validateProject } from '../utils/validation'
+import {
+  getTrackColor,
+  getTrackFontFamily,
+  getTrackFontStyle,
+  getTrackFontWeight,
+  isTrackColor,
+  isTrackFontFamily,
+} from '../utils/trackAppearance'
 
 export interface ImportIssue {
   field: string
@@ -12,15 +20,25 @@ export interface ImportIssue {
 }
 
 export function serializeProjectJson(project: ComparisonProject): string {
+  const projectWithTrackAppearance = {
+    ...project,
+    tracks: project.tracks.map((track, index) => ({
+      ...track,
+      color: getTrackColor(track.color, index),
+      fontFamily: getTrackFontFamily(track.fontFamily),
+      bold: getTrackFontWeight(index, track.bold) === 700,
+      italic: getTrackFontStyle(index, track.italic) === 'italic',
+    })),
+  }
   return JSON.stringify({
     dataFormat: DATA_FORMAT_VERSION,
-    project,
+    project: projectWithTrackAppearance,
   }, null, 2)
 }
 
 export function serializeProjectCsv(project: ComparisonProject): string {
   const rows: CsvProjectRow[] = []
-  for (const track of project.tracks) {
+  for (const [trackIndex, track] of project.tracks.entries()) {
     const events = track.events
     for (const event of events) {
       const sources = event.sources.length ? event.sources : [null]
@@ -34,16 +52,15 @@ export function serializeProjectCsv(project: ComparisonProject): string {
           : ''
       for (const source of sources) {
         rows.push({
-          schemaVersion: DATA_FORMAT_VERSION,
-          projectId: project.id,
           projectTitle: project.title,
-          projectDescription: project.description ?? '',
           projectCreatedAt: project.createdAt,
           projectUpdatedAt: project.updatedAt,
           trackId: track.id,
           trackTitle: track.title,
-          trackDescription: track.description ?? '',
-          trackSubjectType: track.subjectType ?? '',
+          trackColor: getTrackColor(track.color, trackIndex),
+          trackFontFamily: getTrackFontFamily(track.fontFamily),
+          trackBold: getTrackFontWeight(trackIndex, track.bold) === 700,
+          trackItalic: getTrackFontStyle(trackIndex, track.italic) === 'italic',
           trackSortOrder: track.sortOrder,
           eventId: event.id,
           eventTitle: event.title,
@@ -70,13 +87,21 @@ export function serializeProjectCsv(project: ComparisonProject): string {
 }
 
 export function createJsonBlob(project: ComparisonProject) {
-  return new Blob([serializeProjectJson(project)], {
+  const exportedProject = {
+    ...project,
+    updatedAt: new Date().toISOString(),
+  }
+  return new Blob([serializeProjectJson(exportedProject)], {
     type: 'application/json;charset=utf-8',
   })
 }
 
 export function createCsvBlob(project: ComparisonProject) {
-  return new Blob([`\uFEFF${serializeProjectCsv(project)} `], {
+  const exportedProject = {
+    ...project,
+    updatedAt: new Date().toISOString(),
+  }
+  return new Blob([`\uFEFF${serializeProjectCsv(exportedProject)} `], {
     type: 'text/csv;charset=utf-8',
   })
 }
@@ -87,6 +112,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function isDatePrecision(value: unknown): value is DatePrecision {
   return value === 'year' || value === 'month' || value === 'day'
+}
+
+function parseCsvBoolean(value: string | boolean | undefined): boolean | null | undefined {
+  if (value === undefined || value === '') return undefined
+  if (typeof value === 'boolean') return value
+  if (value.toLowerCase() === 'true') return true
+  if (value.toLowerCase() === 'false') return false
+  return null
 }
 
 function requiredString(
@@ -131,9 +164,25 @@ export function parseProjectJson(text: string): {
     const trackId = requiredString(trackValue, 'id')
     const trackTitle = requiredString(trackValue, 'title')
     const sortOrder = trackValue.sortOrder
+    const color = trackValue.color
+    const fontFamily = trackValue.fontFamily
+    const bold = trackValue.bold
+    const italic = trackValue.italic
     const eventsValue = trackValue.events
     if (!trackId || !trackTitle || typeof sortOrder !== 'number' || !Array.isArray(eventsValue)) {
       return { issues: [{ field: `tracks.${trackIndex}`, message: 'Required track fields are missing.' }] }
+    }
+    if (color !== undefined && !isTrackColor(color)) {
+      return { issues: [{ field: `tracks.${trackIndex}.color`, message: 'Track color must be a six-digit hexadecimal color.' }] }
+    }
+    if (fontFamily !== undefined && !isTrackFontFamily(fontFamily)) {
+      return { issues: [{ field: `tracks.${trackIndex}.fontFamily`, message: 'Track font must be one of the supported fonts.' }] }
+    }
+    if (bold !== undefined && typeof bold !== 'boolean') {
+      return { issues: [{ field: `tracks.${trackIndex}.bold`, message: 'Track bold style must be a boolean.' }] }
+    }
+    if (italic !== undefined && typeof italic !== 'boolean') {
+      return { issues: [{ field: `tracks.${trackIndex}.italic`, message: 'Track italic style must be a boolean.' }] }
     }
 
     const events: TimelineEvent[] = []
@@ -186,18 +235,18 @@ export function parseProjectJson(text: string): {
     tracks.push({
       id: trackId,
       title: trackTitle,
-      description: requiredString(trackValue, 'description') ?? undefined,
-      subjectType: requiredString(trackValue, 'subjectType') ?? undefined,
       sortOrder,
+      color: getTrackColor(isTrackColor(color) ? color : undefined, trackIndex),
+      fontFamily: getTrackFontFamily(isTrackFontFamily(fontFamily) ? fontFamily : undefined),
+      bold: typeof bold === 'boolean' ? bold : trackIndex % 3 === 0,
+      italic: typeof italic === 'boolean' ? italic : trackIndex % 3 === 2,
       events,
     })
   }
 
   const project: ComparisonProject = {
-    schemaVersion: DATA_FORMAT_VERSION,
     id,
     title,
-    description: requiredString(raw, 'description') ?? undefined,
     createdAt,
     updatedAt,
     tracks,
@@ -230,9 +279,6 @@ export function parseProjectCsv(text: string): {
   }
 
   const first = parsed.data[0]
-  if (Number(first.schemaVersion) !== DATA_FORMAT_VERSION) {
-    return { issues: [{ field: 'schemaVersion', message: 'Unsupported or missing CSV schema version.' }] }
-  }
 
   const tracks = new Map<string, Track>()
   const events = new Map<string, TimelineEvent>()
@@ -240,13 +286,29 @@ export function parseProjectCsv(text: string): {
     if (!row.trackId || !row.trackTitle) {
       return { issues: [{ field: `row ${rowIndex + 1}`, message: 'Track ID and title are required.' }] }
     }
+    if (row.trackColor && !isTrackColor(row.trackColor)) {
+      return { issues: [{ field: `row ${rowIndex + 1}.trackColor`, message: 'Track color must be a six-digit hexadecimal color.' }] }
+    }
+    if (row.trackFontFamily && !isTrackFontFamily(row.trackFontFamily)) {
+      return { issues: [{ field: `row ${rowIndex + 1}.trackFontFamily`, message: 'Track font must be one of the supported fonts.' }] }
+    }
+    const trackBold = parseCsvBoolean(row.trackBold)
+    if (trackBold === null) {
+      return { issues: [{ field: `row ${rowIndex + 1}.trackBold`, message: 'Track bold style must be true or false.' }] }
+    }
+    const trackItalic = parseCsvBoolean(row.trackItalic)
+    if (trackItalic === null) {
+      return { issues: [{ field: `row ${rowIndex + 1}.trackItalic`, message: 'Track italic style must be true or false.' }] }
+    }
     if (!tracks.has(row.trackId)) {
       tracks.set(row.trackId, {
         id: row.trackId,
         title: row.trackTitle,
-        description: row.trackDescription || undefined,
-        subjectType: row.trackSubjectType || undefined,
         sortOrder: Number(row.trackSortOrder),
+        color: getTrackColor(row.trackColor || undefined, tracks.size),
+        fontFamily: getTrackFontFamily(row.trackFontFamily),
+        bold: trackBold ?? tracks.size % 3 === 0,
+        italic: trackItalic ?? tracks.size % 3 === 2,
         events: [],
       })
     }
@@ -285,10 +347,8 @@ export function parseProjectCsv(text: string): {
     if (track) track.events.push(event)
   }
   const project: ComparisonProject = {
-    schemaVersion: DATA_FORMAT_VERSION,
-    id: first.projectId || crypto.randomUUID(),
+    id: crypto.randomUUID(),
     title: first.projectTitle || 'Untitled comparison',
-    description: first.projectDescription || undefined,
     createdAt: first.projectCreatedAt || new Date().toISOString(),
     updatedAt: first.projectUpdatedAt || new Date().toISOString(),
     tracks: [...tracks.values()].sort((left, right) => left.sortOrder - right.sortOrder),

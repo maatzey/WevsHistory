@@ -188,21 +188,23 @@ Phase 1 CSV/JSON files should contain project metadata, tracks, point events, da
 
 #### 5.4.1 Versioned data format
 
-The canonical JSON format version is `1`. A JSON export must contain `dataFormat: 1` and a `project` object whose `schemaVersion` is `1`. Project fields use stable IDs, ISO-like date strings, and independent date precision values:
+The canonical JSON format version is `1`. A JSON export must contain `dataFormat: 1` and a `project` object. Project fields use stable IDs, ISO-like date strings, and independent date precision values:
 
 - project: `id`, `title`, optional `description`, `createdAt`, `updatedAt`, and `tracks`;
-- track: `id`, `title`, optional `description` and `subjectType`, `sortOrder`, and `events`;
+- track: `id`, `title`, optional `description`, `subjectType`, six-digit hex `color`, supported `fontFamily`, `bold` and `italic` flags, `sortOrder`, and `events`;
 - event: `id`, `trackId`, `title`, optional `description` and `category`, `sources`, `startDate`, `startDatePrecision`, and optional `endDate`/`endDatePrecision`;
 - precision: `year`, `month`, or `day`;
 - sources: each source contains `citation` and optional `url` and `license`.
 
-The CSV format is also version `1`. The ordered headers are declared by `CSV_COLUMNS` in `src/types/dataSchema.ts`. One row represents one event source. An event with no source has one row with an empty source fields; an event with multiple sources has multiple rows. Project and track fields repeat on every row. Blank optional fields are represented as empty CSV cells, never as an invented date or text.
+The CSV format is also version `1`. The ordered headers are declared by `CSV_COLUMNS` in `src/types/dataSchema.ts`, including optional `trackColor`, `trackFontFamily`, `trackBold`, and `trackItalic` fields. One row represents one event source. An event with no source has one row with empty source fields; an event with multiple sources has multiple rows. Project and track fields repeat on every row. Blank optional fields are represented as empty CSV cells, never as an invented date or text.
+
+Track colors are stored as six-digit hexadecimal values, editable in the track panel, and included in JSON and CSV exports. Files that omit a track color receive a distinct default color for their track order. Track typography is editable per track and included in both export formats. The five supported font choices are Arial, Verdana, Tahoma, Trebuchet MS, and Georgia. JSON uses boolean `bold` and `italic` values; CSV uses `true` or `false`. Older files without font settings default to Arial and to bold, normal, then italic styling by track order.
 
 Backward compatibility rules:
 
 - the importer accepts only schema/data-format versions it can interpret safely;
 - unknown future major versions are rejected with a clear version error;
-- missing optional fields such as descriptions, categories, subject types, source URLs/licenses, and event end fields remain unset;
+- missing optional fields such as descriptions, categories, subject types, track appearance, source URLs/licenses, and event end fields remain unset or use the documented default for visual-only settings;
 - legacy records may omit `endDate` and `endDatePrecision`; they must never gain an invented end date;
 - required IDs are assigned by the importer only when importing an older file that intentionally has no IDs; the file preview must identify this change;
 - unknown fields are ignored and retained nowhere, rather than silently interpreted;

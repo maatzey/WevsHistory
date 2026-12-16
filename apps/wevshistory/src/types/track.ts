@@ -3,8 +3,10 @@ import type { TimelineEvent } from './event'
 export interface Track {
   id: string
   title: string
-  description?: string
-  subjectType?: string
   sortOrder: number
+  color?: string
+  fontFamily?: string
+  bold?: boolean
+  italic?: boolean
   events: TimelineEvent[]
 }

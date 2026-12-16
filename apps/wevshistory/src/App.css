@@ -187,11 +187,19 @@ h1 {
   padding-bottom: 4rem;
 }
 
+.workspace-grid--editor-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .tracks-panel,
 .timeline-panel {
   min-width: 0;
   border: 1px solid var(--line);
   background: var(--surface);
+}
+
+.tracks-panel[hidden] {
+  display: none;
 }
 
 .tracks-panel {
@@ -287,6 +295,9 @@ h2 {
 
 .track-form button:focus-visible,
 .track-form input:focus-visible,
+.track-color-control input:focus-visible,
+.track-font-family-control select:focus-visible,
+.track-font-flags input:focus-visible,
 .project-field input:focus-visible {
   outline: 3px solid var(--rust);
   outline-offset: 3px;
@@ -301,9 +312,10 @@ h2 {
 }
 
 .track-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr);
+  column-gap: 0.7rem;
+  row-gap: 0.65rem;
   padding: 0.85rem 0;
   border-top: 1px solid var(--line);
   color: var(--ink);
@@ -312,7 +324,79 @@ h2 {
 
 .track-item-copy {
   display: grid;
+  min-width: 0;
   gap: 0.18rem;
+  overflow-wrap: anywhere;
+}
+
+.track-color-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.track-color-control input {
+  width: 36px;
+  height: 32px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.track-color-control input:disabled {
+  cursor: not-allowed;
+}
+
+.track-appearance-controls {
+  display: flex;
+  grid-column: 2;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.track-font-family-control {
+  display: grid;
+  flex: 1 1 7rem;
+  min-width: 0;
+  gap: 0.15rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+}
+
+.track-font-family-control select {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+  padding: 0.35rem;
+}
+
+.track-font-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  color: var(--muted);
+  font-size: 0.65rem;
+}
+
+.track-font-flags label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.track-font-flags input {
+  accent-color: var(--rust);
 }
 
 .track-categories {
@@ -323,9 +407,8 @@ h2 {
 .track-marker {
   width: 8px;
   height: 8px;
-  flex: 0 0 auto;
+  margin-top: 0.3rem;
   border-radius: 50%;
-  background: var(--rust);
 }
 
 .storage-note {
@@ -427,10 +510,21 @@ h2 {
 
 .track-event-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
   color: var(--muted);
   font-size: 0.68rem;
+}
+
+.track-event-actions > span:first-child {
+  flex: 1 1 6rem;
+  min-width: 0;
+}
+
+.track-event-buttons {
+  display: inline-flex;
+  gap: 0.35rem;
 }
 
 .track-event-actions button,
@@ -451,12 +545,44 @@ h2 {
   border-top: 1px solid var(--line);
 }
 
-.import-export-panel h3 {
+.import-export-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.import-export-content {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.import-export-content[hidden] {
+  display: none;
+}
+
+.import-export-panel h3,
+.project-files-heading {
   margin: 0;
   color: var(--ink);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.15rem;
   font-weight: 400;
+}
+
+.project-files-heading {
+  font-size: 0.9rem;
+}
+
+.data-tools-toggle {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+  padding: 0.45rem 0.55rem;
 }
 
 .file-actions,
@@ -518,6 +644,25 @@ h2 {
   margin-bottom: 1rem;
 }
 
+.timeline-heading-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.editor-toggle {
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  padding: 0.5rem 0.7rem;
+}
+
 .timeline-empty {
   display: grid;
   min-height: 290px;
@@ -565,16 +710,21 @@ h2 {
   width: 100%;
   min-height: 180px;
   height: auto;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .timeline-controls {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  align-items: center;
   gap: 0.45rem;
   margin-bottom: 0.65rem;
 }
 
 .timeline-controls button {
-  min-height: 36px;
+  min-height: 40px;
+  width: 100%;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -582,6 +732,13 @@ h2 {
   font-size: 0.72rem;
   cursor: pointer;
   padding: 0.45rem 0.65rem;
+}
+
+.timeline-controls .timeline-pan-button {
+  min-width: 44px;
+  padding-inline: 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 .timeline-details {
@@ -593,6 +750,39 @@ h2 {
   padding: 0.75rem;
   color: var(--muted);
   font-size: 0.78rem;
+}
+
+.timeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 0.8rem;
+  color: #77736d;
+  font-size: 0.75rem;
+}
+
+.legend-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legend-point {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid #77736d;
+  border-radius: 50%;
+  background: #77736d;
+  box-shadow: none;
+}
+
+.legend-period {
+  width: 0.9rem;
+  height: 0.55rem;
+  border: 1px solid #77736d;
+  border-radius: 2px;
+  background: #77736d;
 }
 
 .export-panel {
@@ -636,6 +826,13 @@ h2 {
   color: var(--ink);
 }
 
+.timeline-source-link {
+  color: var(--rust);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .timeline-details p {
   margin: 0.2rem 0;
   line-height: 1.45;
@@ -646,10 +843,8 @@ h2 {
   outline: none;
 }
 
-.timeline-svg [role="button"]:focus .svg-point,
-.timeline-svg [role="button"]:focus .svg-period,
-.timeline-svg [role="button"]:hover .svg-point,
-.timeline-svg [role="button"]:hover .svg-period {
+.timeline-svg [role="button"]:focus-visible .svg-point,
+.timeline-svg [role="button"]:focus-visible .svg-period {
   stroke: #24211e;
   stroke-width: 4;
 }
@@ -657,24 +852,58 @@ h2 {
 .svg-lane-label,
 .svg-event-label {
   fill: var(--ink);
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 12px;
 }
 
+.svg-grid-line-major {
+  stroke: #24211e;
+  stroke-width: 1.25;
+  stroke-dasharray: 5 4;
+  opacity: 0.42;
+}
+
+.svg-grid-line-minor {
+  stroke: #24211e;
+  stroke-width: 0.65;
+  stroke-dasharray: 3 5;
+  opacity: 0.28;
+}
+
+.svg-event-leader {
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.9;
+}
+
+.svg-grid-label-major,
+.svg-grid-label-minor {
+  fill: #77736d;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 8px;
+  pointer-events: none;
+}
+
+.svg-grid-label-major {
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.svg-grid-label-minor {
+  font-weight: 400;
+  opacity: 0.72;
+}
+
 .svg-lane-line {
-  stroke: var(--line-strong);
   stroke-width: 1;
 }
 
 .svg-point {
-  fill: var(--rust);
   stroke: var(--surface);
   stroke-width: 3;
 }
 
 .svg-period {
-  fill: var(--rust);
-  stroke: var(--ink);
   stroke-width: 1;
 }
 
@@ -768,6 +997,10 @@ h2 {
 
   .workspace-grid {
     grid-template-columns: 1fr;
+  }
+
+  .workspace-grid--editor-collapsed {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

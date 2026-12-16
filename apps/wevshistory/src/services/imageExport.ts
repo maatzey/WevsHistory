@@ -115,7 +115,7 @@ export function exportTimelinePdf(project: ComparisonProject) {
         y += 8
         pdf.setFontSize(8)
         for (const track of project.tracks) {
-          pdf.text(`${track.title}${track.description ? ` - ${track.description}` : ''}`, 10, y)
+          pdf.text(track.title, 10, y)
           y += 6
           for (const event of track.events) {
             const period = 'endDate' in event

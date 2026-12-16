@@ -2,6 +2,7 @@ import type { TimelineEvent } from '../types/event'
 import type { ComparisonProject } from '../types/project'
 import type { Track } from '../types/track'
 import { compareDateParts, parseDateValue } from './date'
+import { isTrackColor, isTrackFontFamily } from './trackAppearance'
 
 export interface ValidationIssue {
   field: string
@@ -50,6 +51,18 @@ export function validateTrack(track: Track): ValidationIssue[] {
   const issues: ValidationIssue[] = []
   if (!track.id.trim()) issues.push({ field: 'id', message: 'A stable track ID is required.' })
   if (!track.title.trim()) issues.push({ field: 'title', message: 'A track title is required.' })
+  if (track.color !== undefined && !isTrackColor(track.color)) {
+    issues.push({ field: 'color', message: 'Track color must be a six-digit hexadecimal color.' })
+  }
+  if (track.fontFamily !== undefined && !isTrackFontFamily(track.fontFamily)) {
+    issues.push({ field: 'fontFamily', message: 'Track font must be one of the supported fonts.' })
+  }
+  if (track.bold !== undefined && typeof track.bold !== 'boolean') {
+    issues.push({ field: 'bold', message: 'Track bold style must be a boolean.' })
+  }
+  if (track.italic !== undefined && typeof track.italic !== 'boolean') {
+    issues.push({ field: 'italic', message: 'Track italic style must be a boolean.' })
+  }
   if (!Number.isInteger(track.sortOrder) || track.sortOrder < 0) {
     issues.push({ field: 'sortOrder', message: 'Track sort order must be a non-negative integer.' })
   }

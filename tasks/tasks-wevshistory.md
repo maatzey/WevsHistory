@@ -93,6 +93,14 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 3.7 Adapt the SVG for phones, tablets, and desktop screens; test overflow with many events.
   - [ ] 3.8 (Later, optional) Add a vertical or print-specific layout only if usability tests show the shared horizontal comparison is insufficient.
   - [x] 3.9 Add tests for track alignment, date/range positions, SVG rendering, synchronized zoom/panning, and accessible event selection.
+  - [x] 3.10 Render dashed perpendicular time-grid lines for years, months, weeks, and days according to zoom level.
+  - [x] 3.11 Use stronger major lines and lighter minor lines, with sparse labels and no overlap at high zoom.
+  - [x] 3.12 Extend grid lines above and below the track area and center the comparison lanes within the timeline.
+  - [x] 3.13 Draw a short, track-colored leader line from each event point or range to its nearby event label.
+  - [x] 3.14 Keep timeline controls symmetrically ordered as earlier, zoom out, reset, zoom in, later.
+  - [x] 3.15 Make the timeline legend neutral gray and independent of track colors.
+  - [x] 3.16 Prevent track and event text selection and remove mouse-hover text highlighting in SVG.
+  - [x] 3.17 Add tests for grid density, leader lines, timeline height, control order, and legend appearance.
 
 - [ ] 4.0 Add local persistence and data import/export
   - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.
@@ -107,6 +115,14 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 4.10 Test full CSV/JSON project round trips, including tracks, Polish characters, empty fields, date ranges, and partial dates.
   - [x] 4.11 Add tests for project-store transactions, schema migrations, and behavior on write failures.
   - [ ] 4.12 (Later, optional) Consider a ZIP project package only if users need it; include media only if media support is added and document exactly what the archive contains.
+  - [x] 4.13 Simplify CSV to the fields required for project, track, event, appearance, date, category, and source data.
+  - [x] 4.14 Remove unused project and track description fields, subject type, project ID, and CSV schema-version columns.
+  - [x] 4.15 Ignore unknown JSON fields and extra CSV columns during import.
+  - [x] 4.16 Preserve `createdAt` and refresh `updatedAt` whenever JSON or CSV is exported.
+  - [x] 4.17 Reset imported projects to editable mode instead of retaining read-only showcase state.
+  - [x] 4.18 Show event details, source citations, descriptions, categories, and source links after point/range selection.
+  - [x] 4.19 Separate SVG panning pointer handling from event selection so points and labels open details reliably.
+  - [x] 4.20 Add tests for simplified CSV headers, extra-field tolerance, import editability, and source links.
 
 - [ ] 5.0 (Phase 2) Add GEDCOM as a family-history track source
   - [ ] 5.1 Add local `.ged` file selection and handle read errors without uploading the file to a server.

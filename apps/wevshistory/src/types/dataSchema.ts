@@ -4,16 +4,15 @@ import type { DatePrecision } from './event'
 export const DATA_FORMAT_VERSION = 1 as const
 
 export const CSV_COLUMNS = [
-  'schemaVersion',
-  'projectId',
   'projectTitle',
-  'projectDescription',
   'projectCreatedAt',
   'projectUpdatedAt',
   'trackId',
   'trackTitle',
-  'trackDescription',
-  'trackSubjectType',
+  'trackColor',
+  'trackFontFamily',
+  'trackBold',
+  'trackItalic',
   'trackSortOrder',
   'eventId',
   'eventTitle',
@@ -31,16 +30,15 @@ export const CSV_COLUMNS = [
 export type CsvColumn = (typeof CSV_COLUMNS)[number]
 
 export interface CsvProjectRow {
-  schemaVersion: number
-  projectId: string
   projectTitle: string
-  projectDescription: string
   projectCreatedAt: string
   projectUpdatedAt: string
   trackId: string
   trackTitle: string
-  trackDescription: string
-  trackSubjectType: string
+  trackColor: string
+  trackFontFamily?: string
+  trackBold?: string | boolean
+  trackItalic?: string | boolean
   trackSortOrder: number
   eventId: string
   eventTitle: string

@@ -1,9 +1,79 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from './App'
+import { serializeProjectJson } from './services/importExport'
+import type { ComparisonProject } from './types/project'
 
 describe('application shell', () => {
+  it('collapses and restores the history editor panel', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+
+    await user.click(screen.getByRole('button', { name: 'Hide editor' }))
+    expect(screen.getByRole('button', { name: 'Show editor' })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('heading', { name: 'History tracks' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Show editor' }))
+    expect(screen.getByRole('heading', { name: 'History tracks' })).toBeInTheDocument()
+  })
+
+  it('collapses and restores the project data import and export tools', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.type(screen.getByLabelText('Name a history to compare'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Add history track' }))
+
+    await user.click(screen.getByRole('button', { name: 'Hide project tools' }))
+    expect(screen.getByRole('button', { name: 'Show project tools' })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('button', { name: 'Export CSV' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'PNG · 72 DPI' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Show project tools' }))
+    expect(screen.getByRole('button', { name: 'Export CSV' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Import JSON or CSV')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'PNG · 72 DPI' })).toBeInTheDocument()
+  })
+
+  it('makes imported projects editable even after opening the read-only example', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Open example read-only copy' }))
+
+    expect(screen.getByLabelText('Color for Gdansk')).toBeDisabled()
+
+    const importedProject: ComparisonProject = {
+      id: 'imported-project',
+      title: 'Imported comparison',
+      createdAt: '2026-12-16T00:00:00Z',
+      updatedAt: '2026-12-16T00:00:00Z',
+      tracks: [{
+        id: 'imported-track',
+        title: 'Imported track',
+        sortOrder: 0,
+        events: [{
+          id: 'imported-event',
+          trackId: 'imported-track',
+          title: 'Imported event',
+          sources: [{ citation: 'Imported source', url: 'https://example.test/source' }],
+          startDate: '2026',
+          startDatePrecision: 'year',
+        }],
+      }],
+    }
+
+    const file = new File([serializeProjectJson(importedProject)], 'project.json', {
+      type: 'application/json',
+    })
+    await user.upload(screen.getByLabelText('Import JSON or CSV'), file)
+    await user.click(screen.getByRole('button', { name: 'Confirm import' }))
+
+    expect(await screen.findByRole('textbox', { name: 'Project name' })).not.toBeDisabled()
+    expect(screen.getByLabelText('Color for Imported track')).not.toBeDisabled()
+  })
+
   it('lets the user add a history track to the comparison', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -16,6 +86,31 @@ describe('application shell', () => {
       within(screen.getByRole('list', { name: 'History tracks' })).getByText('Gdansk'),
     ).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Gdansk added to this comparison.')
+  })
+
+  it('lets the user change track color and font styling in the left panel', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.type(screen.getByLabelText('Name a history to compare'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Add history track' }))
+
+    const colorInput = screen.getByLabelText('Color for Gdansk')
+    fireEvent.change(colorInput, { target: { value: '#123456' } })
+
+    expect(colorInput).toHaveValue('#123456')
+    expect(document.querySelector('.svg-lane-line')).toHaveAttribute('stroke', '#123456')
+
+    const fontSelect = screen.getByLabelText('Font for Gdansk')
+    expect(fontSelect).toHaveValue('Arial, Helvetica, sans-serif')
+    expect(fontSelect.querySelectorAll('option')).toHaveLength(5)
+    fireEvent.change(fontSelect, { target: { value: 'Georgia, serif' } })
+    await user.click(screen.getByLabelText('Bold for Gdansk'))
+    await user.click(screen.getByLabelText('Italic for Gdansk'))
+
+    expect(document.querySelector('.svg-lane-label')).toHaveAttribute('font-family', 'Georgia, serif')
+    expect(document.querySelector('.svg-lane-label')).toHaveAttribute('font-weight', '400')
+    expect(document.querySelector('.svg-lane-label')).toHaveAttribute('font-style', 'italic')
   })
 
   it('keeps an empty track name out of the comparison', async () => {

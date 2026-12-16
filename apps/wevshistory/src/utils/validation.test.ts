@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ComparisonProject } from '../types/project'
 import type { Track } from '../types/track'
-import { validateDate, validateDateRange, validateProject } from './validation'
+import { validateDate, validateDateRange, validateProject, validateTrack } from './validation'
 
 describe('validation', () => {
   it('accepts full, month, and year precision without filling missing parts', () => {
@@ -40,7 +40,6 @@ describe('validation', () => {
       }],
     }
     const project: ComparisonProject = {
-      schemaVersion: 1,
       id: 'project-1',
       title: 'Poland and neighbors',
       createdAt: '2026-12-13T18:00:00Z',
@@ -50,6 +49,24 @@ describe('validation', () => {
 
     expect(validateProject(project)).toContainEqual(
       expect.objectContaining({ message: 'The selected track does not belong to this project.' }),
+    )
+  })
+
+  it('rejects invalid track colors and fonts', () => {
+    const track: Track = {
+      id: 'track-1',
+      title: 'Poland',
+      sortOrder: 0,
+      color: 'red',
+      fontFamily: 'Comic Sans',
+      events: [],
+    }
+
+    expect(validateTrack(track)).toContainEqual(
+      expect.objectContaining({ field: 'color' }),
+    )
+    expect(validateTrack(track)).toContainEqual(
+      expect.objectContaining({ field: 'fontFamily' }),
     )
   })
 })

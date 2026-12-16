@@ -4,12 +4,12 @@ import { TrackEditor } from './components/TrackEditor'
 import { EventForm } from './components/EventForm'
 import { ImportExportPanel } from './components/ImportExportPanel'
 import { StartScreen } from './components/StartScreen'
-import { ExportPanel } from './components/ExportPanel'
 import showcaseData from './data/showcase-tracks.json'
 import type { Track } from './types/track'
 import type { TimelineEvent } from './types/event'
 import type { ComparisonProject } from './types/project'
 import { createProject, readAllProjects, updateProject } from './services/storage'
+import { getTrackColor, getTrackFontFamily } from './utils/trackAppearance'
 import './App.css'
 
 function App() {
@@ -26,6 +26,7 @@ function App() {
   const [storageMessage, setStorageMessage] = useState('')
   const [showStartScreen, setShowStartScreen] = useState(true)
   const [readOnlyExample, setReadOnlyExample] = useState(false)
+  const [isEditorCollapsed, setIsEditorCollapsed] = useState(false)
 
   useEffect(() => {
     readAllProjects()
@@ -56,7 +57,6 @@ function App() {
 
   async function persistProject(title: string, nextTracks: Track[]) {
     const project: ComparisonProject = {
-      schemaVersion: 1,
       id: projectId,
       title: title.trim() || 'Untitled comparison',
       createdAt,
@@ -80,14 +80,24 @@ function App() {
   }
 
   async function importProject(importedProject: ComparisonProject, mode: 'new' | 'append') {
+    setReadOnlyExample(false)
+    setShowStartScreen(false)
     if (mode === 'new') {
+      const tracksWithAppearance = importedProject.tracks.map((track, index) => ({
+        ...track,
+        color: getTrackColor(track.color, index),
+        fontFamily: getTrackFontFamily(track.fontFamily),
+        bold: track.bold ?? index % 3 === 0,
+        italic: track.italic ?? index % 3 === 2,
+      }))
+      const projectWithAppearance = { ...importedProject, tracks: tracksWithAppearance }
       setProjectId(importedProject.id)
       setProjectTitle(importedProject.title)
-      setTracks(importedProject.tracks)
+      setTracks(tracksWithAppearance)
       setCreatedAt(importedProject.createdAt)
       setProjectPersisted(true)
       try {
-        await updateProject(importedProject)
+        await updateProject(projectWithAppearance)
         setStorageState('ready')
         setStorageMessage('Imported project saved locally.')
       } catch (error) {
@@ -99,13 +109,15 @@ function App() {
     }
 
     const existingIds = new Set(tracks.map((track) => track.id))
-    const appendedTracks = importedProject.tracks.map((track) => {
+    const appendedTracks = importedProject.tracks.map((track, index) => {
       let trackId = track.id
       if (existingIds.has(trackId)) trackId = crypto.randomUUID()
       existingIds.add(trackId)
       return {
         ...track,
         id: trackId,
+        color: getTrackColor(track.color, tracks.length + index),
+        fontFamily: getTrackFontFamily(track.fontFamily),
         events: track.events.map((event) => ({ ...event, trackId })),
       }
     })
@@ -149,24 +161,18 @@ function App() {
     }
     setTrackNameError('')
 
-    setTracks((currentTracks) => [
-      ...currentTracks,
-      {
-        id: crypto.randomUUID(),
-        title,
-        sortOrder: currentTracks.length,
-        events: [],
-      },
-    ])
+    const newTrack: Track = {
+      id: crypto.randomUUID(),
+      title,
+      sortOrder: tracks.length,
+      color: getTrackColor(undefined, tracks.length),
+      events: [],
+    }
     const nextTracks = [
       ...tracks,
-      {
-        id: crypto.randomUUID(),
-        title,
-        sortOrder: tracks.length,
-        events: [],
-      },
+      newTrack,
     ]
+    setTracks(nextTracks)
     void persistProject(projectTitle, nextTracks)
     setTrackName('')
     setMessage(`${title} added to this comparison.`)
@@ -194,6 +200,17 @@ function App() {
     void persistProject(projectTitle, nextTracks)
     setEditingEvent(undefined)
     setMessage(`${event.title} updated in the comparison.`)
+  }
+
+  function updateTrackAppearance(
+    trackId: string,
+    appearance: Partial<Pick<Track, 'color' | 'fontFamily' | 'bold' | 'italic'>>,
+  ) {
+    const nextTracks = tracks.map((track) =>
+      track.id === trackId ? { ...track, ...appearance } : track,
+    )
+    setTracks(nextTracks)
+    void persistProject(projectTitle, nextTracks)
   }
 
   function deleteEvent(event: TimelineEvent) {
@@ -248,8 +265,13 @@ function App() {
           </label>
         </section>
 
-        <div className="workspace-grid">
-          <section className="tracks-panel" aria-labelledby="tracks-heading">
+        <div className={`workspace-grid${isEditorCollapsed ? ' workspace-grid--editor-collapsed' : ''}`}>
+          <section
+            id="tracks-panel"
+            className="tracks-panel"
+            aria-labelledby="tracks-heading"
+            hidden={isEditorCollapsed}
+          >
             <div className="panel-heading">
               <div>
                 <p className="eyebrow">YOUR COMPARISON</p>
@@ -274,6 +296,7 @@ function App() {
               onSubmit={readOnlyExample ? (event) => event.preventDefault() : addTrack}
               onEditEvent={readOnlyExample ? undefined : setEditingEvent}
               onDeleteEvent={readOnlyExample ? undefined : deleteEvent}
+              onTrackAppearanceChange={readOnlyExample ? undefined : updateTrackAppearance}
             />
             {tracks.length > 0 && !readOnlyExample && (
               <div className="event-editor">
@@ -289,7 +312,6 @@ function App() {
             )}
             <ImportExportPanel
               project={{
-                schemaVersion: 1,
                 id: projectId,
                 title: projectTitle,
                 createdAt,
@@ -312,21 +334,20 @@ function App() {
                 <p className="eyebrow">SHARED TIME SCALE</p>
                 <h2 id="timeline-heading">{projectTitle || 'Untitled comparison'}</h2>
               </div>
-              <span className="timeline-status">{readOnlyExample ? 'SHOWCASE · READ-ONLY' : 'DRAFT'}</span>
+              <div className="timeline-heading-actions">
+                <span className="timeline-status">{readOnlyExample ? 'SHOWCASE · READ-ONLY' : 'DRAFT'}</span>
+                <button
+                  type="button"
+                  className="editor-toggle"
+                  aria-controls="tracks-panel"
+                  aria-expanded={!isEditorCollapsed}
+                  onClick={() => setIsEditorCollapsed((collapsed) => !collapsed)}
+                >
+                  {isEditorCollapsed ? 'Show editor' : 'Hide editor'}
+                </button>
+              </div>
             </div>
             <Timeline tracks={tracks} />
-            {tracks.length > 0 && (
-              <ExportPanel
-                project={{
-                  schemaVersion: 1,
-                  id: projectId,
-                  title: projectTitle,
-                  createdAt,
-                  updatedAt: new Date().toISOString(),
-                  tracks,
-                }}
-              />
-            )}
           </section>
         </div>
 

@@ -9,6 +9,7 @@ WevsHistory is a client-side React application for comparing histories on a shar
 - Keep projects in browser IndexedDB storage.
 - Import and export versioned JSON and CSV files locally.
 - Compare tracks in an accessible SVG timeline.
+- Customize each track's color, font, and bold/italic text treatment.
 - Export the timeline as SVG, PNG, print PNG, or PDF.
 - Open or copy a reviewed showcase collection.
 - Create a local-only correction proposal for a public showcase event.

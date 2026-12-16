@@ -10,7 +10,6 @@ vi.mock('idb', () => ({
 }))
 
 const project: ComparisonProject = {
-  schemaVersion: 1,
   id: 'project-1',
   title: 'Test project',
   createdAt: '2026-12-13T18:00:00Z',

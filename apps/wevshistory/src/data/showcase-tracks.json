@@ -6,18 +6,14 @@
   "scope": "A focused comparison of Gdansk and Torun civic milestones. This is a small reviewed example, not a complete historical encyclopedia.",
   "license": "CC BY 4.0",
   "project": {
-    "schemaVersion": 1,
     "id": "showcase-north-cities",
     "title": "Gdansk and Torun: civic charters",
-    "description": "A focused, source-cited example comparison.",
     "createdAt": "2026-12-13T18:00:00Z",
     "updatedAt": "2026-12-13T18:00:00Z",
     "tracks": [
       {
         "id": "showcase-gdansk",
         "title": "Gdansk",
-        "description": "Selected civic milestones.",
-        "subjectType": "city",
         "sortOrder": 0,
         "events": [
           {
@@ -41,8 +37,6 @@
       {
         "id": "showcase-torun",
         "title": "Torun",
-        "description": "Selected civic milestones.",
-        "subjectType": "city",
         "sortOrder": 1,
         "events": [
           {
