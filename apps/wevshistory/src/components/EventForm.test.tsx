@@ -69,7 +69,7 @@ describe('EventForm', () => {
     const title = screen.getByLabelText('Event title')
     await user.clear(title)
     await user.type(title, 'New title')
-    await user.click(screen.getByRole('button', { name: 'Save event' }))
+    await user.click(screen.getByRole('button', { name: 'Update' }))
 
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
       id: 'event-stable',

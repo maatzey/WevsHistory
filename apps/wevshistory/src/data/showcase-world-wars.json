@@ -1,0 +1,29 @@
+{
+  "datasetVersion": "world-wars-1",
+  "reviewDate": "2026-12-17",
+  "topic": "World wars",
+  "period": "1914-1945",
+  "scope": "Key military, political and humanitarian turning points of the First and Second World Wars.",
+  "license": "CC BY 4.0",
+  "project": {
+    "id": "showcase-world-wars",
+    "title": "The First and Second World Wars",
+    "createdAt": "2026-12-17T11:00:00Z",
+    "updatedAt": "2026-12-17T11:00:00Z",
+    "tracks": [
+      {"id":"showcase-first-world-war","title":"First World War","sortOrder":0,"events":[
+        {"id":"showcase-ww1-outbreak","trackId":"showcase-first-world-war","title":"War begins across Europe","category":"War","sources":[{"citation":"Imperial War Museums: First World War","url":"https://www.iwm.org.uk/history/first-world-war","license":"Copyrighted reference"}],"startDate":"1914","startDatePrecision":"year"},
+        {"id":"showcase-ww1-somme","trackId":"showcase-first-world-war","title":"Battle of the Somme","category":"Battle","sources":[{"citation":"Imperial War Museums: The Somme","url":"https://www.iwm.org.uk/history/voices-of-the-first-world-war-the-battle-of-the-somme","license":"Copyrighted reference"}],"startDate":"1916-07-01","endDate":"1916-11-18","startDatePrecision":"day","endDatePrecision":"day"},
+        {"id":"showcase-ww1-us","trackId":"showcase-first-world-war","title":"United States enters the war","category":"Politics","sources":[{"citation":"US National Archives: WWI","url":"https://www.archives.gov/research/military/ww1","license":"Public domain / US government"}],"startDate":"1917","startDatePrecision":"year"},
+        {"id":"showcase-ww1-end","trackId":"showcase-first-world-war","title":"Armistice and end of fighting","category":"War","sources":[{"citation":"Imperial War Museums: Armistice","url":"https://www.iwm.org.uk/history/why-was-the-armistice-signed","license":"Copyrighted reference"}],"startDate":"1918-11-11","startDatePrecision":"day"}
+      ]},
+      {"id":"showcase-second-world-war","title":"Second World War","sortOrder":1,"events":[
+        {"id":"showcase-ww2-outbreak","trackId":"showcase-second-world-war","title":"War begins in Europe","category":"War","sources":[{"citation":"Imperial War Museums: Second World War","url":"https://www.iwm.org.uk/history/second-world-war","license":"Copyrighted reference"}],"startDate":"1939","startDatePrecision":"year"},
+        {"id":"showcase-ww2-battle-britain","trackId":"showcase-second-world-war","title":"Battle of Britain","category":"Battle","sources":[{"citation":"Imperial War Museums: Battle of Britain","url":"https://www.iwm.org.uk/history/the-battle-of-britain","license":"Copyrighted reference"}],"startDate":"1940-07","startDatePrecision":"month"},
+        {"id":"showcase-ww2-pearl","trackId":"showcase-second-world-war","title":"Attack on Pearl Harbor","category":"War","sources":[{"citation":"US National Archives: Pearl Harbor","url":"https://www.archives.gov/research/military/ww2","license":"Public domain / US government"}],"startDate":"1941-12-07","startDatePrecision":"day"},
+        {"id":"showcase-ww2-dday","trackId":"showcase-second-world-war","title":"D-Day landings","category":"Battle","sources":[{"citation":"Imperial War Museums: D-Day","url":"https://www.iwm.org.uk/history/the-real-d-day-why-the-normandy-landings-were-so-crucial","license":"Copyrighted reference"}],"startDate":"1944-06-06","startDatePrecision":"day"},
+        {"id":"showcase-ww2-end","trackId":"showcase-second-world-war","title":"War ends","category":"War","sources":[{"citation":"UN: 80 years since the end of World War II","url":"https://www.un.org/en/","license":"Copyrighted reference"}],"startDate":"1945","startDatePrecision":"year"}
+      ]}
+    ]
+  }
+}

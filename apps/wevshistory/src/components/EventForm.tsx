@@ -99,7 +99,11 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
   }
 
   return (
-    <form className="event-form" onSubmit={submit} aria-label="Create an event">
+    <form
+      className="event-form"
+      onSubmit={submit}
+      aria-label={initialEvent ? 'Edit event' : 'Create an event'}
+    >
       <label htmlFor="event-track">History track</label>
       <select
         id="event-track"
@@ -225,7 +229,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
       )}
 
       <button type="submit" disabled={!tracks.length}>
-        {initialEvent ? 'Save event' : 'Add event'}
+        {initialEvent ? 'Update' : 'Add event'}
       </button>
       {onCancel && (
         <button type="button" className="secondary-button" onClick={onCancel}>

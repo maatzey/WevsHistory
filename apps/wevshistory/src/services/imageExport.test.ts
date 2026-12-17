@@ -21,6 +21,6 @@ describe('image export', () => {
       revokeObjectURL: vi.fn(),
     })
     const { exportTimelineSvg } = await import('./imageExport')
-    expect(() => exportTimelineSvg()).not.toThrow()
+    await expect(exportTimelineSvg()).resolves.toBeUndefined()
   })
 })

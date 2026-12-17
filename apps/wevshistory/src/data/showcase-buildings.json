@@ -1,0 +1,31 @@
+{
+  "datasetVersion": "world-buildings-1",
+  "reviewDate": "2026-12-17",
+  "topic": "World buildings",
+  "period": "c. 2560 BCE-present",
+  "scope": "Major structures that illustrate ancient engineering, sacred architecture, civic infrastructure and modern megacities.",
+  "license": "CC BY 4.0",
+  "project": {
+    "id": "showcase-world-buildings",
+    "title": "Landmarks across building history",
+    "createdAt": "2026-12-17T11:00:00Z",
+    "updatedAt": "2026-12-17T11:00:00Z",
+    "tracks": [
+      {"id":"showcase-ancient-buildings","title":"Ancient world","sortOrder":0,"events":[
+        {"id":"showcase-building-giza","trackId":"showcase-ancient-buildings","title":"Great Pyramid of Giza completed","category":"Monument","sources":[{"citation":"UNESCO: Memphis and its Necropolis","url":"https://whc.unesco.org/en/list/86/","license":"CC BY-SA IGO"}],"startDate":"-2560","startDatePrecision":"year"},
+        {"id":"showcase-building-parthenon","trackId":"showcase-ancient-buildings","title":"Parthenon completed","category":"Temple","sources":[{"citation":"UNESCO: Acropolis, Athens","url":"https://whc.unesco.org/en/list/404/","license":"CC BY-SA IGO"}],"startDate":"-438","startDatePrecision":"year"},
+        {"id":"showcase-building-colosseum","trackId":"showcase-ancient-buildings","title":"Colosseum opened","category":"Civic","sources":[{"citation":"UNESCO: Historic Centre of Rome","url":"https://whc.unesco.org/en/list/91/","license":"CC BY-SA IGO"}],"startDate":"80","startDatePrecision":"year"}
+      ]},
+      {"id":"showcase-medieval-buildings","title":"Medieval and early modern","sortOrder":1,"events":[
+        {"id":"showcase-building-angkor","trackId":"showcase-medieval-buildings","title":"Angkor Wat completed","category":"Temple","sources":[{"citation":"UNESCO: Angkor","url":"https://whc.unesco.org/en/list/668/","license":"CC BY-SA IGO"}],"startDate":"1150","startDatePrecision":"year"},
+        {"id":"showcase-building-taj","trackId":"showcase-medieval-buildings","title":"Taj Mahal completed","category":"Monument","sources":[{"citation":"UNESCO: Taj Mahal","url":"https://whc.unesco.org/en/list/252/","license":"CC BY-SA IGO"}],"startDate":"1653","startDatePrecision":"year"},
+        {"id":"showcase-building-versailles","trackId":"showcase-medieval-buildings","title":"Palace of Versailles expanded","category":"Palace","sources":[{"citation":"UNESCO: Palace and Park of Versailles","url":"https://whc.unesco.org/en/list/83/","license":"CC BY-SA IGO"}],"startDate":"1682","startDatePrecision":"year"}
+      ]},
+      {"id":"showcase-modern-buildings","title":"Modern world","sortOrder":2,"events":[
+        {"id":"showcase-building-eiffel","trackId":"showcase-modern-buildings","title":"Eiffel Tower opens","category":"Infrastructure","sources":[{"citation":"UNESCO: Paris, Banks of the Seine","url":"https://whc.unesco.org/en/list/600/","license":"CC BY-SA IGO"}],"startDate":"1889","startDatePrecision":"year"},
+        {"id":"showcase-building-opera","trackId":"showcase-modern-buildings","title":"Sydney Opera House opens","category":"Cultural","sources":[{"citation":"UNESCO: Sydney Opera House","url":"https://whc.unesco.org/en/list/166/","license":"CC BY-SA IGO"}],"startDate":"1973","startDatePrecision":"year"},
+        {"id":"showcase-building-burj","trackId":"showcase-modern-buildings","title":"Burj Khalifa opens","category":"Skyscraper","sources":[{"citation":"Council on Tall Buildings and Urban Habitat","url":"https://www.skyscrapercenter.com/building/burj-khalifa/3","license":"Copyrighted reference"}],"startDate":"2010","startDatePrecision":"year"}
+      ]}
+    ]
+  }
+}

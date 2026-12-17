@@ -56,6 +56,7 @@ describe('import/export serialization', () => {
     expect(csv).not.toContain('projectDescription')
     expect(csv).not.toContain('trackDescription')
     expect(csv).not.toContain('trackSubjectType')
+    expect(csv).not.toContain('eventSourceLicense')
   })
 
   it('refreshes projectUpdatedAt when JSON or CSV is exported', async () => {
@@ -86,6 +87,32 @@ describe('import/export serialization', () => {
     expect(csvResult.project?.tracks[0].fontFamily).toBe('Georgia, serif')
     expect(csvResult.project?.tracks[0].bold).toBe(false)
     expect(csvResult.project?.tracks[0].italic).toBe(true)
+  })
+
+  it('round trips negative BCE years in JSON and CSV', () => {
+    const bceProject: ComparisonProject = {
+      ...project,
+      tracks: [{
+        ...project.tracks[0],
+        events: [{
+          ...project.tracks[0].events[0],
+          id: 'bce-event',
+          title: 'Early event',
+          startDate: '-0438',
+          startDatePrecision: 'year',
+          endDate: '-0437',
+          endDatePrecision: 'year',
+        }],
+      }],
+    }
+
+    const jsonResult = parseProjectJson(serializeProjectJson(bceProject))
+    expect(jsonResult.issues).toEqual([])
+    expect(jsonResult.project?.tracks[0].events[0].startDate).toBe('-438')
+
+    const csvResult = parseProjectCsv(serializeProjectCsv(bceProject))
+    expect(csvResult.issues).toEqual([])
+    expect(csvResult.project?.tracks[0].events[0].startDate).toBe('-438')
   })
 
   it('ignores unknown JSON fields', () => {

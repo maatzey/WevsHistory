@@ -255,11 +255,11 @@ The parser should extract the fields identified in the PRD, including names and 
 
 ### 5.6 Showcase collections and historical data
 
-Phase 1 is a comparison engine, not a complete built-in history encyclopedia. Ship one carefully scoped, source-cited example collection as static JSON so users can try the comparison immediately. Users should also be able to create their own tracks and import other histories using CSV/JSON. Do not promise ready-made datasets for every country, company, city, religion, war, or current event.
+Phase 1 is a comparison engine, not a complete built-in history encyclopedia. Ship carefully scoped, source-cited example collections as static JSON so users can try the comparison immediately. The initial catalog includes inventions, music and art, world buildings, and world wars. Users should also be able to create their own tracks and import other histories using CSV/JSON. Do not promise ready-made datasets for every country, company, city, religion, war, or current event.
 
 #### Start screen and example comparisons
 
-On launch, show a start screen with one featured, reviewed comparison and clear actions to open the example, create a blank project, or import a project. Its card should show the topic, time period, scope, and last-reviewed date. Keep the Phase 1 collection small; add a browseable gallery only when more collections have been reviewed.
+On launch, show a start screen with reviewed comparison cards and clear actions to open a collection, create a blank project, or import a project. Each card shows the topic, time period, track count, and last-reviewed date. The initial catalog remains small and source-cited; additional collections should be added only after their scope and review process are defined.
 
 The published example is read-only. Users can make a separate local copy and edit it as their own project. Publishing a newer example collection must not silently overwrite an existing local copy.
 
@@ -331,7 +331,7 @@ The maintainer checks the evidence and reuse rights before changing the bundled 
 
 #### Recommended approach
 
-For Phase 1, use **one small, reviewed JSON showcase collection**, rather than asking a live external service for events whenever a user opens the app:
+For Phase 1, use a **small catalog of reviewed JSON showcase collections**, rather than asking a live external service for events whenever a user opens the app:
 
 ```mermaid
 flowchart LR
@@ -350,7 +350,7 @@ This is not one technical choice. It is four practical questions about the refer
 |---|---|---|
 | **Sources** | Where do the event dates and facts come from? | Use Wikidata to find candidate facts, then check important facts against the linked references or other reputable sources. |
 | **Licensing** | Are we allowed to publish the facts, descriptions, and pictures in our app? | Prefer structured facts published as CC0, write our own short descriptions, and keep a source link and license note for every record. Do not copy article text or images unless their reuse terms are followed. |
-| **Initial content** | Which example should appear when the app first launches? | Choose one focused, human-reviewed comparison after testing likely users—for example, a defined period comparing Poland and Iran or a carefully scoped part of World War II in Europe. The app should let users build other topics from their own data. |
+| **Initial content** | Which examples should appear when the app first launches? | Start with four scoped, human-reviewed comparisons: inventions, music and art, world buildings, and world wars. The app should let users build other topics from their own data. |
 | **Updates** | Who corrects or adds example events, and how do users receive changes? | Edit the checked-in JSON collection, review the change, then publish a new static app release. User-created projects remain separate. |
 
 In short: this decision sets **the source, reuse permissions, first event list, and maintenance routine**. It does not mean building a live historical-data server.

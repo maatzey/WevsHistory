@@ -23,8 +23,8 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Create blank project' }))
-    await user.type(screen.getByLabelText('Name a history to compare'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add history track' }))
+    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
 
     await user.click(screen.getByRole('button', { name: 'Hide project tools' }))
     expect(screen.getByRole('button', { name: 'Show project tools' })).toHaveAttribute('aria-expanded', 'false')
@@ -42,7 +42,7 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Open example read-only copy' }))
 
-    expect(screen.getByLabelText('Color for Gdansk')).toBeDisabled()
+    expect(screen.getByLabelText('Color for Writing and mechanics')).toBeDisabled()
 
     const importedProject: ComparisonProject = {
       id: 'imported-project',
@@ -79,8 +79,8 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Create blank project' }))
 
-    await user.type(screen.getByLabelText('Name a history to compare'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add history track' }))
+    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
 
     expect(
       within(screen.getByRole('list', { name: 'History tracks' })).getByText('Gdansk'),
@@ -92,8 +92,8 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Create blank project' }))
-    await user.type(screen.getByLabelText('Name a history to compare'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add history track' }))
+    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
 
     const colorInput = screen.getByLabelText('Color for Gdansk')
     fireEvent.change(colorInput, { target: { value: '#123456' } })
@@ -118,7 +118,7 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Create blank project' }))
 
-    await user.click(screen.getByRole('button', { name: 'Add history track' }))
+    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
 
     expect(screen.getByRole('status')).toHaveTextContent('Enter a name for this history.')
     expect(screen.getByLabelText('0 tracks')).toHaveTextContent('00')
@@ -129,8 +129,8 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Create blank project' }))
 
-    await user.type(screen.getByLabelText('Name a history to compare'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add history track' }))
+    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
     await user.type(screen.getByLabelText('Event title'), 'Founding')
     await user.type(screen.getByLabelText('Start date'), '1260')
     await user.click(screen.getByRole('button', { name: 'Add event' }))
@@ -143,17 +143,21 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Create blank project' }))
 
-    await user.type(screen.getByLabelText('Name a history to compare'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add history track' }))
+    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
     await user.type(screen.getByLabelText('Event title'), 'Founding')
     await user.type(screen.getByLabelText('Start date'), '1260')
     await user.click(screen.getByRole('button', { name: 'Add event' }))
     await user.click(screen.getByRole('button', { name: 'Edit' }))
 
+    expect(screen.getByRole('heading', { name: 'Add or edit an event' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Update' })).toBeInTheDocument()
+    expect(document.querySelector('.track-event-actions--editing')).toBeInTheDocument()
+
     const eventTitle = screen.getByLabelText('Event title')
     await user.clear(eventTitle)
     await user.type(eventTitle, 'Charter granted')
-    await user.click(screen.getByRole('button', { name: 'Save event' }))
+    await user.click(screen.getByRole('button', { name: 'Update' }))
 
     expect(screen.getByRole('status')).toHaveTextContent('Charter granted updated in the comparison.')
 

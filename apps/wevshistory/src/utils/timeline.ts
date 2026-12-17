@@ -8,7 +8,11 @@ export interface TimelineScale {
 }
 
 function daysInMonth(year: number, month: number) {
-  return new Date(Date.UTC(year, month, 0)).getUTCDate()
+  if (month === 2) {
+    const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)
+    return leap ? 29 : 28
+  }
+  return [4, 6, 9, 11].includes(month) ? 30 : 31
 }
 
 export function dateToTimelineUnit(
@@ -30,12 +34,29 @@ export function dateToTimelineUnit(
   const parts = parseDateValue(value, precision)
   if (!parts) return null
 
-  const month = parts.month ?? (endpoint === 'end' ? 12 : 1)
-  const day = parts.day ?? (
-    endpoint === 'end'
-      ? daysInMonth(parts.year, month)
-      : 1
-  )
+  let month = parts.month ?? (endpoint === 'end' ? 12 : 1)
+  let day = parts.day
+
+  if (endpoint === 'start') {
+    if (precision === 'year') {
+      month = 7
+      day = 1
+    } else if (precision === 'month') {
+      day = 16
+    } else {
+      day ??= 1
+    }
+  } else if (day === undefined) {
+    if (precision === 'year') {
+      month = 12
+      day = daysInMonth(parts.year, month)
+    } else if (precision === 'month') {
+      day = daysInMonth(parts.year, month)
+    } else {
+      day = 1
+    }
+  }
+
   return parts.year * 372 + month * 31 + day
 }
 
@@ -54,7 +75,11 @@ export function getTimelineScale(tracks: Track[]): TimelineScale | null {
   const start = Math.min(...units)
   let end = Math.max(...units)
   if (end === start) end += 372
-  return { start, end }
+  const span = end - start
+  return {
+    start: start - span * 0.02,
+    end: end + span * 0.02,
+  }
 }
 
 export function getTimelinePosition(unit: number, scale: TimelineScale): number {

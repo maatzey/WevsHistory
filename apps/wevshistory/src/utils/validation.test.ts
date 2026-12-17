@@ -4,6 +4,32 @@ import type { Track } from '../types/track'
 import { validateDate, validateDateRange, validateProject, validateTrack } from './validation'
 
 describe('validation', () => {
+  it('accepts date values with visible precision suffixes and leading-zero years', () => {
+    expect(validateDate('-438 year', 'year')).toEqual([])
+    expect(validateDate('0537-12-27 day', 'day')).toEqual([])
+    expect(validateDate('-0438', 'year')).toEqual([])
+  })
+
+  it('accepts screenshot month and full-date formats', () => {
+    const dates: Array<[string, 'year' | 'month' | 'day']> = [
+      ['1889-06', 'month'],
+      ['1937-05', 'month'],
+      ['1504-09-08', 'day'],
+      ['1889-03-31', 'day'],
+      ['0537-12-27', 'day'],
+    ]
+    for (const [value, precision] of dates) {
+      expect(validateDate(value, precision)).toEqual([])
+    }
+  })
+
+  it('accepts negative years as BCE dates', () => {
+    expect(validateDate('-3000', 'year')).toEqual([])
+    expect(validateDate('-3000-02', 'month')).toEqual([])
+    expect(validateDate('-3000-02-29', 'day')).not.toEqual([])
+    expect(validateDate('-3000-02-28', 'day')).toEqual([])
+  })
+
   it('accepts full, month, and year precision without filling missing parts', () => {
     expect(validateDate('2024', 'year')).toEqual([])
     expect(validateDate('2024-02', 'month')).toEqual([])
@@ -12,7 +38,7 @@ describe('validation', () => {
 
   it('rejects invalid dates and impossible calendar days', () => {
     expect(validateDate('2024-02-30', 'day')).not.toEqual([])
-    expect(validateDate('24', 'year')).not.toEqual([])
+    expect(validateDate('24', 'year')).toEqual([])
   })
 
   it('rejects a range whose end precedes the start', () => {

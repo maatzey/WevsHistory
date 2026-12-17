@@ -16,5 +16,6 @@ describe('data schema', () => {
     expect(CSV_COLUMNS).not.toContain('projectDescription')
     expect(CSV_COLUMNS).not.toContain('trackDescription')
     expect(CSV_COLUMNS).not.toContain('trackSubjectType')
+    expect(CSV_COLUMNS).not.toContain('eventSourceLicense')
   })
 })

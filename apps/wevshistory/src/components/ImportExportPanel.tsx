@@ -80,6 +80,7 @@ export function ImportExportPanel({
           <input
             id="project-file"
             type="file"
+            className="visually-hidden-file"
             accept=".json,.csv,application/json,text/csv"
             onChange={(event) => void chooseFile(event)}
           />

@@ -5,6 +5,7 @@ import type { Track } from '../types/track'
 import type { CsvProjectRow } from '../types/dataSchema'
 import { CSV_COLUMNS, DATA_FORMAT_VERSION } from '../types/dataSchema'
 import { validateProject } from '../utils/validation'
+import { normalizeDateValue } from '../utils/date'
 import {
   getTrackColor,
   getTrackFontFamily,
@@ -72,7 +73,6 @@ export function serializeProjectCsv(project: ComparisonProject): string {
           eventEndDatePrecision: endDatePrecision,
           eventSourceCitation: source?.citation ?? '',
           eventSourceUrl: source?.url ?? '',
-          eventSourceLicense: source?.license ?? '',
         })
       }
     }
@@ -111,7 +111,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 function isDatePrecision(value: unknown): value is DatePrecision {
-  return value === 'year' || value === 'month' || value === 'day'
+  if (typeof value !== 'string') return false
+  const normalized = value.trim().toLowerCase()
+  return normalized === 'year' || normalized === 'month' || normalized === 'day'
+}
+
+function normalizeDatePrecision(value: unknown): DatePrecision {
+  return typeof value === 'string'
+    ? value.trim().toLowerCase() as DatePrecision
+    : 'year'
 }
 
 function parseCsvBoolean(value: string | boolean | undefined): boolean | null | undefined {
@@ -221,13 +229,17 @@ export function parseProjectJson(text: string): {
         description: requiredString(eventValue, 'description') ?? undefined,
         category: requiredString(eventValue, 'category') ?? undefined,
         sources,
-        startDate,
-        startDatePrecision: startPrecision,
+        startDate: normalizeDateValue(startDate, normalizeDatePrecision(startPrecision)),
+        startDatePrecision: normalizeDatePrecision(startPrecision),
       }
       const endDate = requiredString(eventValue, 'endDate')
       const endPrecision = eventValue.endDatePrecision
       if (endDate !== null && isDatePrecision(endPrecision)) {
-        events.push({ ...base, endDate, endDatePrecision: endPrecision })
+        events.push({
+          ...base,
+          endDate: normalizeDateValue(endDate, normalizeDatePrecision(endPrecision)),
+          endDatePrecision: normalizeDatePrecision(endPrecision),
+        })
       } else {
         events.push(base)
       }
@@ -325,11 +337,21 @@ export function parseProjectCsv(text: string): {
         description: row.eventDescription || undefined,
         category: row.eventCategory || undefined,
         sources: [] as Array<{ citation: string; url?: string; license?: string }>,
-        startDate: row.eventStartDate,
-        startDatePrecision: row.eventStartDatePrecision,
+        startDate: normalizeDateValue(
+          row.eventStartDate,
+          normalizeDatePrecision(row.eventStartDatePrecision),
+        ),
+        startDatePrecision: normalizeDatePrecision(row.eventStartDatePrecision),
       }
       event = row.eventEndDate && isDatePrecision(row.eventEndDatePrecision)
-        ? { ...base, endDate: row.eventEndDate, endDatePrecision: row.eventEndDatePrecision }
+        ? {
+            ...base,
+            endDate: normalizeDateValue(
+              row.eventEndDate,
+              normalizeDatePrecision(row.eventEndDatePrecision),
+            ),
+            endDatePrecision: normalizeDatePrecision(row.eventEndDatePrecision),
+          }
         : base
       events.set(row.eventId, event)
     }
@@ -337,7 +359,6 @@ export function parseProjectCsv(text: string): {
       event.sources.push({
         citation: row.eventSourceCitation,
         url: row.eventSourceUrl || undefined,
-        license: row.eventSourceLicense || undefined,
       })
     }
   }

@@ -20,7 +20,7 @@ The executable React + TypeScript + Vite application lives in `apps/wevshistory/
 - `src/services/storage.ts` — local data persistence through IndexedDB and `idb`.
 - `src/services/importExport.ts` — CSV/JSON import and export, and file validation.
 - `src/services/gedcom.ts` — GEDCOM parsing and data mapping (Phase 2).
-- `src/data/showcase-tracks.json` — built-in, reviewed, read-only example collection with sources.
+- `src/data/showcase-*.json` — built-in, reviewed, read-only showcase collections with sources. The Phase 1 catalog covers inventions, music and art, world buildings, and world wars.
 - `src/services/imageExport.ts` — SVG/PNG export and PDF generation through jsPDF.
 - `src/utils/date.test.ts` — tests for date parsing, sorting, and formatting.
 - `src/services/storage.test.ts` — tests for IndexedDB, reading, writing, and error handling.
@@ -136,16 +136,16 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [ ] 5.9 Add GEDCOM test fixtures and parser tests for valid data, missing dates, malformed records, and different relationship scopes.
   - [ ] 5.10 Test character decoding for representative UTF-8, UTF-16, CP1252, and ANSEL GEDCOM files; report unsupported encodings instead of silently corrupting names.
 
-- [ ] 6.0 (Phase 1) Add one reviewed showcase collection
-  - [x] 6.1 Select one clearly scoped example comparison after user testing (for example, Poland/Iran in a defined period, a focused part of World War II in Europe, or a scoped Christianization process); do not promise full coverage of every topic.
+- [ ] 6.0 (Phase 1) Add reviewed showcase collections
+  - [x] 6.1 Select clearly scoped showcase topics after user testing: inventions, music and art, world buildings, and world wars; do not promise full coverage of every topic.
   - [x] 6.2 Define track/event records with point dates or date ranges, endpoint precision, source citations, license, and review date.
   - [x] 6.3 Bundle the reviewed example as static JSON; let users create other subjects and import their own data with CSV/JSON.
   - [x] 6.4 Display tracks on the same shared time scale and show event details and source citations.
   - [x] 6.5 Add tests for source display, date ranges, track comparisons, and partial-date precision.
-  - [ ] 6.6 (Later) Add other curated collections only when their scope, licensing, review owner, and update process are defined.
+  - [x] 6.6 Add curated collections for inventions, music and art, world buildings, and world wars with scoped static JSON, source links, review dates, and licenses.
   - [x] 6.7 Keep current-events coverage (for example, Ukraine or Myanmar) out of Phase 1; any later snapshot must show sources, uncertainty, and last-reviewed date.
   - [x] 6.8 If AI assists editorial drafting, require source references and human review; never use AI as the factual source or send user-created projects to it.
-  - [x] 6.9 Build a start screen with one featured comparison card showing its topic, period, scope, and last-reviewed date, plus actions to open it, create a blank project, or import a project; let users open the example read-only or make a separate local copy.
+  - [x] 6.9 Build a start screen with four showcased comparison cards for inventions, music and art, world buildings, and world wars; show each topic, period, track count, and last-reviewed date and let users open a collection read-only or make a separate local editable copy. Keep create and import actions available outside the collection cards.
   - [x] 6.10 Let users preview and download a correction-proposal JSON containing only the selected public event's proposed changes, dataset/version and event IDs, reason, and source references; test that it excludes the user's project and is not transmitted automatically.
   - [x] 6.11 Document the manual maintainer review process; publish accepted corrections by updating the versioned static collection and its review date, then releasing the updated app.
 

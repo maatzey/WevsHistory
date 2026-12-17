@@ -24,7 +24,6 @@ export const CSV_COLUMNS = [
   'eventEndDatePrecision',
   'eventSourceCitation',
   'eventSourceUrl',
-  'eventSourceLicense',
 ] as const
 
 export type CsvColumn = (typeof CSV_COLUMNS)[number]
@@ -50,7 +49,6 @@ export interface CsvProjectRow {
   eventEndDatePrecision: DatePrecision | ''
   eventSourceCitation: string
   eventSourceUrl: string
-  eventSourceLicense: string
 }
 
 export interface DataFormatDocument {

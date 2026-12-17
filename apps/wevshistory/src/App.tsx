@@ -5,6 +5,9 @@ import { EventForm } from './components/EventForm'
 import { ImportExportPanel } from './components/ImportExportPanel'
 import { StartScreen } from './components/StartScreen'
 import showcaseData from './data/showcase-tracks.json'
+import musicArtData from './data/showcase-music-art.json'
+import buildingsData from './data/showcase-buildings.json'
+import worldWarsData from './data/showcase-world-wars.json'
 import type { Track } from './types/track'
 import type { TimelineEvent } from './types/event'
 import type { ComparisonProject } from './types/project'
@@ -26,6 +29,7 @@ function App() {
   const [storageMessage, setStorageMessage] = useState('')
   const [showStartScreen, setShowStartScreen] = useState(true)
   const [readOnlyExample, setReadOnlyExample] = useState(false)
+  const [showcaseDatasetVersion, setShowcaseDatasetVersion] = useState<string | undefined>()
   const [isEditorCollapsed, setIsEditorCollapsed] = useState(false)
 
   useEffect(() => {
@@ -39,7 +43,7 @@ function App() {
           setCreatedAt(project.createdAt)
           setProjectPersisted(true)
           setStorageState('ready')
-          setStorageMessage('Loaded from this browser.')
+          setStorageMessage('Project restored from local browser storage.')
         } else {
           setStorageState('empty')
           setStorageMessage('No saved projects yet.')
@@ -82,6 +86,7 @@ function App() {
   async function importProject(importedProject: ComparisonProject, mode: 'new' | 'append') {
     setReadOnlyExample(false)
     setShowStartScreen(false)
+    setShowcaseDatasetVersion(undefined)
     if (mode === 'new') {
       const tracksWithAppearance = importedProject.tracks.map((track, index) => ({
         ...track,
@@ -127,8 +132,11 @@ function App() {
     setMessage(`Added ${appendedTracks.length} tracks from the imported project.`)
   }
 
-  function openShowcase(editable: boolean) {
-    const project = showcaseData.project as ComparisonProject
+  function openShowcase(editable: boolean, showcaseId = 'showcase-inventions') {
+    const showcase = [showcaseData, musicArtData, buildingsData, worldWarsData]
+      .find((item) => item.project.id === showcaseId) ?? showcaseData
+    const project = showcase.project as ComparisonProject
+    setShowcaseDatasetVersion(showcase.datasetVersion)
     setProjectTitle(project.title)
     setProjectId(editable ? crypto.randomUUID() : project.id)
     setCreatedAt(project.createdAt)
@@ -142,6 +150,7 @@ function App() {
   }
 
   function createBlankProject() {
+    setShowcaseDatasetVersion(undefined)
     setProjectId(crypto.randomUUID())
     setProjectTitle('Untitled comparison')
     setCreatedAt(new Date().toISOString())
@@ -237,8 +246,8 @@ function App() {
       <main>
         {showStartScreen ? (
           <StartScreen
-            onOpenExample={() => openShowcase(false)}
-            onCopyExample={() => openShowcase(true)}
+            onOpenExample={(showcaseId) => openShowcase(false, showcaseId)}
+            onCopyExample={(showcaseId) => openShowcase(true, showcaseId)}
             onCreateBlank={createBlankProject}
             onImport={() => setShowStartScreen(false)}
           />
@@ -295,12 +304,13 @@ function App() {
               }}
               onSubmit={readOnlyExample ? (event) => event.preventDefault() : addTrack}
               onEditEvent={readOnlyExample ? undefined : setEditingEvent}
+              editingEventId={editingEvent?.id}
               onDeleteEvent={readOnlyExample ? undefined : deleteEvent}
               onTrackAppearanceChange={readOnlyExample ? undefined : updateTrackAppearance}
             />
             {tracks.length > 0 && !readOnlyExample && (
               <div className="event-editor">
-                <h3>{editingEvent ? 'Edit event' : 'Add an event'}</h3>
+                <h3>{editingEvent ? 'Add or edit an event' : 'Add or edit an event'}</h3>
                 <EventForm
                   key={editingEvent?.id ?? 'new-event'}
                   tracks={tracks}
@@ -347,7 +357,11 @@ function App() {
                 </button>
               </div>
             </div>
-            <Timeline tracks={tracks} />
+            <Timeline
+              tracks={tracks}
+              datasetVersion={showcaseDatasetVersion}
+              editingEventId={editingEvent?.id}
+            />
           </section>
         </div>
 

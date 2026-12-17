@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Track } from '../types/track'
-import { getTimelinePosition, getTimelineScale } from './timeline'
+import { dateToTimelineUnit, getTimelinePosition, getTimelineScale } from './timeline'
 
 describe('timeline scale', () => {
   it('uses the same scale across every track', () => {
@@ -41,5 +41,87 @@ describe('timeline scale', () => {
 
   it('returns no scale for tracks without events', () => {
     expect(getTimelineScale([])).toBeNull()
+  })
+
+  it('includes BCE events in the timeline scale', () => {
+    const tracks: Track[] = [{
+      id: 'track-bce',
+      title: 'Ancient',
+      sortOrder: 0,
+      events: [
+        {
+          id: 'bce-event',
+          trackId: 'track-bce',
+          title: 'Early kingdom',
+          sources: [],
+          startDate: '-3000',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'ce-event',
+          trackId: 'track-bce',
+          title: 'Later city',
+          sources: [],
+          startDate: '100',
+          startDatePrecision: 'year',
+        },
+      ],
+    }]
+
+    const scale = getTimelineScale(tracks)!
+    expect(scale.start).toBeLessThan(0)
+    expect(scale.end).toBeGreaterThan(0)
+  })
+
+  it('adds two percent padding before the first and after the last event', () => {
+    const tracks: Track[] = [{
+      id: 'track-padded',
+      title: 'Padded',
+      sortOrder: 0,
+      events: [
+        {
+          id: 'first',
+          trackId: 'track-padded',
+          title: 'First',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'last',
+          trackId: 'track-padded',
+          title: 'Last',
+          sources: [],
+          startDate: '2000',
+          startDatePrecision: 'year',
+        },
+      ],
+    }]
+
+    const scale = getTimelineScale(tracks)!
+    expect(scale.start).toBeLessThan(dateToTimelineUnit(tracks[0].events[0])!)
+    expect(scale.end).toBeGreaterThan(dateToTimelineUnit(tracks[0].events[1])!)
+  })
+
+  it('places approximate year and month points in the middle of their periods', () => {
+    const yearEvent = {
+      id: 'year-event',
+      trackId: 'track',
+      title: 'Year',
+      sources: [],
+      startDate: '1989',
+      startDatePrecision: 'year' as const,
+    }
+    const monthEvent = {
+      id: 'month-event',
+      trackId: 'track',
+      title: 'Month',
+      sources: [],
+      startDate: '1989-02',
+      startDatePrecision: 'month' as const,
+    }
+
+    expect(dateToTimelineUnit(yearEvent)).toBe(1989 * 372 + 7 * 31 + 1)
+    expect(dateToTimelineUnit(monthEvent)).toBe(1989 * 372 + 2 * 31 + 16)
   })
 })

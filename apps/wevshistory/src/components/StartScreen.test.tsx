@@ -19,12 +19,14 @@ describe('StartScreen', () => {
       />,
     )
 
-    expect(screen.getByText('North Polish urban charters')).toBeInTheDocument()
-    expect(screen.getByText('1260-1300')).toBeInTheDocument()
-    expect(screen.getByText('2026-12-13')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Choose a history to explore.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Inventions' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Music and art' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'World buildings' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'World wars' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Open example read-only copy' }))
-    await user.click(screen.getByRole('button', { name: 'Make a local editable copy' }))
+    await user.click(screen.getAllByRole('button', { name: 'Make a local editable copy' })[0])
     await user.click(screen.getByRole('button', { name: 'Create blank project' }))
     await user.click(screen.getByRole('button', { name: 'Import a project' }))
     expect(onOpenExample).toHaveBeenCalledOnce()

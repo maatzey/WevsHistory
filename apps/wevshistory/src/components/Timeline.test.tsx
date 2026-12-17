@@ -5,6 +5,143 @@ import type { Track } from '../types/track'
 import { Timeline } from './Timeline'
 
 describe('Timeline', () => {
+  it('creates a wider timeline view for exports', async () => {
+    const tracks: Track[] = [{
+      id: 'track-export',
+      title: 'History',
+      sortOrder: 0,
+      events: ['1900', '1910', '1920', '1930'].map((year, index) => ({
+        id: `export-${index}`,
+        trackId: 'track-export',
+        title: `Event ${index + 1}`,
+        sources: [],
+        startDate: year,
+        startDatePrecision: 'year' as const,
+      })),
+    }]
+
+    const { container } = render(<Timeline tracks={tracks} />)
+    window.dispatchEvent(new CustomEvent('wevshistory-prepare-export'))
+
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    expect(container.querySelector('.timeline-svg')).toHaveAttribute(
+      'viewBox',
+      expect.stringMatching(/^0 0 (1800|[2-9][0-9]{3}) \d+$/),
+    )
+  })
+
+  it('filters timeline events and summary by category', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'track-categories',
+      title: 'History',
+      sortOrder: 0,
+      events: [
+        {
+          id: 'category-writing',
+          trackId: 'track-categories',
+          title: 'Writing',
+          category: 'Technology',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'category-painting',
+          trackId: 'track-categories',
+          title: 'Painting',
+          category: 'Art',
+          sources: [],
+          startDate: '1910',
+          startDatePrecision: 'year',
+        },
+      ],
+    }]
+
+    render(<Timeline tracks={tracks} />)
+    expect(screen.getByRole('group', { name: 'Event category visibility' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Writing, approximate point event/ })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('checkbox', { name: 'Technology' }))
+
+    expect(screen.queryByRole('button', { name: /Writing, approximate point event/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Painting, approximate point event/ })).toBeInTheDocument()
+    expect(screen.queryByText('Writing')).not.toBeInTheDocument()
+  })
+
+  it('keeps yearly labels visible while the timeline is panned', () => {
+    const tracks: Track[] = [{
+      id: 'track-years',
+      title: 'History',
+      sortOrder: 0,
+      events: [
+        {
+          id: 'year-start',
+          trackId: 'track-years',
+          title: 'Start',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'year-end',
+          trackId: 'track-years',
+          title: 'End',
+          sources: [],
+          startDate: '2000',
+          startDatePrecision: 'year',
+        },
+      ],
+    }]
+
+    const { container } = render(<Timeline tracks={tracks} />)
+    expect(container.querySelectorAll('.svg-grid-label-major').length).toBeGreaterThan(0)
+  })
+
+  it('responds repeatedly to zoom and pan controls without losing the viewport', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'track-controls',
+      title: 'History',
+      sortOrder: 0,
+      events: [
+        {
+          id: 'controls-start',
+          trackId: 'track-controls',
+          title: 'Start',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'controls-end',
+          trackId: 'track-controls',
+          title: 'End',
+          sources: [],
+          startDate: '2000',
+          startDatePrecision: 'year',
+        },
+      ],
+    }]
+
+    const { container } = render(<Timeline tracks={tracks} />)
+    const lastPoint = () => container.querySelectorAll('.svg-point')[1]
+    const initialX = lastPoint().getAttribute('cx')
+
+    await user.click(screen.getByRole('button', { name: 'Zoom in' }))
+    await user.click(screen.getByRole('button', { name: 'Zoom in' }))
+    await user.click(screen.getByRole('button', { name: 'Zoom in' }))
+    expect(lastPoint().getAttribute('cx')).not.toBe(initialX)
+
+    const zoomedX = lastPoint().getAttribute('cx')
+    await user.click(screen.getByRole('button', { name: 'Scroll to earlier dates' }))
+    await user.click(screen.getByRole('button', { name: 'Scroll to earlier dates' }))
+    expect(lastPoint().getAttribute('cx')).not.toBe(zoomedX)
+
+    await user.click(screen.getByRole('button', { name: 'Reset view' }))
+    expect(lastPoint().getAttribute('cx')).toBe(initialX)
+  })
+
   it('renders aligned SVG lanes and selectable event details', async () => {
     const user = userEvent.setup()
     const tracks: Track[] = [
@@ -32,12 +169,14 @@ describe('Timeline', () => {
 
     render(<Timeline tracks={tracks} />)
     expect(screen.getByRole('img', { name: 'Multi-track comparison on a shared time scale' })).toBeInTheDocument()
-    expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Point event')
+    expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Exact date')
+    expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Approximate: year or month')
     expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Date range')
+    expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Time direction')
     expect(screen.getByRole('button', { name: 'Scroll to earlier dates' })).toHaveTextContent('<')
     expect(screen.getByRole('button', { name: 'Scroll to later dates' })).toHaveTextContent('>')
 
-    await user.click(screen.getByRole('button', { name: /Charter, point event/ }))
+    await user.click(screen.getByRole('button', { name: /Charter, approximate point event/ }))
     expect(screen.getByRole('status')).toHaveTextContent('Charter')
     expect(screen.getByRole('status')).toHaveTextContent('A civic charter')
     expect(screen.getByRole('link', { name: 'City archive — open source' })).toHaveAttribute(
@@ -64,6 +203,19 @@ describe('Timeline', () => {
     const labels = Array.from(container.querySelectorAll('.svg-event-label'))
     expect(labels).toHaveLength(3)
     expect(new Set(labels.map((label) => label.getAttribute('y'))).size).toBe(3)
+
+    const leaders = Array.from(container.querySelectorAll('.svg-event-leader'))
+    leaders.forEach((leader, index) => {
+      const label = labels[index]
+      const labelX = Number(label.getAttribute('x'))
+      const title = label.textContent ?? ''
+      const estimatedWidth = title.length * 6.0 + 8
+      const point = leader.getAttribute('points')?.split(' ').at(-1)?.split(',')[0]
+      const leaderX2 = Number(point)
+      expect(
+        leaderX2 === labelX || Math.abs(leaderX2 - (labelX + estimatedWidth)) < 8,
+      ).toBe(true)
+    })
   })
 
   it('uses each track color and cycles font treatments by track order', () => {
@@ -92,12 +244,17 @@ describe('Timeline', () => {
 
     const laneLabels = Array.from(container.querySelectorAll('.svg-lane-label'))
     const eventLabels = Array.from(container.querySelectorAll('.svg-event-label'))
-    const points = Array.from(container.querySelectorAll('.svg-point'))
+    const points = Array.from(container.querySelectorAll('.svg-point-exact, .svg-point-approximate'))
     expect(laneLabels.map((label) => label.getAttribute('font-weight'))).toEqual(['700', '400', '400'])
     expect(laneLabels.map((label) => label.getAttribute('font-style'))).toEqual(['normal', 'normal', 'italic'])
     expect(laneLabels.map((label) => label.getAttribute('font-family'))).toEqual(fonts)
     expect(eventLabels.map((label) => label.getAttribute('font-style'))).toEqual(['normal', 'normal', 'italic'])
-    expect(points.map((point) => point.getAttribute('fill'))).toEqual(colors)
+    expect(points.filter((point) => point.classList.contains('svg-point-approximate'))).toHaveLength(3)
+    expect(
+      Array.from(container.querySelectorAll('.svg-point-approximate')).every(
+        (point) => point.getAttribute('stroke') === 'none',
+      ),
+    ).toBe(true)
   })
 
   it('renders major and minor date grid lines and symmetric controls', () => {
@@ -120,7 +277,11 @@ describe('Timeline', () => {
     const { container } = render(<Timeline tracks={tracks} />)
     expect(container.querySelectorAll('.svg-grid-major')).not.toHaveLength(0)
     expect(container.querySelectorAll('.svg-grid-minor')).not.toHaveLength(0)
+    expect(container.querySelectorAll('.svg-grid-line-month').length).toBeGreaterThan(0)
     expect(container.querySelectorAll('.svg-event-leader')).toHaveLength(1)
+    const period = container.querySelector('.svg-period')
+    expect(period).toHaveAttribute('height', '28')
+    expect(period).toHaveAttribute('fill-opacity', '0.34')
     expect(container.querySelector('.timeline-svg')).toHaveAttribute('viewBox', expect.stringMatching(/^0 0 900 \d+$/))
     const gridLine = container.querySelector('.svg-grid-line-major')
     expect(gridLine).toHaveAttribute('y1', '0')
@@ -133,5 +294,11 @@ describe('Timeline', () => {
       'Zoom in',
       '>',
     ])
+    expect(container.querySelectorAll('.svg-axis-start')).toHaveLength(1)
+    expect(container.querySelectorAll('.svg-axis-end')).toHaveLength(0)
+    expect(container.querySelectorAll('marker[id^="axis-arrow-"]')).not.toHaveLength(0)
+    expect(screen.getByRole('heading', { name: 'Chronological summary' })).toBeInTheDocument()
+    expect(screen.getByText('1989-02-06')).toBeInTheDocument()
+    expect(screen.getByText('End · 1989-04-05')).toBeInTheDocument()
   })
 })

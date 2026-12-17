@@ -14,6 +14,7 @@ interface TrackEditorProps {
   error?: string
   onEditEvent?: (event: Track['events'][number]) => void
   onDeleteEvent?: (event: Track['events'][number]) => void
+  editingEventId?: string
   onTrackAppearanceChange?: (
     trackId: string,
     appearance: Partial<Pick<Track, 'color' | 'fontFamily' | 'bold' | 'italic'>>,
@@ -28,6 +29,7 @@ export function TrackEditor({
   error,
   onEditEvent,
   onDeleteEvent,
+  editingEventId,
   onTrackAppearanceChange,
   onTrackNameChange,
   onSubmit,
@@ -35,18 +37,18 @@ export function TrackEditor({
   return (
     <>
       <form className="track-form" onSubmit={onSubmit}>
-        <label htmlFor="track-name">Name a history to compare</label>
+        <label htmlFor="track-name">History perspective</label>
         <input
           id="track-name"
           name="trackName"
           value={trackName}
           onChange={(event) => onTrackNameChange(event.target.value)}
-          placeholder="For example, a city or company"
+          placeholder="This is going to be the history of..."
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'track-name-error' : undefined}
         />
         {error && <p id="track-name-error" className="field-error">{error}</p>}
-        <button type="submit">Add history track</button>
+        <button type="submit">Add new history perspective</button>
       </form>
 
       {tracks.length > 0 && (
@@ -75,7 +77,10 @@ export function TrackEditor({
                   </span>
                 )}
                 {track.events.map((event) => (
-                  <span className="track-event-actions" key={event.id}>
+                  <span
+                    className={`track-event-actions${editingEventId === event.id ? ' track-event-actions--editing' : ''}`}
+                    key={event.id}
+                  >
                     <span>{event.title}</span>
                     {(onEditEvent || onDeleteEvent) && (
                       <span className="track-event-buttons">

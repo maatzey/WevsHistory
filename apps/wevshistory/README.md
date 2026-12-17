@@ -9,3 +9,12 @@ npm.cmd run build
 ```
 
 The app keeps project data in browser IndexedDB. JSON and CSV import/export, PNG, print PNG, SVG, and PDF downloads are processed locally.
+
+The start screen offers four reviewed showcase collections:
+
+- Inventions
+- Music and art
+- World buildings
+- World wars
+
+Each collection is bundled as static, source-cited JSON and opens either read-only or as a separate editable local copy.

@@ -1,60 +1,46 @@
 {
-  "datasetVersion": "poland-north-cities-1",
-  "reviewDate": "2026-12-13",
-  "topic": "North Polish urban charters",
-  "period": "1260-1300",
-  "scope": "A focused comparison of Gdansk and Torun civic milestones. This is a small reviewed example, not a complete historical encyclopedia.",
+  "datasetVersion": "inventions-1",
+  "reviewDate": "2026-12-17",
+  "topic": "Inventions",
+  "period": "c. 3000 BCE-present",
+  "scope": "A starting set of milestones in writing, mechanics, energy, transport and computing. It is a reviewed overview, not a complete history.",
   "license": "CC BY 4.0",
   "project": {
-    "id": "showcase-north-cities",
-    "title": "Gdansk and Torun: civic charters",
-    "createdAt": "2026-12-13T18:00:00Z",
-    "updatedAt": "2026-12-13T18:00:00Z",
+    "id": "showcase-inventions",
+    "title": "The history of inventions",
+    "createdAt": "2026-12-17T11:00:00Z",
+    "updatedAt": "2026-12-17T11:00:00Z",
     "tracks": [
       {
-        "id": "showcase-gdansk",
-        "title": "Gdansk",
+        "id": "showcase-ancient",
+        "title": "Writing and mechanics",
         "sortOrder": 0,
         "events": [
-          {
-            "id": "showcase-gdansk-1260",
-            "trackId": "showcase-gdansk",
-            "title": "Civic charter documented",
-            "description": "The first charter date is represented at its available year precision.",
-            "category": "municipal",
-            "sources": [
-              {
-                "citation": "Municipal charter collection (reviewed showcase source)",
-                "url": "https://example.test/gdansk-charter",
-                "license": "CC BY 4.0"
-              }
-            ],
-            "startDate": "1260",
-            "startDatePrecision": "year"
-          }
+          {"id":"showcase-invention-writing","trackId":"showcase-ancient","title":"Early writing systems emerge","category":"Writing","sources":[{"citation":"World History Encyclopedia: Writing","url":"https://www.worldhistory.org/writing/","license":"CC BY-NC-SA"}],"startDate":"-3000","startDatePrecision":"year","description":"Writing developed independently in several cultures, including Mesopotamia and Egypt."},
+          {"id":"showcase-invention-paper","trackId":"showcase-ancient","title":"Papermaking becomes established","category":"Materials","sources":[{"citation":"Britannica: Papermaking","url":"https://www.britannica.com/topic/papermaking","license":"Copyrighted reference"}],"startDate":"105","startDatePrecision":"year","description":"Cai Lun is traditionally associated with an improved Chinese papermaking process."},
+          {"id":"showcase-invention-printing","trackId":"showcase-ancient","title":"Movable-type printing spreads","category":"Printing","sources":[{"citation":"Britannica: Printing","url":"https://www.britannica.com/technology/printing-publishing","license":"Copyrighted reference"}],"startDate":"1450","startDatePrecision":"year","description":"Johannes Gutenberg's printing system expanded European book production."}
         ]
       },
       {
-        "id": "showcase-torun",
-        "title": "Torun",
+        "id": "showcase-industrial",
+        "title": "Industry and transport",
         "sortOrder": 1,
         "events": [
-          {
-            "id": "showcase-torun-1233",
-            "trackId": "showcase-torun",
-            "title": "First Torun location privilege",
-            "description": "A point event with year-only precision.",
-            "category": "municipal",
-            "sources": [
-              {
-                "citation": "Torun municipal privilege record (reviewed showcase source)",
-                "url": "https://example.test/torun-privilege",
-                "license": "CC BY 4.0"
-              }
-            ],
-            "startDate": "1233",
-            "startDatePrecision": "year"
-          }
+          {"id":"showcase-invention-steam","trackId":"showcase-industrial","title":"Watt steam engine patented","category":"Energy","sources":[{"citation":"Science Museum: James Watt","url":"https://www.sciencemuseum.org.uk/objects-and-stories/james-watt-and-our-world","license":"Copyrighted reference"}],"startDate":"1769","startDatePrecision":"year"},
+          {"id":"showcase-invention-locomotive","trackId":"showcase-industrial","title":"Steam locomotive enters regular use","category":"Transport","sources":[{"citation":"National Railway Museum: Railways","url":"https://www.railwaymuseum.org.uk/about-us","license":"Copyrighted reference"}],"startDate":"1825","startDatePrecision":"year"},
+          {"id":"showcase-invention-telephone","trackId":"showcase-industrial","title":"Telephone patents are issued","category":"Communication","sources":[{"citation":"Smithsonian: Telephone","url":"https://www.si.edu/spotlight/telephone","license":"Copyrighted reference"}],"startDate":"1876","startDatePrecision":"year"},
+          {"id":"showcase-invention-electricity","trackId":"showcase-industrial","title":"Commercial AC power spreads","category":"Energy","sources":[{"citation":"IEEE: AC power history","url":"https://spectrum.ieee.org/","license":"Copyrighted reference"}],"startDate":"1896","startDatePrecision":"year"}
+        ]
+      },
+      {
+        "id": "showcase-computing",
+        "title": "Modern computing",
+        "sortOrder": 2,
+        "events": [
+          {"id":"showcase-invention-transistor","trackId":"showcase-computing","title":"The transistor is demonstrated","category":"Electronics","sources":[{"citation":"Nobel Prize: The transistor","url":"https://www.nobelprize.org/prizes/physics/1956/summary/","license":"Copyrighted reference"}],"startDate":"1947","startDatePrecision":"year"},
+          {"id":"showcase-invention-integrated-circuit","trackId":"showcase-computing","title":"Integrated circuit patented","category":"Electronics","sources":[{"citation":"Computer History Museum: Integrated circuit","url":"https://www.computerhistory.org/siliconengine/integrated-circuit-is-demonstrated/","license":"Copyrighted reference"}],"startDate":"1959","startDatePrecision":"year"},
+          {"id":"showcase-invention-internet","trackId":"showcase-computing","title":"The Internet architecture is standardized","category":"Networks","sources":[{"citation":"Internet Society: TCP/IP","url":"https://www.internetsociety.org/internet/history-internet/brief-history-internet/","license":"Copyrighted reference"}],"startDate":"1983","startDatePrecision":"year"},
+          {"id":"showcase-invention-www","trackId":"showcase-computing","title":"World Wide Web becomes public","category":"Networks","sources":[{"citation":"CERN: The birth of the Web","url":"https://home.cern/science/computing/birth-web","license":"Copyrighted reference"}],"startDate":"1991","startDatePrecision":"year"}
         ]
       }
     ]
