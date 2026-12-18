@@ -155,6 +155,8 @@ Track visibility and merging are editor operations, not changes to the stored pr
 
 Timeline labels are allocated in collision-aware rows within each track lane. Long titles are shortened for SVG display, label boxes are clamped to the plot area, and leader lines remain attached to the event's start point or period start. Text uses a surface-colored halo to preserve readability over tracks and period bands.
 
+High zoom levels use fine incremental steps and daily/monthly grid resolution. Dense periods such as a short war campaign can be magnified to reveal individual months or dates without changing the underlying shared time scale.
+
 Track identity must not rely on color alone; use labels and accessible descriptions as well. Partial dates should retain their precision. An event known only to have happened in 1980 must not silently be treated as January 1, 1980. Unknown or approximate start/end dates must be visually distinguishable from exact dates.
 
 ### 5.3 Local persistence

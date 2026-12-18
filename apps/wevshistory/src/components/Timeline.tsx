@@ -159,8 +159,8 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
       panFrame.current = null
     }
     pendingPan.current = null
-    const zoomStep = zoom < 2 ? 0.5 : zoom < 6 ? 1 : 2
-    const nextZoom = Math.min(12, Math.max(1, zoom + delta * zoomStep))
+    const zoomStep = zoom < 2 ? 0.25 : zoom < 8 ? 0.5 : zoom < 24 ? 1 : 2
+    const nextZoom = Math.min(48, Math.max(1, zoom + delta * zoomStep))
     if (nextZoom === zoom) return
 
     const viewportCenterPosition = ((plotLeft + plotWidth / 2 - plotLeft - pan) / (plotWidth * zoom)) * 100
@@ -327,8 +327,10 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
       }
     } else {
       const rawUnitStep = Math.max(1, span / 18)
-      const unitStep = [1, 2, 7, 14, 31, 62, 93, 186, 372]
-        .find((step) => step >= rawUnitStep) ?? 372
+      const unitStep = zoom >= 24
+        ? [1, 2, 7].find((step) => step >= rawUnitStep) ?? 7
+        : [1, 2, 7, 14, 31, 62, 93, 186, 372]
+          .find((step) => step >= rawUnitStep) ?? 372
       let unit = Math.ceil(visibleStartUnit / unitStep) * unitStep
       for (; unit <= visibleEndUnit; unit += unitStep) {
         const date = unitToDate(unit)

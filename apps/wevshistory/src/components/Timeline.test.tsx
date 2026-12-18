@@ -272,6 +272,40 @@ describe('Timeline', () => {
     })
   })
 
+  it('supports dense month and day zoom levels without losing labels', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'track-dense',
+      title: 'Dense history',
+      sortOrder: 0,
+      events: [
+        {
+          id: 'dense-start',
+          trackId: 'track-dense',
+          title: 'Start',
+          sources: [],
+          startDate: '1939-09-01',
+          startDatePrecision: 'day',
+        },
+        {
+          id: 'dense-end',
+          trackId: 'track-dense',
+          title: 'End',
+          sources: [],
+          startDate: '1945-05-08',
+          startDatePrecision: 'day',
+        },
+      ],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+
+    for (let index = 0; index < 20; index += 1) {
+      await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    }
+
+    expect(container.querySelectorAll('.svg-grid-label-major, .svg-grid-label-minor').length).toBeGreaterThan(2)
+  })
+
   it('uses each track color and cycles font treatments by track order', () => {
     const colors = ['#b54732', '#286a8a', '#657a35']
     const fonts = [
