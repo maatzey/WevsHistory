@@ -21,6 +21,29 @@
   border-bottom: 1px solid var(--line);
 }
 
+.header-projects-button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.55rem 0.8rem;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.header-projects-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.header-projects-button:active {
+  transform: translateY(1px);
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -63,8 +86,25 @@ main {
 }
 
 .start-heading h1 {
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   font-size: clamp(2.4rem, 5vw, 4.8rem);
+}
+
+.start-description {
+  max-width: 680px;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.showcase-section-label {
+  margin: 2.25rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .showcase-grid {
@@ -84,7 +124,79 @@ main {
   border: 1px solid var(--line);
   background: var(--surface);
   padding: clamp(1.25rem, 3vw, 2rem);
+  transition: transform 160ms ease, border-color 160ms ease;
 }
+
+.showcase-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.showcase-card--featured {
+  border-top: 3px solid var(--rust);
+}
+
+.showcase-scope {
+  max-width: 38rem;
+  min-height: 4.8em;
+  margin: 0.2rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.showcase-preview {
+  position: relative;
+  min-height: 128px;
+  margin: 0.5rem 0 0.25rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.preview-axis {
+  position: absolute;
+  inset: 34px 18px 18px 92px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.preview-axis span {
+  position: absolute;
+  width: 1px;
+  height: 74px;
+  top: -26px;
+  background: var(--line);
+}
+
+.preview-axis span:nth-child(1) { left: 18%; }
+.preview-axis span:nth-child(2) { left: 52%; }
+.preview-axis span:nth-child(3) { left: 84%; }
+
+.preview-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+  background: var(--rust);
+  box-shadow: 0 0 0 1px var(--rust);
+}
+
+.preview-dot--one { left: 12%; top: 13px; }
+.preview-dot--two { left: 47%; top: -4px; }
+.preview-dot--three { left: 77%; top: -13px; }
+
+.preview-label {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.preview-label--one { top: 44px; }
+.preview-label--two { top: 68px; }
+.preview-label--three { top: 92px; }
 
 .showcase-card h2 {
   margin-bottom: 1.25rem;
@@ -142,6 +254,89 @@ main {
   font-size: 0.78rem;
   cursor: pointer;
   padding: 0.65rem 0.85rem;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.start-actions button:hover {
+  background: var(--rust);
+  border-color: var(--rust);
+  transform: translateY(-1px);
+}
+
+.start-actions button:active {
+  transform: translateY(1px);
+}
+
+.start-actions--project {
+  margin: 0 0 0.5rem;
+}
+
+.start-actions--project .primary-action {
+  min-width: 170px;
+}
+
+.start-actions--project .secondary-action,
+.copy-action {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.saved-projects {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+
+.saved-projects-heading h2 {
+  font-size: 1.25rem;
+}
+
+.saved-project-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.saved-project-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 72px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0.75rem;
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.saved-project-card:hover {
+  border-color: var(--rust);
+  transform: translateY(-2px);
+}
+
+.saved-project-card > span:first-child {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.saved-project-card strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-project-card small {
+  color: var(--muted);
+  font-size: 0.68rem;
 }
 
 .workspace-intro {
@@ -761,6 +956,14 @@ h2 {
   touch-action: pan-y;
 }
 
+.timeline-scroll {
+  min-width: 0;
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-gutter: stable;
+}
+
 .timeline-controls {
   display: grid;
   grid-template-columns: repeat(5, minmax(44px, 1fr));
@@ -1225,6 +1428,14 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .saved-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .saved-project-list {
+    grid-template-columns: 1fr;
+  }
+
   .workspace-intro {
     align-items: stretch;
     flex-direction: column;
@@ -1241,6 +1452,27 @@ h2 {
     grid-template-columns: 1fr;
   }
 
+  .workspace-grid .timeline-panel {
+    order: -1;
+  }
+
+  .workspace-grid .tracks-panel {
+    order: 1;
+  }
+
+  .timeline-scroll .timeline-svg {
+    width: 900px;
+    max-width: none;
+  }
+
+  .timeline-controls button,
+  .editor-toggle,
+  .start-actions button,
+  .saved-project-card,
+  .header-projects-button {
+    min-height: 44px;
+  }
+
   .workspace-grid--editor-collapsed {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1253,6 +1485,40 @@ h2 {
 
   .showcase-grid {
     grid-template-columns: 1fr;
+  }
+
+  .start-screen {
+    padding-top: 2rem;
+  }
+
+  .start-heading h1 {
+    font-size: clamp(2.35rem, 12vw, 3.2rem);
+  }
+
+  .start-description {
+    font-size: 0.95rem;
+  }
+
+  .start-actions--project,
+  .start-actions {
+    width: 100%;
+  }
+
+  .start-actions--project button,
+  .showcase-card .start-actions button {
+    width: 100%;
+  }
+
+  .showcase-card {
+    min-height: 0;
+  }
+
+  .showcase-scope {
+    min-height: 0;
+  }
+
+  .saved-project-card {
+    width: 100%;
   }
 
   .app-header,

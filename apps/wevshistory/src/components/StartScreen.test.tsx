@@ -19,7 +19,7 @@ describe('StartScreen', () => {
       />,
     )
 
-    expect(screen.getByRole('heading', { name: 'Choose a history to explore.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Compare histories on one shared time scale.' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Inventions' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Music and art' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'World buildings' })).toBeInTheDocument()

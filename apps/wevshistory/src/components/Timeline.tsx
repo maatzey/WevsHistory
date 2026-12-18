@@ -508,6 +508,7 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
           </button>
         </div>
       )}
+      <div className="timeline-scroll">
       <svg
         className="timeline-svg"
         viewBox={`0 0 ${renderedViewWidth} ${renderedSvgHeight}`}
@@ -650,8 +651,7 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
                   const endX = plotX(endPosition)
                   const periodLeft = Math.min(startX, endX)
                   const periodRight = Math.max(startX, endX)
-                  const periodMidX = (periodLeft + periodRight) / 2
-                  const periodPlacement = labelPlacement(periodMidX, event, plotLeft + plotWidth)
+                  const periodPlacement = labelPlacement(periodLeft, event, plotLeft + plotWidth)
                   const periodLabelX = periodPlacement.x
                   const periodLeaderX = periodPlacement.leftFacing
                     ? periodLabelX + periodPlacement.width
@@ -687,7 +687,7 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
                       />
                       <polyline
                         className="svg-event-leader"
-                        points={`${periodMidX},${laneY} ${periodMidX},${labelY} ${periodLeaderX},${labelY}`}
+                        points={`${periodLeft},${laneY} ${periodLeft},${labelY} ${periodLeaderX},${labelY}`}
                         fill="none"
                         stroke={trackColor}
                       />
@@ -769,6 +769,7 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
           )
         })}
       </svg>
+      </div>
       <div className="timeline-legend" role="note" aria-label="Timeline legend">
         <span className="legend-key">
           <span className="legend-exact-point" aria-hidden="true" />

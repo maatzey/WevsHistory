@@ -280,6 +280,14 @@ describe('Timeline', () => {
     expect(container.querySelectorAll('.svg-grid-line-month').length).toBeGreaterThan(0)
     expect(container.querySelectorAll('.svg-event-leader')).toHaveLength(1)
     const period = container.querySelector('.svg-period')
+    const periodStartX = Number(period?.getAttribute('x'))
+    const periodLeaderStartX = Number(
+      container.querySelector('.svg-event-leader')
+        ?.getAttribute('points')
+        ?.split(' ')[0]
+        ?.split(',')[0],
+    )
+    expect(periodLeaderStartX).toBe(periodStartX)
     expect(period).toHaveAttribute('height', '28')
     expect(period).toHaveAttribute('fill-opacity', '0.34')
     expect(container.querySelector('.timeline-svg')).toHaveAttribute('viewBox', expect.stringMatching(/^0 0 900 \d+$/))

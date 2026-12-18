@@ -150,7 +150,7 @@ describe('application shell', () => {
     await user.click(screen.getByRole('button', { name: 'Add event' }))
     await user.click(screen.getByRole('button', { name: 'Edit' }))
 
-    expect(screen.getByRole('heading', { name: 'Add or edit an event' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Edit event' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Update' })).toBeInTheDocument()
     expect(document.querySelector('.track-event-actions--editing')).toBeInTheDocument()
 

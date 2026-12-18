@@ -31,10 +31,12 @@ function App() {
   const [readOnlyExample, setReadOnlyExample] = useState(false)
   const [showcaseDatasetVersion, setShowcaseDatasetVersion] = useState<string | undefined>()
   const [isEditorCollapsed, setIsEditorCollapsed] = useState(false)
+  const [savedProjects, setSavedProjects] = useState<ComparisonProject[]>([])
 
   useEffect(() => {
     readAllProjects()
       .then((projects) => {
+        setSavedProjects(projects)
         if (projects.length) {
           const project = projects[0]
           setProjectId(project.id)
@@ -75,6 +77,12 @@ function App() {
         await createProject(project)
         setProjectPersisted(true)
       }
+      setSavedProjects((projects) => {
+        const remaining = projects.filter((item) => item.id !== project.id)
+        return [project, ...remaining].sort((left, right) =>
+          right.updatedAt.localeCompare(left.updatedAt),
+        )
+      })
       setStorageState('ready')
       setStorageMessage('Saved locally in this browser.')
     } catch (error) {
@@ -160,6 +168,19 @@ function App() {
     setShowStartScreen(false)
   }
 
+  function openSavedProject(project: ComparisonProject) {
+    setProjectId(project.id)
+    setProjectTitle(project.title)
+    setCreatedAt(project.createdAt)
+    setTracks(project.tracks)
+    setReadOnlyExample(false)
+    setProjectPersisted(true)
+    setShowcaseDatasetVersion(undefined)
+    setShowStartScreen(false)
+    setStorageState('ready')
+    setStorageMessage('Saved project restored from local browser storage.')
+  }
+
   function addTrack(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const title = trackName.trim()
@@ -236,11 +257,17 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <a className="brand" href="/" aria-label="WevsHistory home">
+        <a className="brand" href={import.meta.env.BASE_URL} aria-label="WevsHistory home">
           <span className="brand-mark" aria-hidden="true">W</span>
           <span>WevsHistory</span>
         </a>
-        <span className="header-note">A workspace for comparing histories</span>
+        <button
+          type="button"
+          className="header-projects-button"
+          onClick={() => setShowStartScreen(true)}
+        >
+          My projects
+        </button>
       </header>
 
       <main>
@@ -250,6 +277,8 @@ function App() {
             onCopyExample={(showcaseId) => openShowcase(true, showcaseId)}
             onCreateBlank={createBlankProject}
             onImport={() => setShowStartScreen(false)}
+            savedProjects={savedProjects}
+            onOpenProject={openSavedProject}
           />
         ) : (
           <>
@@ -310,7 +339,7 @@ function App() {
             />
             {tracks.length > 0 && !readOnlyExample && (
               <div className="event-editor">
-                <h3>{editingEvent ? 'Add or edit an event' : 'Add or edit an event'}</h3>
+                <h3>{editingEvent ? 'Edit event' : 'Add an event'}</h3>
                 <EventForm
                   key={editingEvent?.id ?? 'new-event'}
                   tracks={tracks}
