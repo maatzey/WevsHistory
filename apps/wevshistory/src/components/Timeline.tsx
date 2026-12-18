@@ -31,7 +31,9 @@ function eventDateLabel(event: TimelineEvent) {
 }
 
 function eventLabelTitle(event: TimelineEvent) {
-  return event.title
+  return event.title.length > 34
+    ? `${event.title.slice(0, 32).trimEnd()}…`
+    : event.title
 }
 
 function eventLabelDate(event: TimelineEvent) {
@@ -41,21 +43,22 @@ function eventLabelDate(event: TimelineEvent) {
 function labelWidth(event: TimelineEvent) {
   const titleWidth = eventLabelTitle(event).length * 6.0
   const dateWidth = eventLabelDate(event).length * 4.5
-  return Math.ceil(Math.max(titleWidth, dateWidth) + 8)
+  return Math.min(220, Math.ceil(Math.max(titleWidth, dateWidth) + 12))
 }
 
-function labelPlacement(x: number, event: TimelineEvent, rightEdge = 860) {
+function labelPlacement(x: number, event: TimelineEvent, rightEdge = 860, leftEdge = 140) {
   const width = labelWidth(event)
   const rightFits = x + 12 + width <= rightEdge
   const leftX = rightFits ? x + 12 : x - 12 - width
-  return { x: leftX, width, leftFacing: !rightFits }
+  const clampedX = Math.min(rightEdge - width, Math.max(leftEdge, leftX))
+  return { x: clampedX, width, leftFacing: clampedX === leftX ? !rightFits : clampedX < x }
 }
 
 function eventLabelY(row: number, laneY: number) {
   const rowWithinSide = Math.floor(row / 2)
   return row % 2 === 0
-    ? laneY - 16 - rowWithinSide * 24
-    : laneY + 24 + rowWithinSide * 24
+    ? laneY - 20 - rowWithinSide * 36
+    : laneY + 28 + rowWithinSide * 36
 }
 
 interface ChronologicalSummaryItem {
@@ -451,7 +454,7 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
         }
       }
 
-      const height = Math.max(88, 48 + occupiedRows.length * 24)
+      const height = Math.max(112, 64 + occupiedRows.length * 36)
       return {
         trackLayouts: [...result.trackLayouts, {
           top: result.svgHeight,

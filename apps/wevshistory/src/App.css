@@ -1298,6 +1298,9 @@ h2 {
 
 .svg-event-label {
   paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .svg-event-date {
@@ -1305,6 +1308,7 @@ h2 {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 8px;
   font-weight: 400;
+  stroke-width: 2px;
 }
 
 .svg-grid-line-major {

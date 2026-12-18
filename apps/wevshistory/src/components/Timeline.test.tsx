@@ -219,6 +219,26 @@ describe('Timeline', () => {
     )
   })
 
+  it('truncates very long event titles so labels cannot extend across the plot', () => {
+    const longTitle = 'This is an unusually long historical event title that should never overlap another label'
+    const tracks: Track[] = [{
+      id: 'track-long-label',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'event-long-label',
+        trackId: 'track-long-label',
+        title: longTitle,
+        sources: [],
+        startDate: '1939',
+        startDatePrecision: 'year',
+      }],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+    const label = container.querySelector('.svg-event-label')
+    expect(label?.textContent).toContain('…')
+  })
+
   it('places nearby event labels on separate rows', () => {
     const tracksWithCloseEvents: Track[] = [{
       id: 'track-close-events',

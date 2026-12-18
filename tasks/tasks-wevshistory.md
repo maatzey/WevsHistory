@@ -104,6 +104,7 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 3.17 Add tests for grid density, leader lines, timeline height, control order, and legend appearance.
   - [x] 3.18 Add a dedicated track-name column to the chronological summary and keep the date, track and event columns aligned on desktop and mobile.
   - [x] 3.19 Add track visibility checkboxes in the track editor and let users select two or more tracks to merge into one timeline track.
+  - [x] 3.20 Prevent timeline label collisions by allocating more lane height, distributing labels across vertical rows, clamping labels inside the plot, truncating excessively long titles, and drawing readable text halos.
 
 - [ ] 4.0 Add local persistence and data import/export
   - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.
