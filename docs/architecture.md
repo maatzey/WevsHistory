@@ -157,6 +157,10 @@ Timeline labels are allocated in collision-aware rows within each track lane. Lo
 
 High zoom levels use fine incremental steps and daily/monthly grid resolution. Dense periods such as a short war campaign can be magnified to reveal individual months or dates without changing the underlying shared time scale.
 
+A track can be selected as the leading track. In that mode, the timeline scale is defined by its first and last event and cannot pan beyond the resulting range. Panning is always clamped to the exact zoomed scale, and events outside the current viewport are omitted from SVG layout so they cannot pull edge-clamped labels into the visible plot.
+
+The track editor keeps each track compact by wrapping its event actions in a native collapsed disclosure. The disclosure reports the event count and expands independently, so large imported tracks do not push later track controls below a long list of events.
+
 Track identity must not rely on color alone; use labels and accessible descriptions as well. Partial dates should retain their precision. An event known only to have happened in 1980 must not silently be treated as January 1, 1980. Unknown or approximate start/end dates must be visually distinguishable from exact dates.
 
 ### 5.3 Local persistence

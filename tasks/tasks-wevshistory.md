@@ -106,6 +106,8 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 3.19 Add track visibility checkboxes in the track editor and let users select two or more tracks to merge into one timeline track.
   - [x] 3.20 Prevent timeline label collisions by allocating more lane height, distributing labels across vertical rows, clamping labels inside the plot, truncating excessively long titles, and drawing readable text halos.
   - [x] 3.21 Add fine zoom steps and daily tick resolution for dense periods, allowing close-up views of individual months and days instead of stopping at broad year ranges.
+  - [x] 3.22 Add a leading-track control that constrains the shared scale to the selected track's first and last event, and clamp panning within the zoomed scale.
+  - [x] 3.23 Collapse each track's event list by default in the editor while keeping a per-track event count and manual expansion control.
 
 - [ ] 4.0 Add local persistence and data import/export
   - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.

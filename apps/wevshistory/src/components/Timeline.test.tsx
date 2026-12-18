@@ -306,6 +306,54 @@ describe('Timeline', () => {
     expect(container.querySelectorAll('.svg-grid-label-major, .svg-grid-label-minor').length).toBeGreaterThan(2)
   })
 
+  it('uses a leading track range and omits events outside the viewport', () => {
+    const tracks: Track[] = [
+      {
+        id: 'leading',
+        title: 'Leading history',
+        sortOrder: 0,
+        events: [
+          {
+            id: 'leader-start',
+            trackId: 'leading',
+            title: 'Leader start',
+            sources: [],
+            startDate: '2000',
+            startDatePrecision: 'year',
+          },
+          {
+            id: 'leader-end',
+            trackId: 'leading',
+            title: 'Leader end',
+            sources: [],
+            startDate: '2001',
+            startDatePrecision: 'year',
+          },
+        ],
+      },
+      {
+        id: 'outside',
+        title: 'Outside history',
+        sortOrder: 1,
+        events: [{
+          id: 'outside-event',
+          trackId: 'outside',
+          title: 'Far outside',
+          sources: [],
+          startDate: '2100',
+          startDatePrecision: 'year',
+        }],
+      },
+    ]
+    const { container } = render(<Timeline tracks={tracks} leadingTrackId="leading" />)
+    expect(screen.getAllByText('Leader start').length).toBeGreaterThan(0)
+    expect(
+      Array.from(container.querySelectorAll('.svg-event-label')).some(
+        (label) => label.textContent?.includes('Far outside'),
+      ),
+    ).toBe(false)
+  })
+
   it('uses each track color and cycles font treatments by track order', () => {
     const colors = ['#b54732', '#286a8a', '#657a35']
     const fonts = [

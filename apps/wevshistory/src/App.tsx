@@ -34,6 +34,7 @@ function App() {
   const [showcaseDatasetVersion, setShowcaseDatasetVersion] = useState<string | undefined>()
   const [isEditorCollapsed, setIsEditorCollapsed] = useState(false)
   const [hiddenTrackIds, setHiddenTrackIds] = useState<Set<string>>(new Set())
+  const [leadingTrackId, setLeadingTrackId] = useState<string | undefined>()
   useEffect(() => {
     readAllProjects()
       .then((projects) => {
@@ -59,7 +60,7 @@ function App() {
             : t('storageUnavailable'),
         )
       })
-  }, [])
+  }, [t])
 
   async function persistProject(title: string, nextTracks: Track[]) {
     const project: ComparisonProject = {
@@ -90,6 +91,8 @@ function App() {
     setShowStartScreen(false)
     setShowcaseDatasetVersion(undefined)
     if (mode === 'new') {
+      setLeadingTrackId(undefined)
+      setHiddenTrackIds(new Set())
       const tracksWithAppearance = importedProject.tracks.map((track, index) => ({
         ...track,
         color: getTrackColor(track.color, index),
@@ -138,6 +141,7 @@ function App() {
     const showcase = [discoveriesData, musicArtData, buildingsData, worldWarsData]
       .find((item) => item.project.id === showcaseId) ?? discoveriesData
     setHiddenTrackIds(new Set())
+    setLeadingTrackId(undefined)
     const project = showcase.project as ComparisonProject
     setShowcaseDatasetVersion(showcase.datasetVersion)
     setProjectTitle(project.title)
@@ -162,6 +166,7 @@ function App() {
     setProjectPersisted(false)
     setShowStartScreen(false)
     setHiddenTrackIds(new Set())
+    setLeadingTrackId(undefined)
   }
 
   function addShowcaseTracks(showcaseId: string) {
@@ -222,6 +227,9 @@ function App() {
       return next
     })
     void persistProject(projectTitle, nextTracks)
+    if (leadingTrackId && trackIds.includes(leadingTrackId)) {
+      setLeadingTrackId(mergedTrackId)
+    }
     setMessage(t('tracksMerged', { count: selected.length }))
   }
 
@@ -411,6 +419,8 @@ function App() {
                 })
               }}
               onMergeTracks={readOnlyExample ? undefined : mergeTracks}
+              leadingTrackId={leadingTrackId}
+              onSetLeadingTrack={setLeadingTrackId}
             />
             {tracks.length > 0 && !readOnlyExample && (
               <div className="event-editor">
@@ -466,6 +476,7 @@ function App() {
               datasetVersion={showcaseDatasetVersion}
               editingEventId={editingEvent?.id}
               hiddenTrackIds={hiddenTrackIds}
+              leadingTrackId={leadingTrackId}
             />
           </section>
         </div>

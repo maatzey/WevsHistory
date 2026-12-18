@@ -27,6 +27,8 @@ interface TrackEditorProps {
   hiddenTrackIds?: Set<string>
   onToggleTrackVisibility?: (trackId: string, visible: boolean) => void
   onMergeTracks?: (trackIds: string[]) => void
+  leadingTrackId?: string
+  onSetLeadingTrack?: (trackId: string | undefined) => void
 }
 
 export function TrackEditor({
@@ -44,6 +46,8 @@ export function TrackEditor({
   hiddenTrackIds = new Set(),
   onToggleTrackVisibility,
   onMergeTracks,
+  leadingTrackId,
+  onSetLeadingTrack,
 }: TrackEditorProps) {
   const { t, language } = useI18n()
   const showcaseTitle = (option: { id: string; title: string }) => {
@@ -136,24 +140,36 @@ export function TrackEditor({
                     {[...new Set(track.events.map((event) => event.category).filter(Boolean))].join(', ')}
                   </span>
                 )}
-                {track.events.map((event) => (
-                  <span
-                    className={`track-event-actions${editingEventId === event.id ? ' track-event-actions--editing' : ''}`}
-                    key={event.id}
-                  >
-                    <span>{event.title}</span>
-                    {(onEditEvent || onDeleteEvent) && (
-                      <span className="track-event-buttons">
-                        {onEditEvent && (
-                          <button type="button" onClick={() => onEditEvent(event)}>{t('edit')}</button>
-                        )}
-                        {onDeleteEvent && (
-                          <button type="button" onClick={() => onDeleteEvent(event)}>{t('delete')}</button>
-                        )}
-                      </span>
-                    )}
-                  </span>
-                ))}
+                {track.events.length > 0 && (
+                  <details className="track-events">
+                    <summary>
+                      {t('trackEventsSummary', {
+                        count: track.events.length,
+                        eventWord: track.events.length === 1 ? t('eventSingular') : t('eventPlural'),
+                      })}
+                    </summary>
+                    <div className="track-events-list">
+                      {track.events.map((event) => (
+                        <span
+                          className={`track-event-actions${editingEventId === event.id ? ' track-event-actions--editing' : ''}`}
+                          key={event.id}
+                        >
+                          <span>{event.title}</span>
+                          {(onEditEvent || onDeleteEvent) && (
+                            <span className="track-event-buttons">
+                              {onEditEvent && (
+                                <button type="button" onClick={() => onEditEvent(event)}>{t('edit')}</button>
+                              )}
+                              {onDeleteEvent && (
+                                <button type="button" onClick={() => onDeleteEvent(event)}>{t('delete')}</button>
+                              )}
+                            </span>
+                          )}
+                        </span>
+                      ))}
+                    </div>
+                  </details>
+                )}
               </span>
               <div className="track-appearance-controls">
                 <label className="track-color-control">
@@ -206,6 +222,18 @@ export function TrackEditor({
               </div>
               {(onToggleTrackVisibility || onMergeTracks) && (
                 <div className="track-view-controls">
+                  {onSetLeadingTrack && (
+                    <label>
+                      <input
+                        type="radio"
+                        name="leading-track"
+                        checked={leadingTrackId === track.id}
+                        disabled={track.events.length === 0}
+                        onChange={(event) => onSetLeadingTrack(event.target.checked ? track.id : undefined)}
+                      />
+                      {t('setAsLeading')}
+                    </label>
+                  )}
                   {onToggleTrackVisibility && (
                     <label>
                       <input

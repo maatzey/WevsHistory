@@ -147,6 +147,21 @@ describe('application shell', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Połączono 2 zaznaczonych linii.')
   })
 
+  it('lets the user select a leading track', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Rodzina')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Narodziny')
+    await user.type(screen.getByLabelText('Data początku'), '1950')
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+
+    const leadingRadio = screen.getByRole('radio', { name: 'Ustaw jako linię prowadzącą' })
+    await user.click(leadingRadio)
+    expect(leadingRadio).toBeChecked()
+  })
+
   it('lets the user change track color and font styling in the left panel', async () => {
     const user = userEvent.setup()
     render(<App />)
@@ -207,6 +222,7 @@ describe('application shell', () => {
     await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Founding')
     await user.type(screen.getByLabelText('Data początku'), '1260')
     await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+    await user.click(screen.getByText('1 zdarzenie'))
     await user.click(screen.getByRole('button', { name: 'Edytuj' }))
 
     expect(screen.getByRole('heading', { name: 'Edytuj zdarzenie' })).toBeInTheDocument()
@@ -222,5 +238,21 @@ describe('application shell', () => {
 
     await user.click(screen.getByRole('button', { name: 'Usuń' }))
     expect(screen.getByRole('status')).toHaveTextContent('usunięto z porównania.')
+  })
+
+  it('keeps each track event list collapsed by default', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Rodzina')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Narodziny')
+    await user.type(screen.getByLabelText('Data początku'), '1950')
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+
+    const summary = screen.getByText('1 zdarzenie').closest('details')
+    expect(summary).not.toHaveAttribute('open')
+    await user.click(screen.getByText('1 zdarzenie'))
+    expect(summary).toHaveAttribute('open')
   })
 })

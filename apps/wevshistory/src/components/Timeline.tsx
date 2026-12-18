@@ -20,6 +20,7 @@ interface TimelineProps {
   datasetVersion?: string
   editingEventId?: string
   hiddenTrackIds?: Set<string>
+  leadingTrackId?: string
 }
 
 function eventDateLabel(event: TimelineEvent) {
@@ -89,7 +90,13 @@ interface MonthTick {
   unit: number
 }
 
-export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackIds = new Set() }: TimelineProps) {
+export function Timeline({
+  tracks,
+  datasetVersion,
+  editingEventId,
+  hiddenTrackIds = new Set(),
+  leadingTrackId,
+}: TimelineProps) {
   const { t } = useI18n()
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState(0)
@@ -149,8 +156,8 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
   }, [visibleTracks])
 
   function constrainPan(value: number, currentZoom = zoom) {
-    const leftLimit = 720 * (currentZoom - 1)
-    return Math.min(leftLimit, Math.max(-(leftLimit + 260), value))
+    const minPan = -720 * (currentZoom - 1)
+    return Math.min(0, Math.max(minPan, value))
   }
 
   function changeZoom(delta: number) {
@@ -264,7 +271,17 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
     )
   }
 
-  const scale = getTimelineScale(visibleTracks)
+  const leadingTrack = tracks.find((track) => track.id === leadingTrackId)
+  const leadingUnits = leadingTrack?.events.flatMap((event) => {
+    const start = dateToTimelineUnit(event, 'start')
+    const end = dateToTimelineUnit(event, 'end')
+    return [start, end].filter((unit): unit is number => unit !== null)
+  }) ?? []
+  const leadingStart = leadingUnits.length ? Math.min(...leadingUnits) : 0
+  const leadingEnd = leadingUnits.length ? Math.max(...leadingUnits) : 0
+  const scale = leadingUnits.length
+    ? { start: leadingStart, end: leadingEnd > leadingStart ? leadingEnd : leadingStart + 372 }
+    : getTimelineScale(visibleTracks)
   const visibleEventCount = visibleTracks.reduce((total, track) => total + track.events.length, 0)
   const exportWidth = exportMode
     ? Math.min(3600, Math.max(1800, 900 + visibleEventCount * 40))
@@ -280,6 +297,14 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
     return scale
       ? scale.start + (position / 100) * (scale.end - scale.start)
       : 0
+  }
+  function isVisibleRange(startUnit: number, endUnit = startUnit) {
+    if (!scale) return false
+    const viewportStart = unitAtPlotX(plotLeft)
+    const viewportEnd = unitAtPlotX(plotLeft + plotWidth)
+    const rangeStart = Math.min(startUnit, endUnit)
+    const rangeEnd = Math.max(startUnit, endUnit)
+    return rangeEnd >= viewportStart && rangeStart <= viewportEnd
   }
 
   const gridTicks: GridTick[] = []
@@ -426,12 +451,15 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
           if (startUnit === null) return []
           const startX = plotX(getTimelinePosition(startUnit, scale))
           let anchorX = startX
+          let endUnit = startUnit
           if ('endDate' in event && event.endDate !== undefined) {
-            const endUnit = dateToTimelineUnit(event, 'end')
-            if (endUnit === null) return []
+            const parsedEndUnit = dateToTimelineUnit(event, 'end')
+            if (parsedEndUnit === null) return []
+            endUnit = parsedEndUnit
             const endX = plotX(getTimelinePosition(endUnit, scale))
-            anchorX = (startX + endX) / 2
+            anchorX = Math.min(startX, endX)
           }
+          if (!isVisibleRange(startUnit, endUnit)) return []
           const placement = labelPlacement(anchorX, event, plotLeft + plotWidth)
           const labelLeft = placement.x
           return [{
@@ -645,6 +673,11 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
               {scale && track.events.map((event) => {
                 const startUnit = dateToTimelineUnit(event, 'start')
                 if (startUnit === null) return null
+                const endUnit = 'endDate' in event && event.endDate !== undefined
+                  ? dateToTimelineUnit(event, 'end')
+                  : startUnit
+                if (endUnit === null) return null
+                const eventVisible = isVisibleRange(startUnit, endUnit)
                 const startPosition = getTimelinePosition(startUnit, scale)
                 const startX = plotX(startPosition)
                 const labelY = eventLabelY(trackLayout.rowByEvent.get(event) ?? 0, laneY)
@@ -653,8 +686,6 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
                   ? pointPlacement.x + pointPlacement.width
                   : pointPlacement.x
                 if ('endDate' in event && event.endDate !== undefined) {
-                  const endUnit = dateToTimelineUnit(event, 'end')
-                  if (endUnit === null) return null
                   const endPosition = getTimelinePosition(endUnit, scale)
                   const endX = plotX(endPosition)
                   const periodLeft = Math.min(startX, endX)
@@ -693,29 +724,33 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
                         stroke={trackColor}
                         strokeOpacity="0.7"
                       />
-                      <polyline
-                        className="svg-event-leader"
-                        points={`${periodLeft},${laneY} ${periodLeft},${labelY} ${periodLeaderX},${labelY}`}
-                        fill="none"
-                        stroke={trackColor}
-                      />
-                      <text
-                        className="svg-event-label"
-                        x={periodLabelX}
-                        y={labelY}
-                        fontFamily={fontFamily}
-                        fontWeight={fontWeight}
-                        fontStyle={fontStyle}
-                      >
-                        <tspan x={periodLabelX} dy="0">{eventLabelTitle(event)}</tspan>
-                        <tspan
-                          className="svg-event-date"
-                          x={periodLabelX}
-                          dy="11"
-                        >
-                          {eventLabelDate(event)}
-                        </tspan>
-                      </text>
+                      {eventVisible && (
+                        <>
+                          <polyline
+                            className="svg-event-leader"
+                            points={`${periodLeft},${laneY} ${periodLeft},${labelY} ${periodLeaderX},${labelY}`}
+                            fill="none"
+                            stroke={trackColor}
+                          />
+                          <text
+                            className="svg-event-label"
+                            x={periodLabelX}
+                            y={labelY}
+                            fontFamily={fontFamily}
+                            fontWeight={fontWeight}
+                            fontStyle={fontStyle}
+                          >
+                            <tspan x={periodLabelX} dy="0">{eventLabelTitle(event)}</tspan>
+                            <tspan
+                              className="svg-event-date"
+                              x={periodLabelX}
+                              dy="11"
+                            >
+                              {eventLabelDate(event)}
+                            </tspan>
+                          </text>
+                        </>
+                      )}
                     </g>
                   )
                 }
@@ -751,25 +786,29 @@ export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackId
                         <circle cx={startX} cy={laneY} r="4" fill={trackColor} />
                       </>
                     )}
-                    <polyline
-                      className="svg-event-leader"
-                      points={`${startX},${laneY} ${startX},${labelY} ${pointLeaderX},${labelY}`}
-                      fill="none"
-                      stroke={trackColor}
-                    />
-                    <text
-                      className="svg-event-label"
-                      x={pointPlacement.x}
-                      y={labelY}
-                      fontFamily={fontFamily}
-                      fontWeight={fontWeight}
-                      fontStyle={fontStyle}
-                    >
-                      <tspan x={pointPlacement.x} dy="0">{eventLabelTitle(event)}</tspan>
-                      <tspan className="svg-event-date" x={pointPlacement.x} dy="11">
-                        {eventLabelDate(event)}
-                      </tspan>
-                    </text>
+                    {eventVisible && (
+                      <>
+                        <polyline
+                          className="svg-event-leader"
+                          points={`${startX},${laneY} ${startX},${labelY} ${pointLeaderX},${labelY}`}
+                          fill="none"
+                          stroke={trackColor}
+                        />
+                        <text
+                          className="svg-event-label"
+                          x={pointPlacement.x}
+                          y={labelY}
+                          fontFamily={fontFamily}
+                          fontWeight={fontWeight}
+                          fontStyle={fontStyle}
+                        >
+                          <tspan x={pointPlacement.x} dy="0">{eventLabelTitle(event)}</tspan>
+                          <tspan className="svg-event-date" x={pointPlacement.x} dy="11">
+                            {eventLabelDate(event)}
+                          </tspan>
+                        </text>
+                      </>
+                    )}
                   </g>
                 )
               })}

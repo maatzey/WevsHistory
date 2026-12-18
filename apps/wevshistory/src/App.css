@@ -774,6 +774,31 @@ h2 {
   font-size: 0.68rem;
 }
 
+.track-events {
+  margin-top: 0.25rem;
+}
+
+.track-events summary {
+  width: fit-content;
+  min-height: 32px;
+  color: var(--rust);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.4rem 0;
+}
+
+.track-events summary::marker {
+  color: var(--rust);
+}
+
+.track-events-list {
+  display: grid;
+  gap: 0.15rem;
+  border-left: 1px solid var(--line);
+  padding-left: 0.55rem;
+}
+
 .track-event-actions--editing {
   border-left: 3px solid var(--rust);
   background: rgb(181 71 50 / 8%);
