@@ -17,14 +17,14 @@ describe('StartScreen', () => {
       />,
     )
 
-    expect(screen.getByRole('heading', { name: 'Compare histories on one shared time scale.' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Inventions' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Music and art' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wynalazki' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Muzyka i sztuka' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Nowoczesna historia Polski' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'World wars' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wojny światowe' })).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Open example read-only copy' }))
-    await user.click(screen.getAllByRole('button', { name: 'Make a local editable copy' })[0])
+    await user.click(screen.getByRole('button', { name: 'Otwórz przykład tylko do odczytu' }))
+    await user.click(screen.getAllByRole('button', { name: 'Utwórz lokalną kopię do edycji' })[0])
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
     expect(onOpenExample).toHaveBeenCalledOnce()
     expect(onCopyExample).toHaveBeenCalledOnce()

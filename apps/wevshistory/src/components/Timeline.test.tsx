@@ -59,7 +59,7 @@ describe('Timeline', () => {
     }]
 
     render(<Timeline tracks={tracks} />)
-    expect(screen.getByRole('group', { name: 'Event category visibility' })).toBeInTheDocument()
+    expect(screen.getByRole('group', { name: 'Kategorie zdarzeń' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Writing, approximate point event/ })).toBeInTheDocument()
 
     await user.click(screen.getByRole('checkbox', { name: 'Technology' }))
@@ -128,17 +128,17 @@ describe('Timeline', () => {
     const lastPoint = () => container.querySelectorAll('.svg-point')[1]
     const initialX = lastPoint().getAttribute('cx')
 
-    await user.click(screen.getByRole('button', { name: 'Zoom in' }))
-    await user.click(screen.getByRole('button', { name: 'Zoom in' }))
-    await user.click(screen.getByRole('button', { name: 'Zoom in' }))
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
     expect(lastPoint().getAttribute('cx')).not.toBe(initialX)
 
     const zoomedX = lastPoint().getAttribute('cx')
-    await user.click(screen.getByRole('button', { name: 'Scroll to earlier dates' }))
-    await user.click(screen.getByRole('button', { name: 'Scroll to earlier dates' }))
+    await user.click(screen.getByRole('button', { name: 'Przewiń do wcześniejszych dat' }))
+    await user.click(screen.getByRole('button', { name: 'Przewiń do wcześniejszych dat' }))
     expect(lastPoint().getAttribute('cx')).not.toBe(zoomedX)
 
-    await user.click(screen.getByRole('button', { name: 'Reset view' }))
+    await user.click(screen.getByRole('button', { name: 'Resetuj widok' }))
     expect(lastPoint().getAttribute('cx')).toBe(initialX)
   })
 
@@ -168,18 +168,18 @@ describe('Timeline', () => {
     ]
 
     render(<Timeline tracks={tracks} />)
-    expect(screen.getByRole('img', { name: 'Multi-track comparison on a shared time scale' })).toBeInTheDocument()
-    expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Exact date')
-    expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Approximate: year or month')
-    expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Date range')
-    expect(screen.getByRole('note', { name: 'Timeline legend' })).toHaveTextContent('Time direction')
-    expect(screen.getByRole('button', { name: 'Scroll to earlier dates' })).toHaveTextContent('<')
-    expect(screen.getByRole('button', { name: 'Scroll to later dates' })).toHaveTextContent('>')
+    expect(screen.getByRole('img', { name: 'Porównanie wielu linii na wspólnej osi czasu' })).toBeInTheDocument()
+    expect(screen.getByRole('note', { name: 'Porównanie wielu linii na wspólnej osi czasu' })).toHaveTextContent('Dokładna data')
+    expect(screen.getByRole('note', { name: 'Porównanie wielu linii na wspólnej osi czasu' })).toHaveTextContent('Przybliżenie')
+    expect(screen.getByRole('note', { name: 'Porównanie wielu linii na wspólnej osi czasu' })).toHaveTextContent('Zakres dat')
+    expect(screen.getByRole('note', { name: 'Porównanie wielu linii na wspólnej osi czasu' })).toHaveTextContent('Kierunek czasu')
+    expect(screen.getByRole('button', { name: 'Przewiń do wcześniejszych dat' })).toHaveTextContent('<')
+    expect(screen.getByRole('button', { name: 'Przewiń do późniejszych dat' })).toHaveTextContent('>')
 
     await user.click(screen.getByRole('button', { name: /Charter, approximate point event/ }))
     expect(screen.getByRole('status')).toHaveTextContent('Charter')
     expect(screen.getByRole('status')).toHaveTextContent('A civic charter')
-    expect(screen.getByRole('link', { name: 'City archive — open source' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'City archive — otwórz źródło' })).toHaveAttribute(
       'href',
       'https://example.test/archive',
     )
@@ -297,16 +297,19 @@ describe('Timeline', () => {
     const controls = container.querySelectorAll('.timeline-controls button')
     expect(Array.from(controls).map((button) => button.textContent)).toEqual([
       '<',
-      'Zoom out',
-      'Reset view',
-      'Zoom in',
+      'Pomniejsz',
+      'Resetuj widok',
+      'Powiększ',
       '>',
     ])
     expect(container.querySelectorAll('.svg-axis-start')).toHaveLength(1)
     expect(container.querySelectorAll('.svg-axis-end')).toHaveLength(0)
     expect(container.querySelectorAll('marker[id^="axis-arrow-"]')).not.toHaveLength(0)
-    expect(screen.getByRole('heading', { name: 'Chronological summary' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Podsumowanie chronologiczne' })).toBeInTheDocument()
     expect(screen.getByText('1989-02-06')).toBeInTheDocument()
-    expect(screen.getByText('End · 1989-04-05')).toBeInTheDocument()
+    expect(container.querySelector('.timeline-summary-track')).toHaveTextContent('Timeline')
+    expect(container.querySelector('.timeline-summary-header')).toHaveTextContent('Linia')
+    expect(container.querySelector('.timeline-summary-header')).toHaveTextContent('Zdarzenie')
+    expect(screen.getByText('Data końca · 1989-04-05')).toBeInTheDocument()
   })
 })

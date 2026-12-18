@@ -4,45 +4,62 @@ import { describe, expect, it } from 'vitest'
 import App from './App'
 import { serializeProjectJson } from './services/importExport'
 import type { ComparisonProject } from './types/project'
+import { I18nProvider } from './i18n'
 
 describe('application shell', () => {
+  it('switches the interface between Polish and English', async () => {
+    const user = userEvent.setup()
+    render(
+      <I18nProvider>
+        <App />
+      </I18nProvider>,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'EN' }))
+    expect(screen.getByRole('heading', { name: 'Compare histories on one shared time scale.' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Create your own history line' })).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'PL' }))
+    expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
+  })
+
   it('collapses and restores the history editor panel', async () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
-    await user.click(screen.getByRole('button', { name: 'Hide editor' }))
-    expect(screen.getByRole('button', { name: 'Show editor' })).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByRole('heading', { name: 'History tracks' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ukryj edytor' }))
+    expect(screen.getByRole('button', { name: 'Pokaż edytor' })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('heading', { name: 'Linie historii' })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Show editor' }))
-    expect(screen.getByRole('heading', { name: 'History tracks' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
+    expect(screen.getByRole('heading', { name: 'Linie historii' })).toBeInTheDocument()
   })
 
   it('collapses and restores the project data import and export tools', async () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
-    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
 
-    await user.click(screen.getByRole('button', { name: 'Hide project tools' }))
-    expect(screen.getByRole('button', { name: 'Show project tools' })).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.queryByRole('button', { name: 'Export CSV' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ukryj narzędzia projektu' }))
+    expect(screen.getByRole('button', { name: 'Pokaż narzędzia projektu' })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('button', { name: 'Eksportuj CSV' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'PNG · 72 DPI' })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Show project tools' }))
-    expect(screen.getByRole('button', { name: 'Export CSV' })).toBeInTheDocument()
-    expect(screen.getByLabelText('Import JSON or CSV')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Pokaż narzędzia projektu' }))
+    expect(screen.getByRole('button', { name: 'Eksportuj CSV' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Importuj JSON lub CSV')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'PNG · 72 DPI' })).toBeInTheDocument()
   })
 
   it('makes imported projects editable even after opening the read-only example', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Open example read-only copy' }))
+    await user.click(screen.getByRole('button', { name: 'Otwórz przykład tylko do odczytu' }))
 
-    expect(screen.getByLabelText('Color for Writing and mechanics')).toBeDisabled()
+    expect(screen.getByLabelText('Kolor dla Writing and mechanics')).toBeDisabled()
 
     const importedProject: ComparisonProject = {
       id: 'imported-project',
@@ -67,11 +84,11 @@ describe('application shell', () => {
     const file = new File([serializeProjectJson(importedProject)], 'project.json', {
       type: 'application/json',
     })
-    await user.upload(screen.getByLabelText('Import JSON or CSV'), file)
-    await user.click(screen.getByRole('button', { name: 'Confirm import' }))
+    await user.upload(screen.getByLabelText('Importuj JSON lub CSV'), file)
+    await user.click(screen.getByRole('button', { name: 'Potwierdź import' }))
 
-    expect(await screen.findByRole('textbox', { name: 'Project name' })).not.toBeDisabled()
-    expect(screen.getByLabelText('Color for Imported track')).not.toBeDisabled()
+    expect(await screen.findByRole('textbox', { name: 'Nazwa projektu' })).not.toBeDisabled()
+    expect(screen.getByLabelText('Kolor dla Imported track')).not.toBeDisabled()
   })
 
   it('lets the user add a history track to the comparison', async () => {
@@ -79,13 +96,13 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
-    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
 
     expect(
-      within(screen.getByRole('list', { name: 'History tracks' })).getByText('Gdansk'),
+      within(screen.getByRole('list', { name: 'Linie historii' })).getByText('Gdansk'),
     ).toBeInTheDocument()
-    expect(screen.getByRole('status')).toHaveTextContent('Gdansk added to this comparison.')
+    expect(screen.getByRole('status')).toHaveTextContent('Gdansk dodano do porównania.')
   })
 
   it('adds a ready-made Polish history to a custom comparison', async () => {
@@ -100,7 +117,7 @@ describe('application shell', () => {
     await user.click(screen.getByRole('button', { name: 'Dodaj gotową historię' }))
 
     expect(
-      within(screen.getByRole('list', { name: 'History tracks' })).getByText('Polska 1918–dziś'),
+      within(screen.getByRole('list', { name: 'Linie historii' })).getByText('Polska 1918–dziś'),
     ).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Dodano gotową historię: Nowoczesna historia Polski.')
   })
@@ -109,21 +126,21 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
-    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
 
-    const colorInput = screen.getByLabelText('Color for Gdansk')
+    const colorInput = screen.getByLabelText('Kolor dla Gdansk')
     fireEvent.change(colorInput, { target: { value: '#123456' } })
 
     expect(colorInput).toHaveValue('#123456')
     expect(document.querySelector('.svg-lane-line')).toHaveAttribute('stroke', '#123456')
 
-    const fontSelect = screen.getByLabelText('Font for Gdansk')
+    const fontSelect = screen.getByLabelText('Czcionka dla Gdansk')
     expect(fontSelect).toHaveValue('Arial, Helvetica, sans-serif')
     expect(fontSelect.querySelectorAll('option')).toHaveLength(5)
     fireEvent.change(fontSelect, { target: { value: 'Georgia, serif' } })
-    await user.click(screen.getByLabelText('Bold for Gdansk'))
-    await user.click(screen.getByLabelText('Italic for Gdansk'))
+    await user.click(screen.getByLabelText('Pogrubienie dla Gdansk'))
+    await user.click(screen.getByLabelText('Pochylenie dla Gdansk'))
 
     expect(document.querySelector('.svg-lane-label')).toHaveAttribute('font-family', 'Georgia, serif')
     expect(document.querySelector('.svg-lane-label')).toHaveAttribute('font-weight', '400')
@@ -135,10 +152,10 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
-    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Enter a name for this history.')
-    expect(screen.getByLabelText('0 tracks')).toHaveTextContent('00')
+    expect(screen.getByRole('status')).toHaveTextContent('Wpisz nazwę tej historii.')
+    expect(screen.getByLabelText('0 linie')).toHaveTextContent('00')
   })
 
   it('adds a point event to the selected track', async () => {
@@ -146,13 +163,13 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
-    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
-    await user.type(screen.getByLabelText('Event title'), 'Founding')
-    await user.type(screen.getByLabelText('Start date'), '1260')
-    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Founding')
+    await user.type(screen.getByLabelText('Data początku'), '1260')
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Founding added to the comparison.')
+    expect(screen.getByRole('status')).toHaveTextContent('Founding dodano do porównania.')
   })
 
   it('edits and deletes an existing event', async () => {
@@ -160,25 +177,25 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
-    await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
-    await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
-    await user.type(screen.getByLabelText('Event title'), 'Founding')
-    await user.type(screen.getByLabelText('Start date'), '1260')
-    await user.click(screen.getByRole('button', { name: 'Add event' }))
-    await user.click(screen.getByRole('button', { name: 'Edit' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Founding')
+    await user.type(screen.getByLabelText('Data początku'), '1260')
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+    await user.click(screen.getByRole('button', { name: 'Edytuj' }))
 
-    expect(screen.getByRole('heading', { name: 'Edit event' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Update' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Edytuj zdarzenie' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Zaktualizuj' })).toBeInTheDocument()
     expect(document.querySelector('.track-event-actions--editing')).toBeInTheDocument()
 
-    const eventTitle = screen.getByLabelText('Event title')
+    const eventTitle = screen.getByLabelText('Nazwa zdarzenia')
     await user.clear(eventTitle)
     await user.type(eventTitle, 'Charter granted')
-    await user.click(screen.getByRole('button', { name: 'Update' }))
+    await user.click(screen.getByRole('button', { name: 'Zaktualizuj' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Charter granted updated in the comparison.')
+    expect(screen.getByRole('status')).toHaveTextContent('Charter granted zaktualizowano w porównaniu.')
 
-    await user.click(screen.getByRole('button', { name: 'Delete' }))
-    expect(screen.getByRole('status')).toHaveTextContent('deleted from the comparison.')
+    await user.click(screen.getByRole('button', { name: 'Usuń' }))
+    expect(screen.getByRole('status')).toHaveTextContent('usunięto z porównania.')
   })
 })

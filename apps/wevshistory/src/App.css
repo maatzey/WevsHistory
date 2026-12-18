@@ -21,27 +21,29 @@
   border-bottom: 1px solid var(--line);
 }
 
-.header-projects-button {
+.header-actions,
+.language-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.language-switch-button {
+  min-width: 44px;
   min-height: 44px;
   border: 1px solid var(--line);
   background: transparent;
-  color: var(--ink);
+  color: var(--muted);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
-  padding: 0.55rem 0.8rem;
-  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
 }
 
-.header-projects-button:hover {
+.language-switch-button.is-active {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
-  transform: translateY(-1px);
-}
-
-.header-projects-button:active {
-  transform: translateY(1px);
 }
 
 .brand {
@@ -281,63 +283,6 @@ main {
   color: var(--ink);
 }
 
-.saved-projects {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 1.25rem;
-  margin-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  padding: 1.25rem 0;
-}
-
-.saved-projects-heading h2 {
-  font-size: 1.25rem;
-}
-
-.saved-project-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.saved-project-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 72px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  padding: 0.75rem;
-  transition: border-color 140ms ease, transform 140ms ease;
-}
-
-.saved-project-card:hover {
-  border-color: var(--rust);
-  transform: translateY(-2px);
-}
-
-.saved-project-card > span:first-child {
-  display: grid;
-  min-width: 0;
-  gap: 0.25rem;
-}
-
-.saved-project-card strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.saved-project-card small {
-  color: var(--muted);
-  font-size: 0.68rem;
-}
 
 .workspace-intro {
   display: flex;
@@ -1214,6 +1159,19 @@ h2 {
   font-weight: 400;
 }
 
+.timeline-summary-header {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.48fr) minmax(120px, 0.62fr) minmax(0, 1.52fr);
+  gap: 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .timeline-summary ol {
   display: grid;
   grid-template-columns: 1fr;
@@ -1231,7 +1189,7 @@ h2 {
 
 .timeline-summary button {
   display: grid;
-  grid-template-columns: minmax(90px, 0.48fr) minmax(0, 1.52fr);
+  grid-template-columns: minmax(90px, 0.48fr) minmax(120px, 0.62fr) minmax(0, 1.52fr);
   align-items: baseline;
   gap: 0.65rem;
   width: 100%;
@@ -1255,6 +1213,13 @@ h2 {
   color: var(--rust);
   font-size: 0.68rem;
   font-weight: 700;
+}
+
+.timeline-summary-track {
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .timeline-summary-copy {
@@ -1462,23 +1427,15 @@ h2 {
   }
 
   .timeline-summary button {
-    grid-template-columns: minmax(100px, 0.75fr) minmax(0, 1fr);
+    grid-template-columns: 76px minmax(92px, 0.55fr) minmax(0, 1fr);
   }
 
-  .timeline-summary button > span:last-child {
-    grid-column: 2;
+  .timeline-summary-header {
+    grid-template-columns: 76px minmax(92px, 0.55fr) minmax(0, 1fr);
   }
 
   .showcase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .saved-projects {
-    grid-template-columns: 1fr;
-  }
-
-  .saved-project-list {
-    grid-template-columns: 1fr;
   }
 
   .workspace-intro {
@@ -1513,8 +1470,7 @@ h2 {
   .timeline-controls button,
   .editor-toggle,
   .start-actions button,
-  .saved-project-card,
-  .header-projects-button {
+  .language-switch-button {
     min-height: 44px;
   }
 
@@ -1560,10 +1516,6 @@ h2 {
 
   .showcase-scope {
     min-height: 0;
-  }
-
-  .saved-project-card {
-    width: 100%;
   }
 
   .app-header,

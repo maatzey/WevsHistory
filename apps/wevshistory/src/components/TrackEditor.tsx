@@ -7,6 +7,7 @@ import {
   getTrackFontWeight,
   TRACK_FONTS,
 } from '../utils/trackAppearance'
+import { useI18n } from '../i18n'
 
 interface TrackEditorProps {
   trackName: string
@@ -38,6 +39,15 @@ export function TrackEditor({
   showcaseOptions = [],
   onAddShowcase,
 }: TrackEditorProps) {
+  const { t, language } = useI18n()
+  const showcaseTitle = (option: { id: string; title: string }) => {
+    if (language !== 'en') return option.title
+    if (option.id === 'showcase-poland-modern') return 'Modern history of Poland'
+    if (option.id === 'showcase-inventions') return 'Inventions'
+    if (option.id === 'showcase-music-art') return 'Music and art'
+    if (option.id === 'showcase-world-wars') return 'World wars'
+    return option.title
+  }
   const [selectedShowcaseId, setSelectedShowcaseId] = useState(
     showcaseOptions.find((option) => option.id === 'showcase-poland-modern')?.id
       ?? showcaseOptions[0]?.id
@@ -47,23 +57,23 @@ export function TrackEditor({
   return (
     <>
       <form className="track-form" onSubmit={onSubmit}>
-        <label htmlFor="track-name">History perspective</label>
+        <label htmlFor="track-name">{t('historyPerspective')}</label>
         <input
           id="track-name"
           name="trackName"
           value={trackName}
           onChange={(event) => onTrackNameChange(event.target.value)}
-          placeholder="This is going to be the history of..."
+          placeholder={t('trackPlaceholder')}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'track-name-error' : undefined}
         />
         {error && <p id="track-name-error" className="field-error">{error}</p>}
-        <button type="submit">Add new history perspective</button>
+        <button type="submit">{t('addHistoryPerspective')}</button>
       </form>
 
       {showcaseOptions.length > 0 && onAddShowcase && (
         <div className="showcase-track-adder">
-          <label htmlFor="showcase-track-select">Dodaj do porównania z gotowych</label>
+          <label htmlFor="showcase-track-select">{t('addFromReady')}</label>
           <select
             id="showcase-track-select"
             value={selectedShowcaseId}
@@ -71,7 +81,9 @@ export function TrackEditor({
           >
             {showcaseOptions.map((option) => (
               <option value={option.id} key={option.id}>
-                {option.title} · {option.trackCount} {option.trackCount === 1 ? 'linia' : 'linie'}
+                {showcaseTitle(option)} · {option.trackCount} {
+                  option.trackCount === 1 ? t('lineSingular') : t('linePlural')
+                }
               </option>
             ))}
           </select>
@@ -80,13 +92,13 @@ export function TrackEditor({
             onClick={() => selectedShowcaseId && onAddShowcase(selectedShowcaseId)}
             disabled={!selectedShowcaseId}
           >
-            Dodaj gotową historię
+            {t('addReadyHistory')}
           </button>
         </div>
       )}
 
       {tracks.length > 0 && (
-        <ul className="track-list" aria-label="History tracks">
+        <ul className="track-list" aria-label={t('historyTracksAria')}>
           {tracks.map((track, index) => (
             <li key={track.id}>
               <span
@@ -119,10 +131,10 @@ export function TrackEditor({
                     {(onEditEvent || onDeleteEvent) && (
                       <span className="track-event-buttons">
                         {onEditEvent && (
-                          <button type="button" onClick={() => onEditEvent(event)}>Edit</button>
+                          <button type="button" onClick={() => onEditEvent(event)}>{t('edit')}</button>
                         )}
                         {onDeleteEvent && (
-                          <button type="button" onClick={() => onDeleteEvent(event)}>Delete</button>
+                          <button type="button" onClick={() => onDeleteEvent(event)}>{t('delete')}</button>
                         )}
                       </span>
                     )}
@@ -131,19 +143,19 @@ export function TrackEditor({
               </span>
               <div className="track-appearance-controls">
                 <label className="track-color-control">
-                  <span>Color</span>
+                  <span>{t('color')}</span>
                   <input
                     type="color"
-                    aria-label={`Color for ${track.title}`}
+                    aria-label={t('colorFor', { color: t('color'), title: track.title })}
                     value={getTrackColor(track.color, index)}
                     disabled={!onTrackAppearanceChange}
                     onChange={(event) => onTrackAppearanceChange?.(track.id, { color: event.target.value })}
                   />
                 </label>
                 <label className="track-font-family-control">
-                  <span>Font</span>
+                  <span>{t('font')}</span>
                   <select
-                    aria-label={`Font for ${track.title}`}
+                    aria-label={t('fontFor', { font: t('font'), title: track.title })}
                     value={getTrackFontFamily(track.fontFamily)}
                     disabled={!onTrackAppearanceChange}
                     onChange={(event) => onTrackAppearanceChange?.(track.id, { fontFamily: event.target.value })}
@@ -159,22 +171,22 @@ export function TrackEditor({
                   <label>
                     <input
                       type="checkbox"
-                      aria-label={`Bold for ${track.title}`}
+                      aria-label={t('boldFor', { bold: t('bold'), title: track.title })}
                       checked={getTrackFontWeight(index, track.bold) === 700}
                       disabled={!onTrackAppearanceChange}
                       onChange={(event) => onTrackAppearanceChange?.(track.id, { bold: event.target.checked })}
                     />
-                    Bold
+                    {t('bold')}
                   </label>
                   <label>
                     <input
                       type="checkbox"
-                      aria-label={`Italic for ${track.title}`}
+                      aria-label={t('italicFor', { italic: t('italic'), title: track.title })}
                       checked={getTrackFontStyle(index, track.italic) === 'italic'}
                       disabled={!onTrackAppearanceChange}
                       onChange={(event) => onTrackAppearanceChange?.(track.id, { italic: event.target.checked })}
                     />
-                    Italic
+                    {t('italic')}
                   </label>
                 </div>
               </div>

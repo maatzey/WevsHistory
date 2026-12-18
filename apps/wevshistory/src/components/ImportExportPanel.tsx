@@ -9,6 +9,7 @@ import {
   parseProjectJson,
 } from '../services/importExport'
 import { ExportPanel } from './ExportPanel'
+import { useI18n } from '../i18n'
 
 interface ImportExportPanelProps {
   project: ComparisonProject
@@ -21,6 +22,7 @@ export function ImportExportPanel({
   existingTracks,
   onImport,
 }: ImportExportPanelProps) {
+  const { t } = useI18n()
   const [preview, setPreview] = useState<ComparisonProject | null>(null)
   const [issues, setIssues] = useState<ImportIssue[]>([])
   const [mode, setMode] = useState<'new' | 'append'>('new')
@@ -48,35 +50,35 @@ export function ImportExportPanel({
   return (
     <section className="import-export-panel" aria-labelledby="data-tools-heading">
       <div className="import-export-heading">
-        <h3 id="data-tools-heading">Project tools</h3>
+        <h3 id="data-tools-heading">{t('projectTools')}</h3>
         <button
           type="button"
           className="data-tools-toggle"
           aria-controls="project-tools-content"
           aria-expanded={!isCollapsed}
-          aria-label={`${isCollapsed ? 'Show' : 'Hide'} project tools`}
+          aria-label={isCollapsed ? t('showProjectTools') : t('hideProjectTools')}
           onClick={() => setIsCollapsed((collapsed) => !collapsed)}
         >
-          {isCollapsed ? 'Show tools' : 'Hide tools'}
+          {isCollapsed ? t('showProjectTools') : t('hideProjectTools')}
         </button>
       </div>
 
       <div id="project-tools-content" className="import-export-content" hidden={isCollapsed}>
-        <h4 className="project-files-heading">Project files</h4>
+        <h4 className="project-files-heading">{t('projectFiles')}</h4>
         <div className="file-actions">
           <button
             type="button"
             onClick={() => downloadProjectFile(createJsonBlob(project), `${project.title || 'project'}.json`)}
           >
-            Export JSON
+            {t('exportJson')}
           </button>
           <button
             type="button"
             onClick={() => downloadProjectFile(createCsvBlob(project), `${project.title || 'project'}.csv`)}
           >
-            Export CSV
+            {t('exportCsv')}
           </button>
-          <label className="import-file-label" htmlFor="project-file">Import JSON or CSV</label>
+          <label className="import-file-label" htmlFor="project-file">{t('importJsonCsv')}</label>
           <input
             id="project-file"
             type="file"
@@ -97,15 +99,20 @@ export function ImportExportPanel({
         {preview && issues.length === 0 && (
           <div className="import-preview" aria-live="polite">
             <strong>{preview.title}</strong>
-            <span>{preview.tracks.length} tracks · {preview.tracks.reduce((total, track) => total + track.events.length, 0)} events</span>
+            <span>
+              {preview.tracks.length} {t('tracks')} · {' '}
+              {preview.tracks.reduce((total, track) => total + track.events.length, 0)} {t('events')}
+            </span>
             {mode === 'append' && conflictCount > 0 && (
               <p>
-                {conflictCount} imported track{conflictCount === 1 ? ' matches' : 's match'} existing track titles or IDs.
-                Adding keeps current tracks unchanged. ID conflicts get new IDs; duplicate titles may remain.
+                {t('importConflict', {
+                  count: conflictCount,
+                  plural: conflictCount === 1 ? '' : 's',
+                })}
               </p>
             )}
             <fieldset>
-              <legend>Import mode</legend>
+              <legend>{t('importMode')}</legend>
               <label>
                 <input
                   type="radio"
@@ -113,7 +120,7 @@ export function ImportExportPanel({
                   checked={mode === 'new'}
                   onChange={() => setMode('new')}
                 />
-                Import as a new project
+                {t('importAsNew')}
               </label>
               <label>
                 <input
@@ -122,11 +129,11 @@ export function ImportExportPanel({
                   checked={mode === 'append'}
                   onChange={() => setMode('append')}
                 />
-                Add tracks to the current project
+                {t('addTracksToCurrent')}
               </label>
             </fieldset>
             <button type="button" onClick={() => onImport(preview, mode)}>
-              Confirm import
+              {t('confirmImport')}
             </button>
           </div>
         )}

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import type { DatePrecision, TimelineEvent } from '../types/event'
 import type { Track } from '../types/track'
 import { validateEvent, type ValidationIssue } from '../utils/validation'
+import { useI18n } from '../i18n'
 
 interface EventFormProps {
   tracks: Track[]
@@ -21,6 +22,7 @@ function datePlaceholder(precision: DatePrecision) {
 }
 
 export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFormProps) {
+  const { t } = useI18n()
   const initialEndDate =
     initialEvent && 'endDate' in initialEvent
       ? initialEvent.endDate
@@ -65,7 +67,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
     }
 
     if (eventType === 'period' && !endDate.trim()) {
-      setIssues([{ field: 'endDate', message: 'An end date is required for a period.' }])
+      setIssues([{ field: 'endDate', message: t('endDateRequired') }])
       return
     }
 
@@ -102,9 +104,9 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
     <form
       className="event-form"
       onSubmit={submit}
-      aria-label={initialEvent ? 'Edit event' : 'Create an event'}
+      aria-label={initialEvent ? t('editEvent') : t('addEvent')}
     >
-      <label htmlFor="event-track">History track</label>
+      <label htmlFor="event-track">{t('historyTrack')}</label>
       <select
         id="event-track"
         value={trackId}
@@ -112,14 +114,14 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
         aria-invalid={Boolean(issueFor('trackId'))}
         aria-describedby={issueFor('trackId') ? 'event-track-error' : undefined}
       >
-        <option value="">Select a track</option>
+        <option value="">{t('selectTrack')}</option>
         {tracks.map((track) => (
           <option value={track.id} key={track.id}>{track.title}</option>
         ))}
       </select>
       {issueFor('trackId') && <p id="event-track-error" className="field-error">{issueFor('trackId')}</p>}
 
-      <label htmlFor="event-title">Event title</label>
+      <label htmlFor="event-title">{t('eventTitle')}</label>
       <input
         id="event-title"
         value={title}
@@ -129,21 +131,21 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
       />
       {issueFor('title') && <p id="event-title-error" className="field-error">{issueFor('title')}</p>}
 
-      <label htmlFor="event-description">Description</label>
+      <label htmlFor="event-description">{t('description')}</label>
       <textarea
         id="event-description"
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
 
-      <label htmlFor="event-category">Category</label>
+      <label htmlFor="event-category">{t('category')}</label>
       <input
         id="event-category"
         value={category}
         onChange={(event) => setCategory(event.target.value)}
       />
 
-      <label htmlFor="event-citation">Source citation</label>
+      <label htmlFor="event-citation">{t('sourceCitation')}</label>
       <input
         id="event-citation"
         value={citation}
@@ -151,7 +153,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
       />
 
       <fieldset>
-        <legend>Date type</legend>
+        <legend>{t('dateType')}</legend>
         <label>
           <input
             type="radio"
@@ -160,7 +162,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
             checked={eventType === 'point'}
             onChange={() => setEventType('point')}
           />
-          Point event
+          {t('pointEvent')}
         </label>
         <label>
           <input
@@ -170,11 +172,11 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
             checked={eventType === 'period'}
             onChange={() => setEventType('period')}
           />
-          Date range
+          {t('dateRangeEvent')}
         </label>
       </fieldset>
 
-      <label htmlFor="event-start-date">Start date</label>
+      <label htmlFor="event-start-date">{t('startDate')}</label>
       <input
         id="event-start-date"
         value={startDate}
@@ -184,7 +186,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
         aria-describedby={issueFor('startDate') ? 'event-start-date-error' : undefined}
       />
       {issueFor('startDate') && <p id="event-start-date-error" className="field-error">{issueFor('startDate')}</p>}
-      <label htmlFor="event-start-precision">Start precision</label>
+      <label htmlFor="event-start-precision">{t('startPrecision')}</label>
       <select
         id="event-start-precision"
         value={startDatePrecision}
@@ -194,14 +196,14 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
           }
         }}
       >
-        <option value="year">Year</option>
-        <option value="month">Year and month</option>
-        <option value="day">Full date</option>
+        <option value="year">{t('year')}</option>
+        <option value="month">{t('yearMonth')}</option>
+        <option value="day">{t('fullDate')}</option>
       </select>
 
       {eventType === 'period' && (
         <>
-          <label htmlFor="event-end-date">End date</label>
+          <label htmlFor="event-end-date">{t('endDate')}</label>
           <input
             id="event-end-date"
             value={endDate}
@@ -211,7 +213,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
             aria-describedby={issueFor('endDate') ? 'event-end-date-error' : undefined}
           />
           {issueFor('endDate') && <p id="event-end-date-error" className="field-error">{issueFor('endDate')}</p>}
-          <label htmlFor="event-end-precision">End precision</label>
+          <label htmlFor="event-end-precision">{t('endPrecision')}</label>
           <select
             id="event-end-precision"
             value={endDatePrecision}
@@ -221,19 +223,19 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
               }
             }}
           >
-            <option value="year">Year</option>
-            <option value="month">Year and month</option>
-            <option value="day">Full date</option>
+            <option value="year">{t('year')}</option>
+            <option value="month">{t('yearMonth')}</option>
+            <option value="day">{t('fullDate')}</option>
           </select>
         </>
       )}
 
       <button type="submit" disabled={!tracks.length}>
-        {initialEvent ? 'Update' : 'Add event'}
+        {initialEvent ? t('update') : t('add')}
       </button>
       {onCancel && (
         <button type="button" className="secondary-button" onClick={onCancel}>
-          Cancel editing
+          {t('cancelEditing')}
         </button>
       )}
     </form>

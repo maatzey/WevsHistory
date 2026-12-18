@@ -34,13 +34,13 @@ describe('ImportExportPanel', () => {
     const file = new File([serializeProjectJson(project)], 'project.json', {
       type: 'application/json',
     })
-    await user.upload(screen.getByLabelText('Import JSON or CSV'), file)
-    await screen.findByRole('group', { name: 'Import mode' })
+    await user.upload(screen.getByLabelText('Importuj JSON lub CSV'), file)
+    await screen.findByRole('group', { name: 'Tryb importu' })
 
     expect(screen.queryByText(/match existing track titles or IDs/)).not.toBeInTheDocument()
 
-    await user.click(screen.getByLabelText('Add tracks to the current project'))
-    expect(screen.getByText(/1 imported track matches existing track titles or IDs/)).toBeInTheDocument()
-    expect(screen.getByText(/duplicate titles may remain/)).toBeInTheDocument()
+    await user.click(screen.getByLabelText('Dodaj linie do bieżącego projektu'))
+    expect(screen.getByText(/zaimportowanych linii ma zgodne nazwy/i)).toBeInTheDocument()
+    expect(screen.getByText(/zduplikowane nazwy mogą pozostać/i)).toBeInTheDocument()
   })
 })

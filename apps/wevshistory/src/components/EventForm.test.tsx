@@ -18,10 +18,10 @@ describe('EventForm', () => {
     const onSubmit = vi.fn()
     render(<EventForm tracks={[track]} onSubmit={onSubmit} />)
 
-    expect(screen.getByLabelText('History track')).toBeInTheDocument()
-    await user.type(screen.getByLabelText('Event title'), 'Founding')
-    await user.type(screen.getByLabelText('Start date'), '1260')
-    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    expect(screen.getByLabelText('Linia historii')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Founding')
+    await user.type(screen.getByLabelText('Data początku'), '1260')
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
 
     expect(onSubmit).toHaveBeenCalledOnce()
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
@@ -36,15 +36,15 @@ describe('EventForm', () => {
     const user = userEvent.setup()
     render(<EventForm tracks={[track]} onSubmit={vi.fn()} />)
 
-    await user.click(screen.getByRole('button', { name: 'Add event' }))
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
     expect(screen.getByText('An event title is required.')).toBeInTheDocument()
     expect(screen.getByText('A date is required.')).toBeInTheDocument()
 
-    await user.click(screen.getByLabelText('Date range'))
-    await user.type(screen.getByLabelText('Event title'), 'Siege')
-    await user.type(screen.getByLabelText('Start date'), '1200')
-    await user.click(screen.getByRole('button', { name: 'Add event' }))
-    expect(screen.getByText('An end date is required for a period.')).toBeInTheDocument()
+    await user.click(screen.getByLabelText('Zakres dat'))
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Siege')
+    await user.type(screen.getByLabelText('Data początku'), '1200')
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+    expect(screen.getByText('Data końca jest wymagane dla zakresu.')).toBeInTheDocument()
   })
 
   it('updates an existing event with the same stable ID', async () => {
@@ -66,10 +66,10 @@ describe('EventForm', () => {
       />,
     )
 
-    const title = screen.getByLabelText('Event title')
+    const title = screen.getByLabelText('Nazwa zdarzenia')
     await user.clear(title)
     await user.type(title, 'New title')
-    await user.click(screen.getByRole('button', { name: 'Update' }))
+    await user.click(screen.getByRole('button', { name: 'Zaktualizuj' }))
 
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
       id: 'event-stable',

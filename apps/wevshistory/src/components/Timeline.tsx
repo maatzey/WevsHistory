@@ -12,6 +12,7 @@ import {
   getTrackFontStyle,
   getTrackFontWeight,
 } from '../utils/trackAppearance'
+import { useI18n } from '../i18n'
 
 const UNCATEGORIZED = 'Uncategorized'
 interface TimelineProps {
@@ -85,6 +86,7 @@ interface MonthTick {
 }
 
 export function Timeline({ tracks, datasetVersion, editingEventId }: TimelineProps) {
+  const { t } = useI18n()
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState(0)
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null)
@@ -246,13 +248,13 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
             role="img"
             aria-labelledby="timeline-glyph-title"
           >
-            <title id="timeline-glyph-title">Two histories share one time scale</title>
+            <title id="timeline-glyph-title">{t('sharedTimeScale')}</title>
             <path d="M7 17h40M7 37h40M14 12v10m13-10v10m13-10v10M14 32v10m13-10v10m13-10v10" fill="none" stroke="currentColor" strokeWidth="1.5" />
             <circle cx="27" cy="17" r="3" fill="currentColor" />
             <circle cx="40" cy="37" r="3" fill="currentColor" />
           </svg>
-          <h3>Your shared timeline starts here</h3>
-          <p>Add a history track to prepare the comparison. Events and dates will appear here.</p>
+          <h3>{t('emptyTimelineTitle')}</h3>
+          <p>{t('emptyTimelineText')}</p>
         </div>
       </div>
     )
@@ -472,12 +474,12 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
   return (
     <div className="timeline-lanes">
       {scale && (
-        <div className="timeline-controls" aria-label="Timeline zoom and pan controls">
+        <div className="timeline-controls" aria-label={t('exportTimeline')}>
           <button
             type="button"
             className="timeline-pan-button"
-            aria-label="Scroll to earlier dates"
-            title="Scroll to earlier dates"
+            aria-label={t('timelineScrollEarlier')}
+            title={t('timelineScrollEarlier')}
             onClick={() => {
               pendingPan.current = null
               setPan((value) => constrainPan(value + 180))
@@ -486,19 +488,19 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
             {'<'}
           </button>
           <button type="button" onClick={() => changeZoom(-1)}>
-            Zoom out
+            {t('zoomOut')}
           </button>
           <button type="button" onClick={() => { setZoom(1); setPan(0) }}>
-            Reset view
+            {t('resetView')}
           </button>
           <button type="button" onClick={() => changeZoom(1)}>
-            Zoom in
+            {t('zoomIn')}
           </button>
           <button
             type="button"
             className="timeline-pan-button"
-            aria-label="Scroll to later dates"
-            title="Scroll to later dates"
+            aria-label={t('timelineScrollLater')}
+            title={t('timelineScrollLater')}
             onClick={() => {
               pendingPan.current = null
               setPan((value) => constrainPan(value - 180))
@@ -513,13 +515,13 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
         className="timeline-svg"
         viewBox={`0 0 ${renderedViewWidth} ${renderedSvgHeight}`}
         role="img"
-        aria-label="Multi-track comparison on a shared time scale"
+        aria-label={t('timelineAria')}
         onPointerDown={beginPan}
         onPointerMove={movePan}
         onPointerUp={endPan}
         onPointerCancel={endPan}
       >
-        <title>Multi-track comparison</title>
+        <title>{t('timelineAria')}</title>
         {scale && (
           <g className="svg-grid-major">
             <line
@@ -770,27 +772,27 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
         })}
       </svg>
       </div>
-      <div className="timeline-legend" role="note" aria-label="Timeline legend">
+      <div className="timeline-legend" role="note" aria-label={t('timelineAria')}>
         <span className="legend-key">
           <span className="legend-exact-point" aria-hidden="true" />
-          Exact date
+          {t('exactDate')}
         </span>
         <span className="legend-key">
           <span className="legend-approximate-point" aria-hidden="true" />
-          Approximate: year or month
+          {t('approximateDate')}
         </span>
         <span className="legend-key">
           <span className="legend-period" aria-hidden="true" />
-          Date range
+          {t('dateRange')}
         </span>
         <span className="legend-key">
           <span className="legend-arrow" aria-hidden="true" />
-          Time direction
+          {t('timeDirection')}
         </span>
       </div>
       {categories.length > 0 && (
-        <fieldset className="timeline-category-filters" aria-label="Event category visibility">
-          <legend>Event categories</legend>
+        <fieldset className="timeline-category-filters" aria-label={t('eventCategories')}>
+          <legend>{t('eventCategories')}</legend>
           {categories.map((category) => (
             <label key={category}>
               <input
@@ -812,20 +814,25 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
       )}
       {chronologicalSummary.length > 0 && (
         <section className="timeline-summary" aria-labelledby="timeline-summary-heading">
-          <h3 id="timeline-summary-heading">Chronological summary</h3>
+          <h3 id="timeline-summary-heading">{t('chronologicalSummary')}</h3>
+          <div className="timeline-summary-header" aria-hidden="true">
+            <span>{t('summaryDate')}</span>
+            <span>{t('summaryTrack')}</span>
+            <span>{t('summaryEvent')}</span>
+          </div>
           <ol>
             {chronologicalSummary.map((item) => (
               <li key={`${item.event.id}-${item.kind}`}>
                 <button type="button" onClick={() => setSelectedEventId(item.event.id)}>
                   <span className="timeline-summary-date">{item.event.startDate}</span>
+                  <span className="timeline-summary-track">{item.track.title}</span>
                   <span className="timeline-summary-copy">
                     <strong>{item.event.title}</strong>
                     {item.endUnit !== undefined && 'endDate' in item.event && item.event.endDate !== undefined && (
                       <small>
-                        End · {item.event.endDate}
+                        {t('endDate')} · {item.event.endDate}
                       </small>
                     )}
-                    <small>{item.track.title}</small>
                   </span>
                 </button>
               </li>
@@ -838,24 +845,24 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
           <strong>{selectedEvent.title}</strong>
           <span>{eventDateLabel(selectedEvent)}</span>
           {selectedEvent.description && <p>{selectedEvent.description}</p>}
-          {selectedEvent.category && <span>Category: {selectedEvent.category}</span>}
+          {selectedEvent.category && <span>{t('category')}: {selectedEvent.category}</span>}
           {selectedEvent.sources.map((source, index) => (
             <span key={`${source.citation}-${index}`}>
-              Source: {source.url ? (
+              {t('source')}: {source.url ? (
                 <a
                   className="timeline-source-link"
                   href={source.url}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {source.citation} — open source
+                  {source.citation} — {t('openSource')}
                 </a>
               ) : source.citation}
             </span>
           ))}
           {selectedEvent.id.startsWith('showcase-') && (
             <button type="button" onClick={downloadCorrectionProposal}>
-              Download correction proposal
+              {t('correctionProposal')}
             </button>
           )}
         </div>

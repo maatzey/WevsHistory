@@ -13,10 +13,12 @@ import type { TimelineEvent } from './types/event'
 import type { ComparisonProject } from './types/project'
 import { createProject, readAllProjects, updateProject } from './services/storage'
 import { getTrackColor, getTrackFontFamily } from './utils/trackAppearance'
+import { useI18n } from './i18n'
 import './App.css'
 
 function App() {
-  const [projectTitle, setProjectTitle] = useState('Untitled comparison')
+  const { t, language, setLanguage } = useI18n()
+  const [projectTitle, setProjectTitle] = useState('')
   const [tracks, setTracks] = useState<Track[]>([])
   const [trackName, setTrackName] = useState('')
   const [trackNameError, setTrackNameError] = useState('')
@@ -31,12 +33,9 @@ function App() {
   const [readOnlyExample, setReadOnlyExample] = useState(false)
   const [showcaseDatasetVersion, setShowcaseDatasetVersion] = useState<string | undefined>()
   const [isEditorCollapsed, setIsEditorCollapsed] = useState(false)
-  const [savedProjects, setSavedProjects] = useState<ComparisonProject[]>([])
-
   useEffect(() => {
     readAllProjects()
       .then((projects) => {
-        setSavedProjects(projects)
         if (projects.length) {
           const project = projects[0]
           setProjectId(project.id)
@@ -45,10 +44,10 @@ function App() {
           setCreatedAt(project.createdAt)
           setProjectPersisted(true)
           setStorageState('ready')
-          setStorageMessage('Project restored from local browser storage.')
+          setStorageMessage(t('projectRestored'))
         } else {
           setStorageState('empty')
-          setStorageMessage('No saved projects yet.')
+          setStorageMessage(t('noSavedProjects'))
         }
       })
       .catch((error: unknown) => {
@@ -56,7 +55,7 @@ function App() {
         setStorageMessage(
           error instanceof Error
             ? error.message
-            : 'Local project storage is unavailable.',
+            : t('storageUnavailable'),
         )
       })
   }, [])
@@ -64,7 +63,7 @@ function App() {
   async function persistProject(title: string, nextTracks: Track[]) {
     const project: ComparisonProject = {
       id: projectId,
-      title: title.trim() || 'Untitled comparison',
+      title: title.trim() || t('untitledComparison'),
       createdAt,
       updatedAt: new Date().toISOString(),
       tracks: nextTracks,
@@ -77,17 +76,11 @@ function App() {
         await createProject(project)
         setProjectPersisted(true)
       }
-      setSavedProjects((projects) => {
-        const remaining = projects.filter((item) => item.id !== project.id)
-        return [project, ...remaining].sort((left, right) =>
-          right.updatedAt.localeCompare(left.updatedAt),
-        )
-      })
       setStorageState('ready')
-      setStorageMessage('Saved locally in this browser.')
+      setStorageMessage(t('savedLocally'))
     } catch (error) {
       setStorageState('error')
-      setStorageMessage(error instanceof Error ? error.message : 'The project could not be saved.')
+      setStorageMessage(error instanceof Error ? error.message : t('projectSaveFailed'))
     }
   }
 
@@ -112,12 +105,12 @@ function App() {
       try {
         await updateProject(projectWithAppearance)
         setStorageState('ready')
-        setStorageMessage('Imported project saved locally.')
+        setStorageMessage(t('importedSaved'))
       } catch (error) {
         setStorageState('error')
-        setStorageMessage(error instanceof Error ? error.message : 'The imported project could not be saved.')
+        setStorageMessage(error instanceof Error ? error.message : t('projectSaveFailed'))
       }
-      setMessage('Imported project loaded.')
+      setMessage(t('importedLoaded'))
       return
     }
 
@@ -137,7 +130,7 @@ function App() {
     const nextTracks = [...tracks, ...appendedTracks]
     setTracks(nextTracks)
     await persistProject(projectTitle, nextTracks)
-    setMessage(`Added ${appendedTracks.length} tracks from the imported project.`)
+    setMessage(t('importedTracksAdded', { count: appendedTracks.length }))
   }
 
   function openShowcase(editable: boolean, showcaseId = 'showcase-inventions') {
@@ -153,14 +146,14 @@ function App() {
     setProjectPersisted(editable)
     setShowStartScreen(false)
     setMessage(editable
-      ? 'A separate editable local copy of the example is open.'
-      : 'The reviewed example is open read-only.')
+      ? t('editableCopyOpened')
+      : t('reviewedReadOnly'))
   }
 
   function createBlankProject() {
     setShowcaseDatasetVersion(undefined)
     setProjectId(crypto.randomUUID())
-    setProjectTitle('Untitled comparison')
+    setProjectTitle(t('untitledComparison'))
     setCreatedAt(new Date().toISOString())
     setTracks([])
     setReadOnlyExample(false)
@@ -195,28 +188,15 @@ function App() {
     setReadOnlyExample(false)
     setShowcaseDatasetVersion(undefined)
     void persistProject(projectTitle, nextTracks)
-    setMessage(`Dodano gotową historię: ${showcase.topic}.`)
-  }
-
-  function openSavedProject(project: ComparisonProject) {
-    setProjectId(project.id)
-    setProjectTitle(project.title)
-    setCreatedAt(project.createdAt)
-    setTracks(project.tracks)
-    setReadOnlyExample(false)
-    setProjectPersisted(true)
-    setShowcaseDatasetVersion(undefined)
-    setShowStartScreen(false)
-    setStorageState('ready')
-    setStorageMessage('Saved project restored from local browser storage.')
+    setMessage(t('readyHistoryAdded', { title: showcase.topic }))
   }
 
   function addTrack(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const title = trackName.trim()
     if (!title) {
-      setMessage('Enter a name for this history.')
-      setTrackNameError('Enter a name for this history.')
+      setMessage(t('enterTrackName'))
+      setTrackNameError(t('enterTrackName'))
       return
     }
     setTrackNameError('')
@@ -235,7 +215,7 @@ function App() {
     setTracks(nextTracks)
     void persistProject(projectTitle, nextTracks)
     setTrackName('')
-    setMessage(`${title} added to this comparison.`)
+    setMessage(t('trackAdded', { title }))
   }
 
   function addEvent(event: TimelineEvent) {
@@ -246,7 +226,7 @@ function App() {
     )
     setTracks(nextTracks)
     void persistProject(projectTitle, nextTracks)
-    setMessage(`${event.title} added to the comparison.`)
+    setMessage(t('eventAdded', { title: event.title }))
   }
 
   function updateEvent(event: TimelineEvent) {
@@ -259,7 +239,7 @@ function App() {
     setTracks(nextTracks)
     void persistProject(projectTitle, nextTracks)
     setEditingEvent(undefined)
-    setMessage(`${event.title} updated in the comparison.`)
+    setMessage(t('eventUpdated', { title: event.title }))
   }
 
   function updateTrackAppearance(
@@ -281,7 +261,7 @@ function App() {
     setTracks(nextTracks)
     void persistProject(projectTitle, nextTracks)
     if (editingEvent?.id === event.id) setEditingEvent(undefined)
-    setMessage(`${event.title} deleted from the comparison.`)
+    setMessage(t('eventDeleted', { title: event.title }))
   }
 
   return (
@@ -291,13 +271,26 @@ function App() {
           <span className="brand-mark" aria-hidden="true">W</span>
           <span>WevsHistory</span>
         </a>
-        <button
-          type="button"
-          className="header-projects-button"
-          onClick={() => setShowStartScreen(true)}
-        >
-          My projects
-        </button>
+        <div className="header-actions">
+          <div className="language-switch" role="group" aria-label={t('languageLabel')}>
+            <button
+              type="button"
+              className={language === 'pl' ? 'language-switch-button is-active' : 'language-switch-button'}
+              aria-pressed={language === 'pl'}
+              onClick={() => setLanguage('pl')}
+            >
+              PL
+            </button>
+            <button
+              type="button"
+              className={language === 'en' ? 'language-switch-button is-active' : 'language-switch-button'}
+              aria-pressed={language === 'en'}
+              onClick={() => setLanguage('en')}
+            >
+              EN
+            </button>
+          </div>
+        </div>
       </header>
 
       <main>
@@ -306,24 +299,19 @@ function App() {
             onOpenExample={(showcaseId) => openShowcase(false, showcaseId)}
             onCopyExample={(showcaseId) => openShowcase(true, showcaseId)}
             onCreateBlank={createBlankProject}
-            savedProjects={savedProjects}
-            onOpenProject={openSavedProject}
           />
         ) : (
           <>
         <section className="workspace-intro" aria-labelledby="page-title">
           <div className="intro-copy">
-            <p className="eyebrow">COMPARATIVE HISTORY · PHASE 1</p>
-            <h1 id="page-title">See histories in the same moment.</h1>
-            <p className="intro-description">
-              Build parallel tracks for places, people, organizations, or ideas.
-              Every history will share one time scale.
-            </p>
+            <p className="eyebrow">{t('comparativeHistory')}</p>
+            <h1 id="page-title">{t('workspaceTitle')}</h1>
+            <p className="intro-description">{t('workspaceDescription')}</p>
           </div>
           <label className="project-field">
-            <span>Project name</span>
+            <span>{t('projectName')}</span>
             <input
-              aria-label="Project name"
+              aria-label={t('projectName')}
               value={projectTitle}
               onChange={(event) => setProjectTitle(event.target.value)}
               onBlur={() => void persistProject(projectTitle, tracks)}
@@ -341,12 +329,15 @@ function App() {
           >
             <div className="panel-heading">
               <div>
-                <p className="eyebrow">YOUR COMPARISON</p>
-                <h2 id="tracks-heading">History tracks</h2>
+                <p className="eyebrow">{t('yourComparison')}</p>
+                <h2 id="tracks-heading">{t('historyTracks')}</h2>
               </div>
               <span
                 className="count-badge"
-                aria-label={`${tracks.length} ${tracks.length === 1 ? 'track' : 'tracks'}`}
+                aria-label={t('tracksCount', {
+                  count: tracks.length,
+                  trackWord: tracks.length === 1 ? t('trackSingular') : t('trackPlural'),
+                })}
               >
                 {String(tracks.length).padStart(2, '0')}
               </span>
@@ -379,7 +370,7 @@ function App() {
             />
             {tracks.length > 0 && !readOnlyExample && (
               <div className="event-editor">
-                <h3>{editingEvent ? 'Edit event' : 'Add an event'}</h3>
+                <h3>{editingEvent ? t('editEvent') : t('addEvent')}</h3>
                 <EventForm
                   key={editingEvent?.id ?? 'new-event'}
                   tracks={tracks}
@@ -401,8 +392,8 @@ function App() {
               onImport={(project, mode) => void importProject(project, mode)}
             />
             <p className="storage-note">
-              {storageState === 'loading' && 'Loading local projects...'}
-              {storageState === 'empty' && 'No saved projects yet. Changes will be saved locally.'}
+              {storageState === 'loading' && t('storageLoading')}
+              {storageState === 'empty' && t('storageEmpty')}
               {(storageState === 'ready' || storageState === 'error') && storageMessage}
             </p>
           </section>
@@ -410,11 +401,11 @@ function App() {
           <section className="timeline-panel" aria-labelledby="timeline-heading">
             <div className="panel-heading timeline-heading">
               <div>
-                <p className="eyebrow">SHARED TIME SCALE</p>
-                <h2 id="timeline-heading">{projectTitle || 'Untitled comparison'}</h2>
+                <p className="eyebrow">{t('sharedTimeScale')}</p>
+                <h2 id="timeline-heading">{projectTitle || t('untitledComparison')}</h2>
               </div>
               <div className="timeline-heading-actions">
-                <span className="timeline-status">{readOnlyExample ? 'SHOWCASE · READ-ONLY' : 'DRAFT'}</span>
+                <span className="timeline-status">{readOnlyExample ? t('showcaseReadOnly') : t('draft')}</span>
                 <button
                   type="button"
                   className="editor-toggle"
@@ -422,7 +413,7 @@ function App() {
                   aria-expanded={!isEditorCollapsed}
                   onClick={() => setIsEditorCollapsed((collapsed) => !collapsed)}
                 >
-                  {isEditorCollapsed ? 'Show editor' : 'Hide editor'}
+                  {isEditorCollapsed ? t('showEditor') : t('hideEditor')}
                 </button>
               </div>
             </div>
@@ -443,7 +434,7 @@ function App() {
 
       <footer className="app-footer">
         <span>WevsHistory</span>
-        <span>Keep the dates. See the connections.</span>
+        <span>{t('footerTagline')}</span>
       </footer>
     </div>
   )

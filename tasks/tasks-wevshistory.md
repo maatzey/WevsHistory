@@ -7,6 +7,7 @@ The executable React + TypeScript + Vite application lives in `apps/wevshistory/
 - `index.html` — web application entry point.
 - `package.json`, `vite.config.ts`, `vitest.config.ts`, `tsconfig*.json` — project dependencies and configuration.
 - `src/main.tsx` — React initialization and application mounting.
+- `src/i18n.tsx` — Polish/English language context, persisted language choice, and UI translations.
 - `src/App.tsx` — main application layout and view composition.
 - `src/App.css`, `src/index.css` — workspace and global responsive styling.
 - `src/App.test.tsx`, `src/test-setup.ts` — accessible shell behavior tests and test setup.
@@ -20,7 +21,7 @@ The executable React + TypeScript + Vite application lives in `apps/wevshistory/
 - `src/services/storage.ts` — local data persistence through IndexedDB and `idb`.
 - `src/services/importExport.ts` — CSV/JSON import and export, and file validation.
 - `src/services/gedcom.ts` — GEDCOM parsing and data mapping (Phase 2).
-- `src/data/showcase-*.json` — built-in, reviewed, read-only showcase collections with sources. The Phase 1 catalog covers inventions, music and art, world buildings, and world wars.
+- `src/data/showcase-*.json` — built-in, reviewed, read-only showcase collections with sources. The Phase 1 catalog covers inventions, music and art, modern Polish history, and world wars.
 - `src/services/imageExport.ts` — SVG/PNG export and PDF generation through jsPDF.
 - `src/utils/date.test.ts` — tests for date parsing, sorting, and formatting.
 - `src/services/storage.test.ts` — tests for IndexedDB, reading, writing, and error handling.
@@ -101,6 +102,7 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 3.15 Make the timeline legend neutral gray and independent of track colors.
   - [x] 3.16 Prevent track and event text selection and remove mouse-hover text highlighting in SVG.
   - [x] 3.17 Add tests for grid density, leader lines, timeline height, control order, and legend appearance.
+  - [x] 3.18 Add a dedicated track-name column to the chronological summary and keep the date, track and event columns aligned on desktop and mobile.
 
 - [ ] 4.0 Add local persistence and data import/export
   - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.
@@ -148,6 +150,8 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 6.9 Build a start screen with four showcased comparison cards for inventions, music and art, world buildings, and world wars; show each topic, period, track count, and last-reviewed date and let users open a collection read-only or make a separate local editable copy. Keep create and import actions available outside the collection cards.
   - [x] 6.10 Let users preview and download a correction-proposal JSON containing only the selected public event's proposed changes, dataset/version and event IDs, reason, and source references; test that it excludes the user's project and is not transmitted automatically.
   - [x] 6.11 Document the manual maintainer review process; publish accepted corrections by updating the versioned static collection and its review date, then releasing the updated app.
+  - [x] 6.12 Replace the world-buildings showcase card with a scoped modern Polish-history showcase imported from the reviewed CSV dataset.
+  - [x] 6.13 Allow a custom comparison to append tracks from any ready-made showcase without changing the published collection.
 
 - [ ] 7.0 Add visualization export and print support
   - [x] 7.1 Export the visible timeline to PNG at screen resolution (72 DPI).
@@ -172,3 +176,5 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 8.10 Update the README with the approved stack, Node/npm requirements, installation, development, tests, build, and limitations.
   - [x] 8.11 Verify Phase 1 criteria: the start screen presents the featured example and create/import actions; users can compare tracks, inspect sources, keep projects local, import/export CSV/JSON, and export PNG/PDF. GEDCOM is not a Phase 1 gate.
   - [x] 8.12 Test that opening or copying an example does not alter the published collection, and that users understand a correction proposal is only exported—not automatically sent or published.
+  - [ ] 8.13 Add a Polish/English language switch in the top-right corner and keep every interface string available in both languages. Polish is the default.
+  - [x] 8.14 Do not present user projects as account-backed or maintain a project-list screen; data remains browser-local and is restored only for the active browser profile.

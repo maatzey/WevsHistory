@@ -1,6 +1,6 @@
 # WevsHistory - System Architecture
 
-> **Status: Implementation started.** The React + TypeScript + Vite application shell and initial project/track/event types are in `apps/wevshistory/`. Storage, import/export, the timeline interactions, and the privacy guarantees are not yet implemented or verified.
+> **Status: Implementation in progress.** The React + TypeScript + Vite application includes project, track, event, CSV/JSON, showcase, timeline, export, Polish/English UI, and browser-local storage features. Deployable static files are served by GitHub Pages; no account or project server is part of the architecture.
 
 ## 1. Purpose and guiding principles
 
@@ -15,6 +15,7 @@ The architecture is designed around these principles:
 5. **Represent both moments and periods.** A battle may be a dated event; a campaign or historical process may span a range of dates.
 6. **Make uncertainty and sources visible.** A year-only date must not look like a complete date, and historical claims should have citations.
 7. **Separate content from the visualization engine.** One reviewed example collection demonstrates the app; users can create or import other histories.
+8. **Maintain complete Polish and English UI coverage.** Interface copy and controls are provided in both languages, while the selected language is stored only in the browser.
 
 ## 2. Architecture at a glance
 
@@ -69,6 +70,7 @@ The browser is where the application runs and where user-created projects are pr
 | jsPDF | PDF export | Creates a PDF file in the browser from the timeline output. |
 | Vitest and React Testing Library | Automated tests | Check the data rules and user interface without publishing the app. |
 | Cloudflare Pages | First static-hosting candidate | Publish the built files on a no-cost plan if its current limits and policies fit. The MVP should not need a user-data server or paid database. |
+| `src/i18n.tsx` | UI language context | Provides Polish/English dictionaries and persists the selected language in local storage. |
 
 **Recommended Phase 1 baseline:** React + TypeScript + Vite; SVG for parallel tracks; IndexedDB through `idb`; Papa Parse for CSV; Vitest and React Testing Library; jsPDF for PDF; and static hosting, with Cloudflare Pages as the first hosting candidate. Do not add a GEDCOM parser dependency until Phase 2. This combination avoids a custom backend and paid database, keeps project data processing in the browser, and uses common web tooling.
 
@@ -146,6 +148,8 @@ A project contains one or more tracks and their events. The initial prototype sh
 ### 5.2 Timeline visualization
 
 The comparison view draws each track as a separate lane on one shared horizontal time axis. Events on different tracks that happened at the same time line up vertically, making comparison immediate. A point event is drawn as a marker; a period is drawn as a bar from its start to end date. Selecting either opens its details and source. Users can zoom and pan all tracks together.
+
+The chronological summary mirrors the visualization as a structured list. Each row has separate date, track, and event columns; this keeps provenance visible even for densely populated timelines and remains readable on narrow screens.
 
 Track identity must not rely on color alone; use labels and accessible descriptions as well. Partial dates should retain their precision. An event known only to have happened in 1980 must not silently be treated as January 1, 1980. Unknown or approximate start/end dates must be visually distinguishable from exact dates.
 
