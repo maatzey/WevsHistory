@@ -1053,6 +1053,10 @@ h2 {
   font-size: 0.78rem;
 }
 
+.timeline-details button {
+  justify-self: start;
+}
+
 .timeline-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1283,6 +1287,14 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+.timeline-summary-track-color {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+}
+
 .timeline-summary-copy {
   display: flex;
   flex-wrap: wrap;
@@ -1357,6 +1369,19 @@ h2 {
   pointer-events: none;
 }
 
+.svg-lane-background {
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+.svg-selection-guide {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
 .svg-event-leader {
   stroke-width: 1.25;
   stroke-linecap: round;
@@ -1396,6 +1421,12 @@ h2 {
 
 .svg-period {
   stroke-width: 0.75;
+}
+
+.timeline-svg [role="button"][data-selected="true"] .svg-point,
+.timeline-svg [role="button"][data-selected="true"] .svg-period {
+  stroke: var(--ink);
+  stroke-width: 2.5;
 }
 
 .timeline-svg [role="button"][data-editing="true"] .svg-point,

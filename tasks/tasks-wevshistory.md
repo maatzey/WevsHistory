@@ -108,6 +108,9 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 3.21 Add fine zoom steps and daily tick resolution for dense periods, allowing close-up views of individual months and days instead of stopping at broad year ranges.
   - [x] 3.22 Add a leading-track control that constrains the shared scale to the selected track's first and last event, and clamp panning within the zoomed scale.
   - [x] 3.23 Collapse each track's event list by default in the editor while keeping a per-track event count and manual expansion control.
+  - [x] 3.24 Add a shared, clearable selection guide at the selected event's start, synchronized with zoom and pan.
+  - [x] 3.25 Distinguish track lanes with subtle color and match those colors in the chronological summary alongside track names.
+  - [x] 3.26 Place selected-event details before the chronological summary, including its track, with Polish and English controls.
 
 - [ ] 4.0 Add local persistence and data import/export
   - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import { I18nProvider } from '../i18n'
 import type { Track } from '../types/track'
 import { Timeline } from './Timeline'
 
@@ -217,6 +218,91 @@ describe('Timeline', () => {
       'href',
       'https://example.test/archive',
     )
+  })
+
+  it('aligns the selection guide with a period start through zoom and pan and clears it', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [
+      {
+        id: 'one',
+        title: 'First track',
+        color: '#b54732',
+        sortOrder: 0,
+        events: [{
+          id: 'period',
+          trackId: 'one',
+          title: 'A period',
+          sources: [],
+          startDate: '1900-01-01',
+          startDatePrecision: 'day',
+          endDate: '1950-01-01',
+          endDatePrecision: 'day',
+        }],
+      },
+      {
+        id: 'two',
+        title: 'Second track',
+        color: '#286a8a',
+        sortOrder: 1,
+        events: [{
+          id: 'point',
+          trackId: 'two',
+          title: 'A point',
+          sources: [],
+          startDate: '2000-01-01',
+          startDatePrecision: 'day',
+        }],
+      },
+    ]
+    const { container, rerender } = render(<Timeline tracks={tracks} />)
+    const period = screen.getByRole('button', { name: /A period, period/ })
+    expect(container.querySelectorAll('.svg-lane-background')).toHaveLength(2)
+    expect(container.querySelectorAll('.timeline-summary-track-color')[1]).toHaveStyle({ backgroundColor: '#286a8a' })
+
+    await user.click(period)
+    const guide = () => container.querySelector('.svg-selection-guide')
+    const periodStart = () => period.querySelector('.svg-period')?.getAttribute('x')
+    expect(guide()).toHaveAttribute('x1', periodStart())
+    expect(screen.getByRole('status')).toHaveTextContent('Linia: First track')
+    expect(screen.getByRole('status').compareDocumentPosition(container.querySelector('.timeline-summary')!))
+      .toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await user.click(screen.getByRole('button', { name: 'Przewiń do późniejszych dat' }))
+    expect(guide()).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Przewiń do wcześniejszych dat' }))
+    expect(guide()).toHaveAttribute('x1', periodStart())
+
+    rerender(<Timeline tracks={tracks} hiddenTrackIds={new Set(['one'])} />)
+    expect(guide()).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Wyczyść wybór' }))
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
+  it('shows selection guidance and controls in English', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'english-track',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'english-event',
+        trackId: 'english-track',
+        title: 'Event',
+        sources: [],
+        startDate: '1900',
+        startDatePrecision: 'year',
+      }],
+    }]
+    localStorage.setItem('wevshistory-language', 'en')
+    try {
+      render(<I18nProvider><Timeline tracks={tracks} /></I18nProvider>)
+      await user.click(screen.getByRole('button', { name: /Event, approximate point event/ }))
+      expect(screen.getByRole('status')).toHaveTextContent('The vertical line marks the start')
+      expect(screen.getByRole('button', { name: 'Clear selection' })).toBeInTheDocument()
+    } finally {
+      localStorage.removeItem('wevshistory-language')
+    }
   })
 
   it('truncates very long event titles so labels cannot extend across the plot', () => {

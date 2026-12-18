@@ -119,6 +119,9 @@ export function Timeline({
   const selectedEvent = tracks
     .flatMap((track) => track.events)
     .find((event) => event.id === selectedEventId)
+  const selectedTrack = tracks.find((track) =>
+    track.events.some((event) => event.id === selectedEventId),
+  )
 
   useEffect(() => () => {
     if (panFrame.current !== null) cancelAnimationFrame(panFrame.current)
@@ -504,6 +507,13 @@ export function Timeline({
     },
   )
   const renderedSvgHeight = svgHeight + axisBottomExtension
+  const selectedVisibleEvent = visibleTracks
+    .flatMap((track) => track.events)
+    .find((event) => event.id === selectedEventId)
+  const selectedUnit = selectedVisibleEvent ? dateToTimelineUnit(selectedVisibleEvent, 'start') : null
+  const selectedX = selectedUnit !== null && scale && isVisibleRange(selectedUnit)
+    ? plotX(getTimelinePosition(selectedUnit, scale))
+    : null
 
   return (
     <div className="timeline-lanes">
@@ -556,6 +566,17 @@ export function Timeline({
         onPointerCancel={endPan}
       >
         <title>{t('timelineAria')}</title>
+        {visibleTracks.map((track, trackIndex) => (
+          <rect
+            key={`lane-background-${track.id}`}
+            className="svg-lane-background"
+            x="0"
+            y={trackLayouts[trackIndex].top}
+            width={renderedViewWidth}
+            height={trackLayouts[trackIndex].height}
+            fill={getTrackColor(track.color, trackIndex)}
+          />
+        ))}
         {scale && (
           <g className="svg-grid-major">
             <line
@@ -630,6 +651,16 @@ export function Timeline({
             />
           )
         })}
+        {selectedX !== null && (
+          <line
+            className="svg-selection-guide"
+            x1={selectedX}
+            x2={selectedX}
+            y1={axisTop}
+            y2={svgHeight}
+            aria-hidden="true"
+          />
+        )}
         {visibleTracks.map((track, trackIndex) => {
           const trackLayout = trackLayouts[trackIndex]
           const laneY = trackLayout.top + trackLayout.height / 2
@@ -699,6 +730,7 @@ export function Timeline({
                     <g
                       key={event.id}
                       data-editing={editingEventId === event.id ? 'true' : 'false'}
+                      data-selected={selectedEventId === event.id ? 'true' : 'false'}
                       role="button"
                       tabIndex={0}
                       aria-label={`${event.title}, period, ${eventDateLabel(event)}`}
@@ -758,6 +790,7 @@ export function Timeline({
                   <g
                     key={event.id}
                     data-editing={editingEventId === event.id ? 'true' : 'false'}
+                    data-selected={selectedEventId === event.id ? 'true' : 'false'}
                     role="button"
                     tabIndex={0}
                     aria-label={`${event.title}, ${event.startDatePrecision === 'day' ? 'point event' : 'approximate point event'}, ${eventDateLabel(event)}`}
@@ -817,6 +850,38 @@ export function Timeline({
         })}
       </svg>
       </div>
+      {selectedEvent && (
+        <div className="timeline-details" role="status" aria-live="polite">
+          <strong>{selectedEvent.title}</strong>
+          {selectedTrack && <span>{t('summaryTrack')}: {selectedTrack.title}</span>}
+          <span>{eventDateLabel(selectedEvent)}</span>
+          <span>{t('selectionGuideHint')}</span>
+          {selectedEvent.description && <p>{selectedEvent.description}</p>}
+          {selectedEvent.category && <span>{t('category')}: {selectedEvent.category}</span>}
+          {selectedEvent.sources.map((source, index) => (
+            <span key={`${source.citation}-${index}`}>
+              {t('source')}: {source.url ? (
+                <a
+                  className="timeline-source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {source.citation} — {t('openSource')}
+                </a>
+              ) : source.citation}
+            </span>
+          ))}
+          {selectedEvent.id.startsWith('showcase-') && (
+            <button type="button" onClick={downloadCorrectionProposal}>
+              {t('correctionProposal')}
+            </button>
+          )}
+          <button type="button" onClick={() => setSelectedEventId(null)}>
+            {t('clearSelection')}
+          </button>
+        </div>
+      )}
       <div className="timeline-legend" role="note" aria-label={t('timelineAria')}>
         <span className="legend-key">
           <span className="legend-exact-point" aria-hidden="true" />
@@ -870,7 +935,14 @@ export function Timeline({
               <li key={`${item.event.id}-${item.kind}`}>
                 <button type="button" onClick={() => setSelectedEventId(item.event.id)}>
                   <span className="timeline-summary-date">{item.event.startDate}</span>
-                  <span className="timeline-summary-track">{item.track.title}</span>
+                  <span className="timeline-summary-track">
+                    <span
+                      className="timeline-summary-track-color"
+                      style={{ backgroundColor: getTrackColor(item.track.color, visibleTracks.indexOf(item.track)) }}
+                      aria-hidden="true"
+                    />
+                    {item.track.title}
+                  </span>
                   <span className="timeline-summary-copy">
                     <strong>{item.event.title}</strong>
                     {item.endUnit !== undefined && 'endDate' in item.event && item.event.endDate !== undefined && (
@@ -884,33 +956,6 @@ export function Timeline({
             ))}
           </ol>
         </section>
-      )}
-      {selectedEvent && (
-        <div className="timeline-details" role="status" aria-live="polite">
-          <strong>{selectedEvent.title}</strong>
-          <span>{eventDateLabel(selectedEvent)}</span>
-          {selectedEvent.description && <p>{selectedEvent.description}</p>}
-          {selectedEvent.category && <span>{t('category')}: {selectedEvent.category}</span>}
-          {selectedEvent.sources.map((source, index) => (
-            <span key={`${source.citation}-${index}`}>
-              {t('source')}: {source.url ? (
-                <a
-                  className="timeline-source-link"
-                  href={source.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {source.citation} — {t('openSource')}
-                </a>
-              ) : source.citation}
-            </span>
-          ))}
-          {selectedEvent.id.startsWith('showcase-') && (
-            <button type="button" onClick={downloadCorrectionProposal}>
-              {t('correctionProposal')}
-            </button>
-          )}
-        </div>
       )}
     </div>
   )

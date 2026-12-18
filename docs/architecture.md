@@ -149,6 +149,8 @@ A project contains one or more tracks and their events. The initial prototype sh
 
 The comparison view draws each track as a separate lane on one shared horizontal time axis. Events on different tracks that happened at the same time line up vertically, making comparison immediate. A point event is drawn as a marker; a period is drawn as a bar from its start to end date. Selecting either opens its details and source. Users can zoom and pan all tracks together.
 
+Track-tinted lane backgrounds and matching markers in the chronological summary help identify each history without relying on color alone. Selecting an event draws a shared vertical guide at its start position when that position is visible; approximate dates retain their existing approximate positions. The details appear before the chronological summary and the selection can be cleared. The guide follows the shared zoom and pan and is omitted when its event or start position is hidden.
+
 The chronological summary mirrors the visualization as a structured list. Each row has separate date, track, and event columns; this keeps provenance visible even for densely populated timelines and remains readable on narrow screens.
 
 Track visibility and merging are editor operations, not changes to the stored project data unless the user confirms a merge. A hidden track is filtered only from the rendered timeline and remains available in the editor. Merging creates a new track with the combined events and removes the selected source tracks from the project; event IDs, dates, precision and sources remain unchanged.
