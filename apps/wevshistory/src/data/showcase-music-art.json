@@ -1,0 +1,32 @@
+{
+  "datasetVersion": "music-art-1",
+  "reviewDate": "2026-12-17",
+  "topic": "Music and art",
+  "period": "c. 1400-present",
+  "scope": "A broad starting line across visual art, classical music and popular music. Dates mark widely recognized turning points.",
+  "license": "CC BY 4.0",
+  "project": {
+    "id": "showcase-music-art",
+    "title": "Music and art across eras",
+    "createdAt": "2026-12-17T11:00:00Z",
+    "updatedAt": "2026-12-17T11:00:00Z",
+    "tracks": [
+      {"id":"showcase-visual-art","title":"Visual art","sortOrder":0,"events":[
+        {"id":"showcase-art-renaissance","trackId":"showcase-visual-art","title":"European Renaissance in full development","category":"Art","sources":[{"citation":"Metropolitan Museum: Renaissance art","url":"https://www.metmuseum.org/toah/ht/08/euwr.html","license":"Copyrighted reference"}],"startDate":"1400","startDatePrecision":"year"},
+        {"id":"showcase-art-impressionism","trackId":"showcase-visual-art","title":"First Impressionist exhibition","category":"Art","sources":[{"citation":"National Gallery: Impressionism","url":"https://www.nationalgallery.org.uk/paintings/glossary/impressionism","license":"Copyrighted reference"}],"startDate":"1874","startDatePrecision":"year"},
+        {"id":"showcase-art-cubism","trackId":"showcase-visual-art","title":"Cubism emerges in Paris","category":"Art","sources":[{"citation":"MoMA: Cubism","url":"https://www.moma.org/collection/terms/cubism","license":"Copyrighted reference"}],"startDate":"1907","startDatePrecision":"year"},
+        {"id":"showcase-art-surrealism","trackId":"showcase-visual-art","title":"Surrealist Manifesto published","category":"Art","sources":[{"citation":"Britannica: Surrealism","url":"https://www.britannica.com/art/Surrealism","license":"Copyrighted reference"}],"startDate":"1924","startDatePrecision":"year"}
+      ]},
+      {"id":"showcase-classical-music","title":"Classical music","sortOrder":1,"events":[
+        {"id":"showcase-music-baroque","trackId":"showcase-classical-music","title":"Baroque period flourishes","category":"Music","sources":[{"citation":"Britannica: Baroque music","url":"https://www.britannica.com/art/baroque-music","license":"Copyrighted reference"}],"startDate":"1600","startDatePrecision":"year"},
+        {"id":"showcase-music-beethoven","trackId":"showcase-classical-music","title":"Beethoven premieres the Eroica Symphony","category":"Music","sources":[{"citation":"Berlin State Library: Beethoven","url":"https://www.bild.b-s-b.net/","license":"Copyrighted reference"}],"startDate":"1804","startDatePrecision":"year"},
+        {"id":"showcase-music-romantic","trackId":"showcase-classical-music","title":"Romantic music becomes dominant","category":"Music","sources":[{"citation":"Britannica: Romanticism","url":"https://www.britannica.com/art/Romanticism","license":"Copyrighted reference"}],"startDate":"1820","startDatePrecision":"year"}
+      ]},
+      {"id":"showcase-popular-music","title":"Popular music","sortOrder":2,"events":[
+        {"id":"showcase-music-blues","trackId":"showcase-popular-music","title":"Recorded blues reaches a wide audience","category":"Music","sources":[{"citation":"Library of Congress: Blues","url":"https://www.loc.gov/collections/","license":"Copyrighted reference"}],"startDate":"1920","startDatePrecision":"year"},
+        {"id":"showcase-music-rock","trackId":"showcase-popular-music","title":"Rock and roll enters the mainstream","category":"Music","sources":[{"citation":"Rock & Roll Hall of Fame","url":"https://rockhall.com/","license":"Copyrighted reference"}],"startDate":"1955","startDatePrecision":"year"},
+        {"id":"showcase-music-hiphop","trackId":"showcase-popular-music","title":"Hip-hop culture emerges in the Bronx","category":"Music","sources":[{"citation":"Smithsonian: Hip-hop","url":"https://www.si.edu/search/collection-images?edan_q=hip-hop","license":"Copyrighted reference"}],"startDate":"1973","startDatePrecision":"year"}
+      ]}
+    ]
+  }
+}

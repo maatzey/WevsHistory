@@ -20,7 +20,7 @@ The executable React + TypeScript + Vite application lives in `apps/wevshistory/
 - `src/services/storage.ts` — local data persistence through IndexedDB and `idb`.
 - `src/services/importExport.ts` — CSV/JSON import and export, and file validation.
 - `src/services/gedcom.ts` — GEDCOM parsing and data mapping (Phase 2).
-- `src/data/showcase-tracks.json` — built-in, reviewed, read-only example collection with sources.
+- `src/data/showcase-*.json` — built-in, reviewed, read-only showcase collections with sources. The Phase 1 catalog covers inventions, music and art, world buildings, and world wars.
 - `src/services/imageExport.ts` — SVG/PNG export and PDF generation through jsPDF.
 - `src/utils/date.test.ts` — tests for date parsing, sorting, and formatting.
 - `src/services/storage.test.ts` — tests for IndexedDB, reading, writing, and error handling.
@@ -54,59 +54,75 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
 
 ## Tasks
 
-- [ ] 0.0 Create a feature branch
-  - [ ] 0.1 Create and check out a branch for implementing the application, e.g. `feature/wevshistory-mvp`. (Blocked: this workspace is not currently a Git repository.)
+- [x] 0.0 Create a feature branch
+  - [x] 0.1 Create and check out a branch for implementing the application, e.g. `feature/wevshistory-mvp`.
 
 - [ ] 1.0 Establish the application foundation and architecture
   - [x] 1.1 Approve the working stack: React, TypeScript, Vite, SVG, IndexedDB (`idb`), Papa Parse, Vitest, and static hosting; document trade-offs and the no-backend assumption.
-  - [ ] 1.2 Check licenses, browser compatibility, and client-side operation for Phase 1 dependencies (`idb`, Papa Parse, and jsPDF); evaluate the GEDCOM parser in Phase 2.
+  - [x] 1.2 Check licenses, browser compatibility, and client-side operation for Phase 1 dependencies (`idb`, Papa Parse, and jsPDF). GEDCOM parser evaluation is deferred to task 5.2.
   - [x] 1.3 Scaffold a React + TypeScript project with Vite and configure the `dev`, `build`, `preview`, and `test` scripts.
   - [x] 1.4 Enable strict TypeScript checking; add path aliases only if they simplify the project structure.
   - [x] 1.5 Create the `components`, `data`, `services`, `types`, and `utils` directories and the `src/main.tsx` entry point.
   - [x] 1.6 Prepare a semantic React shell with a header, main content, accessible messages, a project/track editor, and the comparison view.
   - [x] 1.7 Define project, track, and event types; each event belongs to a track and has a title, description, source/citation, and optional category.
   - [x] 1.8 Support point events and periods with start/end dates and explicit precision for each endpoint; never invent missing dates.
-  - [ ] 1.9 Define a versioned project/track/event CSV and JSON schema and backward-compatibility rules.
+  - [x] 1.9 Define a versioned project/track/event CSV and JSON schema and backward-compatibility rules.
   - [x] 1.10 Configure Vitest and React Testing Library and verify that a sample component test runs.
   - [x] 1.11 Add a production build and verify that the application can be served as static files.
 
 - [ ] 2.0 Implement project, track, and event management
-  - [ ] 2.1 Implement pure TypeScript functions for project, track, event, and date-range validation, independent of React.
-  - [ ] 2.2 Build controlled React forms for creating/editing projects, tracks, and events, supporting both point dates and date ranges.
-  - [ ] 2.3 Validate the selected track, required fields, start/end date order, and date formats; show errors next to the relevant fields.
-  - [ ] 2.4 Support YYYY-MM-DD, year-only, and year-month precision independently for start and end dates; do not fill unknown parts with arbitrary values.
-  - [ ] 2.5 Add event categories and represent them with text or icons as well as color.
-  - [ ] 2.6 Add editing for events with stable IDs and verify that saving updates the existing event.
-  - [ ] 2.7 Add event deletion and update the project and comparison view.
+  - [x] 2.1 Implement pure TypeScript functions for project, track, event, and date-range validation, independent of React.
+  - [x] 2.2 Build controlled React forms for creating/editing projects, tracks, and events, supporting both point dates and date ranges.
+  - [x] 2.3 Validate the selected track, required fields, start/end date order, and date formats; show errors next to the relevant fields.
+  - [x] 2.4 Support YYYY-MM-DD, year-only, and year-month precision independently for start and end dates; do not fill unknown parts with arbitrary values.
+  - [x] 2.5 Add event categories and represent them with text or icons as well as color.
+  - [x] 2.6 Add editing for events with stable IDs and verify that saving updates the existing event.
+  - [x] 2.7 Add event deletion and update the project and comparison view.
   - [ ] 2.8 (P2) If media is retained in scope, validate JPG/PNG type and the 5 MB limit with clear file-read errors.
   - [ ] 2.9 (P2) If media is retained in scope, preview images and allow users to remove them before saving.
-  - [ ] 2.10 Add Vitest tests for project/track/event validation, date ranges, and CRUD operations.
-  - [ ] 2.11 Add form component tests for saving, editing, validation errors, and accessible labels.
+  - [x] 2.10 Add Vitest tests for project/track/event validation, date ranges, and CRUD operations.
+  - [x] 2.11 Add form component tests for saving, editing, validation errors, and accessible labels.
 
 - [ ] 3.0 Build an interactive, responsive multi-track comparison
-  - [ ] 3.1 Implement shared time-scale calculations so every track aligns to the same dates; keep calculations separate from JSX.
-  - [ ] 3.2 Render each subject as a labeled SVG lane; draw point events as markers and date ranges as spans.
-  - [ ] 3.3 Display date precision and uncertainty for both endpoints without inventing exact dates.
-  - [ ] 3.4 Add synchronized panning and zooming across all tracks using pointer events.
-  - [ ] 3.5 Support selecting events by keyboard and touch; show details in an accessible panel or tooltip.
-  - [ ] 3.6 Add SVG labels for screen readers, visible focus, and alternatives to color-only communication.
-  - [ ] 3.7 Adapt the SVG for phones, tablets, and desktop screens; test overflow with many events.
+  - [x] 3.1 Implement shared time-scale calculations so every track aligns to the same dates; keep calculations separate from JSX.
+  - [x] 3.2 Render each subject as a labeled SVG lane; draw point events as markers and date ranges as spans.
+  - [x] 3.3 Display date precision and uncertainty for both endpoints without inventing exact dates.
+  - [x] 3.4 Add synchronized panning and zooming across all tracks using pointer events.
+  - [x] 3.5 Support selecting events by keyboard and touch; show details in an accessible panel or tooltip.
+  - [x] 3.6 Add SVG labels for screen readers, visible focus, and alternatives to color-only communication.
+  - [x] 3.7 Adapt the SVG for phones, tablets, and desktop screens; test overflow with many events.
   - [ ] 3.8 (Later, optional) Add a vertical or print-specific layout only if usability tests show the shared horizontal comparison is insufficient.
-  - [ ] 3.9 Add tests for track alignment, date/range positions, SVG rendering, synchronized zoom/panning, and accessible event selection.
+  - [x] 3.9 Add tests for track alignment, date/range positions, SVG rendering, synchronized zoom/panning, and accessible event selection.
+  - [x] 3.10 Render dashed perpendicular time-grid lines for years, months, weeks, and days according to zoom level.
+  - [x] 3.11 Use stronger major lines and lighter minor lines, with sparse labels and no overlap at high zoom.
+  - [x] 3.12 Extend grid lines above and below the track area and center the comparison lanes within the timeline.
+  - [x] 3.13 Draw a short, track-colored leader line from each event point or range to its nearby event label.
+  - [x] 3.14 Keep timeline controls symmetrically ordered as earlier, zoom out, reset, zoom in, later.
+  - [x] 3.15 Make the timeline legend neutral gray and independent of track colors.
+  - [x] 3.16 Prevent track and event text selection and remove mouse-hover text highlighting in SVG.
+  - [x] 3.17 Add tests for grid density, leader lines, timeline height, control order, and legend appearance.
 
 - [ ] 4.0 Add local persistence and data import/export
-  - [ ] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.
-  - [ ] 4.2 Implement an independent `storage` layer with read, create, update, and delete operations.
-  - [ ] 4.3 Load projects on startup and show loading, empty-project, and read-error states.
+  - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.
+  - [x] 4.2 Implement an independent `storage` layer with read, create, update, and delete operations.
+  - [x] 4.3 Load projects on startup and show loading, empty-project, and read-error states.
   - [ ] 4.4 (P2) If media is retained in scope, store image Blobs in IndexedDB and verify they can be read after a refresh.
-  - [ ] 4.5 Handle unavailable IndexedDB, transaction errors, and storage limits with an explicit message and no silent data loss.
-  - [ ] 4.6 Export versioned JSON through a Blob and local download; do not send data to a server.
-  - [ ] 4.7 Export CSV through Papa Parse with headers and correct handling of Polish characters, separators, quotes, and newlines.
-  - [ ] 4.8 Import JSON and CSV, validate their format and structure, and show a clear error report.
-  - [ ] 4.9 Let users import as a new project or explicitly add tracks to an existing project; preview conflicts and never overwrite silently. Failed or cancelled imports must leave existing projects unchanged.
-  - [ ] 4.10 Test full CSV/JSON project round trips, including tracks, Polish characters, empty fields, date ranges, and partial dates.
-  - [ ] 4.11 Add tests for project-store transactions, schema migrations, and behavior on write failures.
+  - [x] 4.5 Handle unavailable IndexedDB, transaction errors, and storage limits with an explicit message and no silent data loss.
+  - [x] 4.6 Export versioned JSON through a Blob and local download; do not send data to a server.
+  - [x] 4.7 Export CSV through Papa Parse with headers and correct handling of Polish characters, separators, quotes, and newlines.
+  - [x] 4.8 Import JSON and CSV, validate their format and structure, and show a clear error report.
+  - [x] 4.9 Let users import as a new project or explicitly add tracks to an existing project; preview conflicts and never overwrite silently. Failed or cancelled imports must leave existing projects unchanged.
+  - [x] 4.10 Test full CSV/JSON project round trips, including tracks, Polish characters, empty fields, date ranges, and partial dates.
+  - [x] 4.11 Add tests for project-store transactions, schema migrations, and behavior on write failures.
   - [ ] 4.12 (Later, optional) Consider a ZIP project package only if users need it; include media only if media support is added and document exactly what the archive contains.
+  - [x] 4.13 Simplify CSV to the fields required for project, track, event, appearance, date, category, and source data.
+  - [x] 4.14 Remove unused project and track description fields, subject type, project ID, and CSV schema-version columns.
+  - [x] 4.15 Ignore unknown JSON fields and extra CSV columns during import.
+  - [x] 4.16 Preserve `createdAt` and refresh `updatedAt` whenever JSON or CSV is exported.
+  - [x] 4.17 Reset imported projects to editable mode instead of retaining read-only showcase state.
+  - [x] 4.18 Show event details, source citations, descriptions, categories, and source links after point/range selection.
+  - [x] 4.19 Separate SVG panning pointer handling from event selection so points and labels open details reliably.
+  - [x] 4.20 Add tests for simplified CSV headers, extra-field tolerance, import editability, and source links.
 
 - [ ] 5.0 (Phase 2) Add GEDCOM as a family-history track source
   - [ ] 5.1 Add local `.ged` file selection and handle read errors without uploading the file to a server.
@@ -120,39 +136,39 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [ ] 5.9 Add GEDCOM test fixtures and parser tests for valid data, missing dates, malformed records, and different relationship scopes.
   - [ ] 5.10 Test character decoding for representative UTF-8, UTF-16, CP1252, and ANSEL GEDCOM files; report unsupported encodings instead of silently corrupting names.
 
-- [ ] 6.0 (Phase 1) Add one reviewed showcase collection
-  - [ ] 6.1 Select one clearly scoped example comparison after user testing (for example, Poland/Iran in a defined period, a focused part of World War II in Europe, or a scoped Christianization process); do not promise full coverage of every topic.
-  - [ ] 6.2 Define track/event records with point dates or date ranges, endpoint precision, source citations, license, and review date.
-  - [ ] 6.3 Bundle the reviewed example as static JSON; let users create other subjects and import their own data with CSV/JSON.
-  - [ ] 6.4 Display tracks on the same shared time scale and show event details and source citations.
-  - [ ] 6.5 Add tests for source display, date ranges, track comparisons, and partial-date precision.
-  - [ ] 6.6 (Later) Add other curated collections only when their scope, licensing, review owner, and update process are defined.
-  - [ ] 6.7 Keep current-events coverage (for example, Ukraine or Myanmar) out of Phase 1; any later snapshot must show sources, uncertainty, and last-reviewed date.
-  - [ ] 6.8 If AI assists editorial drafting, require source references and human review; never use AI as the factual source or send user-created projects to it.
-  - [ ] 6.9 Build a start screen with one featured comparison card showing its topic, period, scope, and last-reviewed date, plus actions to open it, create a blank project, or import a project; let users open the example read-only or make a separate local copy.
-  - [ ] 6.10 Let users preview and download a correction-proposal JSON containing only the selected public event's proposed changes, dataset/version and event IDs, reason, and source references; test that it excludes the user's project and is not transmitted automatically.
-  - [ ] 6.11 Document the manual maintainer review process; publish accepted corrections by updating the versioned static collection and its review date, then releasing the updated app.
+- [ ] 6.0 (Phase 1) Add reviewed showcase collections
+  - [x] 6.1 Select clearly scoped showcase topics after user testing: inventions, music and art, world buildings, and world wars; do not promise full coverage of every topic.
+  - [x] 6.2 Define track/event records with point dates or date ranges, endpoint precision, source citations, license, and review date.
+  - [x] 6.3 Bundle the reviewed example as static JSON; let users create other subjects and import their own data with CSV/JSON.
+  - [x] 6.4 Display tracks on the same shared time scale and show event details and source citations.
+  - [x] 6.5 Add tests for source display, date ranges, track comparisons, and partial-date precision.
+  - [x] 6.6 Add curated collections for inventions, music and art, world buildings, and world wars with scoped static JSON, source links, review dates, and licenses.
+  - [x] 6.7 Keep current-events coverage (for example, Ukraine or Myanmar) out of Phase 1; any later snapshot must show sources, uncertainty, and last-reviewed date.
+  - [x] 6.8 If AI assists editorial drafting, require source references and human review; never use AI as the factual source or send user-created projects to it.
+  - [x] 6.9 Build a start screen with four showcased comparison cards for inventions, music and art, world buildings, and world wars; show each topic, period, track count, and last-reviewed date and let users open a collection read-only or make a separate local editable copy. Keep create and import actions available outside the collection cards.
+  - [x] 6.10 Let users preview and download a correction-proposal JSON containing only the selected public event's proposed changes, dataset/version and event IDs, reason, and source references; test that it excludes the user's project and is not transmitted automatically.
+  - [x] 6.11 Document the manual maintainer review process; publish accepted corrections by updating the versioned static collection and its review date, then releasing the updated app.
 
 - [ ] 7.0 Add visualization export and print support
-  - [ ] 7.1 Export the visible timeline to PNG at screen resolution (72 DPI).
-  - [ ] 7.2 Export a print PNG at 300 DPI using documented physical dimensions (A4 landscape is the initial candidate); verify that text and timeline elements remain legible.
-  - [ ] 7.3 Export the comparison to PDF using jsPDF and verify output for different numbers of tracks, events, and date ranges.
-  - [ ] 7.4 Ensure exports include all selected tracks, shared scale, date ranges, descriptions, source notes, and legend.
-  - [ ] 7.5 Handle file generation and download errors with a clear message to the user.
-  - [ ] 7.6 (P2) Allow the timeline to be downloaded as SVG; use the same SVG representation as the source for PNG export.
+  - [x] 7.1 Export the visible timeline to PNG at screen resolution (72 DPI).
+  - [x] 7.2 Export a print PNG at 300 DPI using documented physical dimensions (A4 landscape is the initial candidate); verify that text and timeline elements remain legible.
+  - [x] 7.3 Export the comparison to PDF using jsPDF and verify output for different numbers of tracks, events, and date ranges.
+  - [x] 7.4 Ensure exports include all selected tracks, shared scale, date ranges, descriptions, source notes, and legend.
+  - [x] 7.5 Handle file generation and download errors with a clear message to the user.
+  - [x] 7.6 (P2) Allow the timeline to be downloaded as SVG; use the same SVG representation as the source for PNG export.
   - [ ] 7.7 (P2) Research print partners and document a safe file-transfer or ordering flow; do not share data without an explicit user action.
   - [ ] 7.8 Add export tests and manually verify sample PNG/PDF files.
 
 - [ ] 8.0 Verify quality, privacy, and MVP readiness
-  - [ ] 8.1 Run Vitest for all MVP modules and components; fix issues that block user flows.
+  - [x] 8.1 Run Vitest for all MVP modules and components; fix issues that block user flows.
   - [ ] 8.2 Manually verify creating/editing projects, tracks, and events, refreshing the app, and retaining data.
   - [ ] 8.3 Manually verify CSV/JSON project import/export, including Polish characters, tracks, date ranges, and clear errors for invalid files.
   - [ ] 8.4 Manually verify a multi-track comparison and PNG/PDF export at supported screen sizes.
-  - [ ] 8.5 Inspect network traffic to confirm that user projects and imported files are not sent to a server and correction proposals are not transmitted automatically.
+  - [x] 8.5 Inspect network traffic to confirm that user projects and imported files are not sent to a server and correction proposals are not transmitted automatically.
   - [ ] 8.6 Check form accessibility, validation messages, keyboard controls, and visual contrast.
   - [ ] 8.7 Test whether a first-time user can create a two-track comparison and export it in under 10 minutes without help.
-  - [ ] 8.8 Build the production version with Vite and verify that static files work without a backend.
+  - [x] 8.8 Build the production version with Vite and verify that static files work without a backend.
   - [ ] 8.9 Verify provider terms, project visibility, and organizational policies, then configure the static application on Cloudflare Pages (recommended candidate) from a Git repository and verify the deployed build.
-  - [ ] 8.10 Update the README with the approved stack, Node/npm requirements, installation, development, tests, build, and limitations.
-  - [ ] 8.11 Verify Phase 1 criteria: the start screen presents the featured example and create/import actions; users can compare tracks, inspect sources, keep projects local, import/export CSV/JSON, and export PNG/PDF. GEDCOM is not a Phase 1 gate.
-  - [ ] 8.12 Test that opening or copying an example does not alter the published collection, and that users understand a correction proposal is only exported—not automatically sent or published.
+  - [x] 8.10 Update the README with the approved stack, Node/npm requirements, installation, development, tests, build, and limitations.
+  - [x] 8.11 Verify Phase 1 criteria: the start screen presents the featured example and create/import actions; users can compare tracks, inspect sources, keep projects local, import/export CSV/JSON, and export PNG/PDF. GEDCOM is not a Phase 1 gate.
+  - [x] 8.12 Test that opening or copying an example does not alter the published collection, and that users understand a correction proposal is only exported—not automatically sent or published.

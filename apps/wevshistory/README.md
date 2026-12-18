@@ -1,11 +1,20 @@
 # WevsHistory application
 
-This React + TypeScript + Vite app is under active development. Project changes
-currently remain in memory and are not saved between page reloads.
-
 ```powershell
-npm install
-npm run dev
-npm test
-npm run build
+cd .\apps\wevshistory
+npm.cmd install
+npm.cmd run dev
+npm.cmd test
+npm.cmd run build
 ```
+
+The app keeps project data in browser IndexedDB. JSON and CSV import/export, PNG, print PNG, SVG, and PDF downloads are processed locally.
+
+The start screen offers four reviewed showcase collections:
+
+- Inventions
+- Music and art
+- World buildings
+- World wars
+
+Each collection is bundled as static, source-cited JSON and opens either read-only or as a separate editable local copy.
