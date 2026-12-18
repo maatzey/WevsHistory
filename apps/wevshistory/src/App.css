@@ -522,6 +522,51 @@ h2 {
   transform: translateY(1px);
 }
 
+.showcase-track-adder {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.showcase-track-adder label {
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.showcase-track-adder select,
+.showcase-track-adder button {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 0.55rem 0.65rem;
+}
+
+.showcase-track-adder button {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.showcase-track-adder button:hover {
+  border-color: var(--rust);
+  background: var(--rust);
+  transform: translateY(-1px);
+}
+
+.showcase-track-adder button:active {
+  transform: translateY(1px);
+}
+
 .track-form button:focus-visible,
 .track-form input:focus-visible,
 .track-color-control input:focus-visible,

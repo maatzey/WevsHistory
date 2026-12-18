@@ -168,6 +168,36 @@ function App() {
     setShowStartScreen(false)
   }
 
+  function addShowcaseTracks(showcaseId: string) {
+    const showcase = [showcaseData, musicArtData, buildingsData, worldWarsData]
+      .find((item) => item.project.id === showcaseId)
+    if (!showcase) return
+
+    const project = showcase.project as ComparisonProject
+    const existingIds = new Set(tracks.map((track) => track.id))
+    const appendedTracks = project.tracks.map((track, index) => {
+      let trackId = track.id
+      if (existingIds.has(trackId)) trackId = crypto.randomUUID()
+      existingIds.add(trackId)
+      return {
+        ...track,
+        id: trackId,
+        sortOrder: tracks.length + index,
+        color: getTrackColor(track.color, tracks.length + index),
+        fontFamily: getTrackFontFamily(track.fontFamily),
+        bold: track.bold ?? ((tracks.length + index) % 3 === 0),
+        italic: track.italic ?? ((tracks.length + index) % 3 === 2),
+        events: track.events.map((event) => ({ ...event, trackId })),
+      }
+    })
+    const nextTracks = [...tracks, ...appendedTracks]
+    setTracks(nextTracks)
+    setReadOnlyExample(false)
+    setShowcaseDatasetVersion(undefined)
+    void persistProject(projectTitle, nextTracks)
+    setMessage(`Dodano gotową historię: ${showcase.topic}.`)
+  }
+
   function openSavedProject(project: ComparisonProject) {
     setProjectId(project.id)
     setProjectTitle(project.title)
@@ -326,6 +356,17 @@ function App() {
               trackName={trackName}
               tracks={tracks}
               error={trackNameError}
+              showcaseOptions={[
+                showcaseData,
+                musicArtData,
+                buildingsData,
+                worldWarsData,
+              ].map((showcase) => ({
+                id: showcase.project.id,
+                title: showcase.topic,
+                trackCount: showcase.project.tracks.length,
+              }))}
+              onAddShowcase={readOnlyExample ? undefined : addShowcaseTracks}
               onTrackNameChange={(value) => {
                 setTrackName(value)
                 if (value.trim()) setTrackNameError('')

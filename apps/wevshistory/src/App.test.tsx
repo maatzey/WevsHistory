@@ -88,6 +88,23 @@ describe('application shell', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Gdansk added to this comparison.')
   })
 
+  it('adds a ready-made Polish history to a custom comparison', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+
+    await user.selectOptions(
+      screen.getByLabelText('Dodaj do porównania z gotowych'),
+      'showcase-poland-modern',
+    )
+    await user.click(screen.getByRole('button', { name: 'Dodaj gotową historię' }))
+
+    expect(
+      within(screen.getByRole('list', { name: 'History tracks' })).getByText('Polska 1918–dziś'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Dodano gotową historię: Nowoczesna historia Polski.')
+  })
+
   it('lets the user change track color and font styling in the left panel', async () => {
     const user = userEvent.setup()
     render(<App />)

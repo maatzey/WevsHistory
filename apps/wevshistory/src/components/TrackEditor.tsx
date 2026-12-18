@@ -1,4 +1,4 @@
-import type { FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import type { Track } from '../types/track'
 import {
   getTrackColor,
@@ -21,6 +21,8 @@ interface TrackEditorProps {
   ) => void
   onTrackNameChange: (value: string) => void
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
+  showcaseOptions?: Array<{ id: string; title: string; trackCount: number }>
+  onAddShowcase?: (showcaseId: string) => void
 }
 
 export function TrackEditor({
@@ -33,7 +35,15 @@ export function TrackEditor({
   onTrackAppearanceChange,
   onTrackNameChange,
   onSubmit,
+  showcaseOptions = [],
+  onAddShowcase,
 }: TrackEditorProps) {
+  const [selectedShowcaseId, setSelectedShowcaseId] = useState(
+    showcaseOptions.find((option) => option.id === 'showcase-poland-modern')?.id
+      ?? showcaseOptions[0]?.id
+      ?? '',
+  )
+
   return (
     <>
       <form className="track-form" onSubmit={onSubmit}>
@@ -50,6 +60,30 @@ export function TrackEditor({
         {error && <p id="track-name-error" className="field-error">{error}</p>}
         <button type="submit">Add new history perspective</button>
       </form>
+
+      {showcaseOptions.length > 0 && onAddShowcase && (
+        <div className="showcase-track-adder">
+          <label htmlFor="showcase-track-select">Dodaj do porównania z gotowych</label>
+          <select
+            id="showcase-track-select"
+            value={selectedShowcaseId}
+            onChange={(event) => setSelectedShowcaseId(event.target.value)}
+          >
+            {showcaseOptions.map((option) => (
+              <option value={option.id} key={option.id}>
+                {option.title} · {option.trackCount} {option.trackCount === 1 ? 'linia' : 'linie'}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => selectedShowcaseId && onAddShowcase(selectedShowcaseId)}
+            disabled={!selectedShowcaseId}
+          >
+            Dodaj gotową historię
+          </button>
+        </div>
+      )}
 
       {tracks.length > 0 && (
         <ul className="track-list" aria-label="History tracks">
