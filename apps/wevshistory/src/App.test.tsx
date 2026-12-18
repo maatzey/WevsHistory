@@ -9,7 +9,7 @@ describe('application shell', () => {
   it('collapses and restores the history editor panel', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
     await user.click(screen.getByRole('button', { name: 'Hide editor' }))
     expect(screen.getByRole('button', { name: 'Show editor' })).toHaveAttribute('aria-expanded', 'false')
@@ -22,7 +22,7 @@ describe('application shell', () => {
   it('collapses and restores the project data import and export tools', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
     await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
 
@@ -77,7 +77,7 @@ describe('application shell', () => {
   it('lets the user add a history track to the comparison', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
     await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
@@ -91,7 +91,7 @@ describe('application shell', () => {
   it('lets the user change track color and font styling in the left panel', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
     await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
 
@@ -116,7 +116,7 @@ describe('application shell', () => {
   it('keeps an empty track name out of the comparison', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
     await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
 
@@ -127,7 +127,7 @@ describe('application shell', () => {
   it('adds a point event to the selected track', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
     await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))
@@ -141,7 +141,7 @@ describe('application shell', () => {
   it('edits and deletes an existing event', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
 
     await user.type(screen.getByPlaceholderText('This is going to be the history of...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Add new history perspective' }))

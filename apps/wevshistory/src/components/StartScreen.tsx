@@ -10,7 +10,6 @@ interface StartScreenProps {
   onOpenExample: (showcaseId?: string) => void
   onCopyExample: (showcaseId?: string) => void
   onCreateBlank: () => void
-  onImport: () => void
   savedProjects?: ComparisonProject[]
   onOpenProject?: (project: ComparisonProject) => void
 }
@@ -19,7 +18,6 @@ export function StartScreen({
   onOpenExample,
   onCopyExample,
   onCreateBlank,
-  onImport,
   savedProjects = [],
   onOpenProject,
 }: StartScreenProps) {
@@ -34,10 +32,7 @@ export function StartScreen({
       </div>
       <div className="start-actions start-actions--project">
         <button type="button" className="primary-action" onClick={onCreateBlank}>
-          Create blank project
-        </button>
-        <button type="button" className="secondary-action" onClick={onImport}>
-          Import a project
+          Utwórz własną linię historii
         </button>
       </div>
       {savedProjects.length > 0 && (

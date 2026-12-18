@@ -14,7 +14,7 @@ The start screen offers four reviewed showcase collections:
 
 - Inventions
 - Music and art
-- World buildings
+- Nowoczesna historia Polski
 - World wars
 
 Each collection is bundled as static, source-cited JSON and opens either read-only or as a separate editable local copy.

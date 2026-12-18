@@ -1,31 +1,1593 @@
 {
-  "datasetVersion": "world-buildings-1",
+  "datasetVersion": "poland-modern-1",
   "reviewDate": "2026-12-17",
-  "topic": "World buildings",
-  "period": "c. 2560 BCE-present",
-  "scope": "Major structures that illustrate ancient engineering, sacred architecture, civic infrastructure and modern megacities.",
+  "topic": "Nowoczesna historia Polski",
+  "period": "1918-dziś",
+  "scope": "Przegląd najważniejszych wydarzeń politycznych, społecznych, gospodarczych i militarnych Polski od odzyskania niepodległości do współczesności. Zestaw nie jest kompletną historią kraju.",
   "license": "CC BY 4.0",
   "project": {
-    "id": "showcase-world-buildings",
-    "title": "Landmarks across building history",
-    "createdAt": "2026-12-17T11:00:00Z",
-    "updatedAt": "2026-12-17T11:00:00Z",
+    "id": "showcase-poland-modern",
+    "title": "Nowoczesna historia Polski 1918–dziś",
+    "createdAt": "2026-12-17T12:00:00Z",
+    "updatedAt": "2026-12-17T12:00:00Z",
     "tracks": [
-      {"id":"showcase-ancient-buildings","title":"Ancient world","sortOrder":0,"events":[
-        {"id":"showcase-building-giza","trackId":"showcase-ancient-buildings","title":"Great Pyramid of Giza completed","category":"Monument","sources":[{"citation":"UNESCO: Memphis and its Necropolis","url":"https://whc.unesco.org/en/list/86/","license":"CC BY-SA IGO"}],"startDate":"-2560","startDatePrecision":"year"},
-        {"id":"showcase-building-parthenon","trackId":"showcase-ancient-buildings","title":"Parthenon completed","category":"Temple","sources":[{"citation":"UNESCO: Acropolis, Athens","url":"https://whc.unesco.org/en/list/404/","license":"CC BY-SA IGO"}],"startDate":"-438","startDatePrecision":"year"},
-        {"id":"showcase-building-colosseum","trackId":"showcase-ancient-buildings","title":"Colosseum opened","category":"Civic","sources":[{"citation":"UNESCO: Historic Centre of Rome","url":"https://whc.unesco.org/en/list/91/","license":"CC BY-SA IGO"}],"startDate":"80","startDatePrecision":"year"}
-      ]},
-      {"id":"showcase-medieval-buildings","title":"Medieval and early modern","sortOrder":1,"events":[
-        {"id":"showcase-building-angkor","trackId":"showcase-medieval-buildings","title":"Angkor Wat completed","category":"Temple","sources":[{"citation":"UNESCO: Angkor","url":"https://whc.unesco.org/en/list/668/","license":"CC BY-SA IGO"}],"startDate":"1150","startDatePrecision":"year"},
-        {"id":"showcase-building-taj","trackId":"showcase-medieval-buildings","title":"Taj Mahal completed","category":"Monument","sources":[{"citation":"UNESCO: Taj Mahal","url":"https://whc.unesco.org/en/list/252/","license":"CC BY-SA IGO"}],"startDate":"1653","startDatePrecision":"year"},
-        {"id":"showcase-building-versailles","trackId":"showcase-medieval-buildings","title":"Palace of Versailles expanded","category":"Palace","sources":[{"citation":"UNESCO: Palace and Park of Versailles","url":"https://whc.unesco.org/en/list/83/","license":"CC BY-SA IGO"}],"startDate":"1682","startDatePrecision":"year"}
-      ]},
-      {"id":"showcase-modern-buildings","title":"Modern world","sortOrder":2,"events":[
-        {"id":"showcase-building-eiffel","trackId":"showcase-modern-buildings","title":"Eiffel Tower opens","category":"Infrastructure","sources":[{"citation":"UNESCO: Paris, Banks of the Seine","url":"https://whc.unesco.org/en/list/600/","license":"CC BY-SA IGO"}],"startDate":"1889","startDatePrecision":"year"},
-        {"id":"showcase-building-opera","trackId":"showcase-modern-buildings","title":"Sydney Opera House opens","category":"Cultural","sources":[{"citation":"UNESCO: Sydney Opera House","url":"https://whc.unesco.org/en/list/166/","license":"CC BY-SA IGO"}],"startDate":"1973","startDatePrecision":"year"},
-        {"id":"showcase-building-burj","trackId":"showcase-modern-buildings","title":"Burj Khalifa opens","category":"Skyscraper","sources":[{"citation":"Council on Tall Buildings and Urban Habitat","url":"https://www.skyscrapercenter.com/building/burj-khalifa/3","license":"Copyrighted reference"}],"startDate":"2010","startDatePrecision":"year"}
-      ]}
+      {
+        "id": "poland-modern",
+        "title": "Polska 1918–dziś",
+        "sortOrder": 0,
+        "events": [
+          {
+            "id": "ind",
+            "trackId": "poland-modern",
+            "title": "Odzyskanie niepodległości",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1918-11-11",
+            "startDatePrecision": "day",
+            "description": "Rada Regencyjna przekazuje władzę wojskową Piłsudskiemu; koniec zaborów",
+            "category": "politics"
+          },
+          {
+            "id": "pilsudski-chief",
+            "trackId": "poland-modern",
+            "title": "Piłsudski Naczelnikiem Państwa",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1918-11-14",
+            "startDatePrecision": "day",
+            "description": "Przejęcie władzy cywilnej i wojskowej",
+            "category": "politics"
+          },
+          {
+            "id": "greater-poland",
+            "trackId": "poland-modern",
+            "title": "Powstanie Wielkopolskie",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1918-12-27",
+            "startDatePrecision": "day",
+            "description": "Zwycięskie powstanie przeciw Niemcom",
+            "category": "military",
+            "endDate": "1919-02-16",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "war-1920",
+            "trackId": "poland-modern",
+            "title": "Wojna polsko-bolszewicka",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1919-02",
+            "startDatePrecision": "month",
+            "description": "Walki z Armią Czerwoną o granice",
+            "category": "military",
+            "endDate": "1921-03-18",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "sejm-1919",
+            "trackId": "poland-modern",
+            "title": "Sejm Ustawodawczy",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1919-02-10",
+            "startDatePrecision": "day",
+            "description": "Pierwsze posiedzenie parlamentu odrodzonej Polski",
+            "category": "politics"
+          },
+          {
+            "id": "versailles",
+            "trackId": "poland-modern",
+            "title": "Traktat wersalski",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1919-06-28",
+            "startDatePrecision": "day",
+            "description": "Polska odzyskuje Pomorze, dostęp do morza",
+            "category": "politics"
+          },
+          {
+            "id": "warsaw-1920",
+            "trackId": "poland-modern",
+            "title": "Bitwa Warszawska",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1920-08-13",
+            "startDatePrecision": "day",
+            "description": "Zwycięstwo nad bolszewikami, „Cud nad Wisłą”",
+            "category": "military",
+            "endDate": "1920-08-25",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "march-const",
+            "trackId": "poland-modern",
+            "title": "Konstytucja marcowa",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1921-03-17",
+            "startDatePrecision": "day",
+            "description": "Ustrój parlamentarno-gabinetowy",
+            "category": "politics"
+          },
+          {
+            "id": "riga",
+            "trackId": "poland-modern",
+            "title": "Pokój ryski",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1921-03-18",
+            "startDatePrecision": "day",
+            "description": "Ustalenie granicy wschodniej z Rosją sowiecką i Ukrainą",
+            "category": "politics"
+          },
+          {
+            "id": "silesia-3",
+            "trackId": "poland-modern",
+            "title": "III powstanie śląskie",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1921-05-02",
+            "startDatePrecision": "day",
+            "description": "Walki o Górny Śląsk",
+            "category": "military",
+            "endDate": "1921-07-21",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "narutowicz",
+            "trackId": "poland-modern",
+            "title": "Prezydent Narutowicz",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1922-12-16",
+            "startDatePrecision": "day",
+            "description": "Wybrany 9 grudnia, zamordowany 16 grudnia 1922",
+            "category": "politics"
+          },
+          {
+            "id": "grabski",
+            "trackId": "poland-modern",
+            "title": "Reforma walutowa Grabskiego",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1924-04",
+            "startDatePrecision": "month",
+            "description": "Wprowadzenie złotego i Banku Polskiego, koniec hiperinflacji",
+            "category": "economy"
+          },
+          {
+            "id": "gdynia",
+            "trackId": "poland-modern",
+            "title": "Rozwój portu w Gdyni",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1926-04-23",
+            "startDatePrecision": "day",
+            "description": "Budowa portu i miasta, symbol gospodarki II RP",
+            "category": "economy"
+          },
+          {
+            "id": "may-coup",
+            "trackId": "poland-modern",
+            "title": "Przewrót majowy",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1926-05-12",
+            "startDatePrecision": "day",
+            "description": "Piłsudski przejmuje władzę, początek sanacji",
+            "category": "politics",
+            "endDate": "1926-05-15",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "ussr-pact",
+            "trackId": "poland-modern",
+            "title": "Pakt o nieagresji z ZSRR",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1932-07-25",
+            "startDatePrecision": "day",
+            "description": "Podpisanie w Moskwie",
+            "category": "politics"
+          },
+          {
+            "id": "germany-declaration",
+            "trackId": "poland-modern",
+            "title": "Deklaracja polsko-niemiecka",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1934-01-26",
+            "startDatePrecision": "day",
+            "description": "Pakt o niestosowaniu przemocy",
+            "category": "politics"
+          },
+          {
+            "id": "april-const",
+            "trackId": "poland-modern",
+            "title": "Konstytucja kwietniowa",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1935-04-23",
+            "startDatePrecision": "day",
+            "description": "Wzmocnienie władzy prezydenta",
+            "category": "politics"
+          },
+          {
+            "id": "pilsudski-death",
+            "trackId": "poland-modern",
+            "title": "Śmierć Piłsudskiego",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1935-05-12",
+            "startDatePrecision": "day",
+            "description": "Koniec epoki, rządy „pułkowników”",
+            "category": "politics"
+          },
+          {
+            "id": "zaolzie",
+            "trackId": "poland-modern",
+            "title": "Zajęcie Zaolzia",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1938-10-02",
+            "startDatePrecision": "day",
+            "description": "Polska zajmuje część Śląska Cieszyńskiego po układzie monachijskim",
+            "category": "politics"
+          },
+          {
+            "id": "guarantees",
+            "trackId": "poland-modern",
+            "title": "Gwarancje brytyjskie",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1939-03-31",
+            "startDatePrecision": "day",
+            "description": "Wielka Brytania gwarantuje niepodległość Polski",
+            "category": "politics"
+          },
+          {
+            "id": "ww2-start",
+            "trackId": "poland-modern",
+            "title": "Napaść Niemiec na Polskę",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1939-09-01",
+            "startDatePrecision": "day",
+            "description": "Początek II wojny światowej",
+            "category": "military"
+          },
+          {
+            "id": "soviet-invasion",
+            "trackId": "poland-modern",
+            "title": "Agresja ZSRR",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1939-09-17",
+            "startDatePrecision": "day",
+            "description": "Armia Czerwona wkracza na wschód Polski",
+            "category": "military"
+          },
+          {
+            "id": "katyn",
+            "trackId": "poland-modern",
+            "title": "Zbrodnia katyńska",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1940-04-03",
+            "startDatePrecision": "day",
+            "description": "Rozstrzelanie ok. 22 tys. polskich jeńców przez NKWD",
+            "category": "atrocity",
+            "endDate": "1940-05-19",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "ghetto",
+            "trackId": "poland-modern",
+            "title": "Powstanie w getcie warszawskim",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1943-04-19",
+            "startDatePrecision": "day",
+            "description": "Walka ŻOB i ŻZW",
+            "category": "military",
+            "endDate": "1943-05-16",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "pkwn",
+            "trackId": "poland-modern",
+            "title": "Manifest PKWN",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1944-07-22",
+            "startDatePrecision": "day",
+            "description": "Początek władzy komunistycznej w Lublinie",
+            "category": "politics"
+          },
+          {
+            "id": "warsaw-uprising",
+            "trackId": "poland-modern",
+            "title": "Powstanie Warszawskie",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1944-08-01",
+            "startDatePrecision": "day",
+            "description": "Walka AK z Niemcami o stolicę",
+            "category": "military",
+            "endDate": "1944-10-02",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "warsaw-liberated",
+            "trackId": "poland-modern",
+            "title": "Zajęcie Warszawy przez Armię Czerwoną",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1945-01-17",
+            "startDatePrecision": "day",
+            "description": "Opuszczone ruiny stolicy",
+            "category": "military"
+          },
+          {
+            "id": "yalta",
+            "trackId": "poland-modern",
+            "title": "Konferencja w Jałcie",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1945-02-04",
+            "startDatePrecision": "day",
+            "description": "Decyzje o granicach i strefach wpływów",
+            "category": "politics",
+            "endDate": "1945-02-11",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "sixteen",
+            "trackId": "poland-modern",
+            "title": "Proces szesnastu",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1945-03-27",
+            "startDatePrecision": "day",
+            "description": "Aresztowanie przywódców Polskiego Państwa Podziemnego w Moskwie",
+            "category": "politics"
+          },
+          {
+            "id": "ve-day",
+            "trackId": "poland-modern",
+            "title": "Kapitulacja Niemiec",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1945-05-08",
+            "startDatePrecision": "day",
+            "description": "Koniec wojny w Europie",
+            "category": "military"
+          },
+          {
+            "id": "tpjn",
+            "trackId": "poland-modern",
+            "title": "Uznanie Tymczasowego Rządu Jedności Narodowej",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1945-07-05",
+            "startDatePrecision": "day",
+            "description": "USA i Wielka Brytania cofają uznanie rządu w Londynie",
+            "category": "politics"
+          },
+          {
+            "id": "potsdam",
+            "trackId": "poland-modern",
+            "title": "Konferencja poczdamska",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1945-07-17",
+            "startDatePrecision": "day",
+            "description": "Polska granica na Odrze i Nysie Łużyckiej",
+            "category": "politics",
+            "endDate": "1945-08-02",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "referendum-46",
+            "trackId": "poland-modern",
+            "title": "Referendum „3 x TAK”",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1946-06-30",
+            "startDatePrecision": "day",
+            "description": "Sfałszowane referendum ludowe",
+            "category": "politics"
+          },
+          {
+            "id": "kielce",
+            "trackId": "poland-modern",
+            "title": "Pogrom kielecki",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1946-07-04",
+            "startDatePrecision": "day",
+            "description": "Zabito 42 osoby pochodzenia żydowskiego",
+            "category": "atrocity"
+          },
+          {
+            "id": "elections-47",
+            "trackId": "poland-modern",
+            "title": "Wybory sejmowe 1947",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1947-01-19",
+            "startDatePrecision": "day",
+            "description": "Sfałszowane wybory zapewniają dominację komunistów",
+            "category": "politics"
+          },
+          {
+            "id": "vistula",
+            "trackId": "poland-modern",
+            "title": "Akcja Wisła",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1947-04-28",
+            "startDatePrecision": "day",
+            "description": "Przesiedlenie Ukraińców i Łemków",
+            "category": "society",
+            "endDate": "1947-07-31",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "pzpr",
+            "trackId": "poland-modern",
+            "title": "Powstanie PZPR",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1948-12-15",
+            "startDatePrecision": "day",
+            "description": "Zjednoczenie PPR i PPS",
+            "category": "politics"
+          },
+          {
+            "id": "constitution-52",
+            "trackId": "poland-modern",
+            "title": "Konstytucja PRL",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1952-07-22",
+            "startDatePrecision": "day",
+            "description": "Ustrój stalinowski",
+            "category": "politics"
+          },
+          {
+            "id": "wyszynski",
+            "trackId": "poland-modern",
+            "title": "Uwięzienie kardynała Wyszyńskiego",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1953-09-25",
+            "startDatePrecision": "day",
+            "description": "Aresztowanie prymasa",
+            "category": "politics"
+          },
+          {
+            "id": "warsaw-pact",
+            "trackId": "poland-modern",
+            "title": "Układ Warszawski",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1955-05-14",
+            "startDatePrecision": "day",
+            "description": "Polska w bloku wschodnim",
+            "category": "politics"
+          },
+          {
+            "id": "poznan-56",
+            "trackId": "poland-modern",
+            "title": "Poznański Czerwiec",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1956-06-28",
+            "startDatePrecision": "day",
+            "description": "Robotnicze protesty krwawo stłumione",
+            "category": "politics",
+            "endDate": "1956-06-30",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "gomulka",
+            "trackId": "poland-modern",
+            "title": "Październik 1956",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1956-10-21",
+            "startDatePrecision": "day",
+            "description": "Gomułka pierwszym sekretarzem PZPR, odwilż",
+            "category": "politics"
+          },
+          {
+            "id": "millennium",
+            "trackId": "poland-modern",
+            "title": "Obchody Tysiąclecia",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1966-05-03",
+            "startDatePrecision": "day",
+            "description": "Rywalizacja państwa i Kościoła",
+            "category": "society"
+          },
+          {
+            "id": "march-68",
+            "trackId": "poland-modern",
+            "title": "Marzec 1968",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1968-03-08",
+            "startDatePrecision": "day",
+            "description": "Protesty studenckie i kampania antysemicka",
+            "category": "politics"
+          },
+          {
+            "id": "treaty-frg",
+            "trackId": "poland-modern",
+            "title": "Układ z RFN",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1970-12-07",
+            "startDatePrecision": "day",
+            "description": "Uznanie granicy na Odrze i Nysie",
+            "category": "politics"
+          },
+          {
+            "id": "dec-70",
+            "trackId": "poland-modern",
+            "title": "Grudzień 1970",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1970-12-14",
+            "startDatePrecision": "day",
+            "description": "Zabici robotnicy na Wybrzeżu, upadek Gomułki",
+            "category": "atrocity",
+            "endDate": "1970-12-22",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "radom",
+            "trackId": "poland-modern",
+            "title": "Czerwiec 1976",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1976-06-25",
+            "startDatePrecision": "day",
+            "description": "Protesty w Radomiu i Ursusie, powstanie KOR",
+            "category": "politics"
+          },
+          {
+            "id": "pope",
+            "trackId": "poland-modern",
+            "title": "Karol Wojtyła papieżem",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1978-10-16",
+            "startDatePrecision": "day",
+            "description": "Jan Paweł II wybrany na papieża",
+            "category": "society"
+          },
+          {
+            "id": "pilgrimage",
+            "trackId": "poland-modern",
+            "title": "Pierwsza pielgrzymka Jana Pawła II",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1979-06-02",
+            "startDatePrecision": "day",
+            "description": "Pielgrzymka do Polski",
+            "category": "society",
+            "endDate": "1979-06-10",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "strike-80",
+            "trackId": "poland-modern",
+            "title": "Strajk w Stoczni Gdańskiej",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1980-08-14",
+            "startDatePrecision": "day",
+            "description": "Początek strajków sierpniowych",
+            "category": "politics"
+          },
+          {
+            "id": "august-agreements",
+            "trackId": "poland-modern",
+            "title": "Porozumienia sierpniowe",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1980-08-31",
+            "startDatePrecision": "day",
+            "description": "Zgoda na powstanie wolnych związków zawodowych",
+            "category": "politics"
+          },
+          {
+            "id": "solidarity",
+            "trackId": "poland-modern",
+            "title": "Rejestracja „Solidarności”",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1980-11-10",
+            "startDatePrecision": "day",
+            "description": "Sąd Najwyższy rejestruje NSZZ",
+            "category": "politics"
+          },
+          {
+            "id": "martial-law",
+            "trackId": "poland-modern",
+            "title": "Stan wojenny",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1981-12-13",
+            "startDatePrecision": "day",
+            "description": "Jaruzelski wprowadza stan wojenny",
+            "category": "politics"
+          },
+          {
+            "id": "martial-end",
+            "trackId": "poland-modern",
+            "title": "Zniesienie stanu wojennego",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1983-07-22",
+            "startDatePrecision": "day",
+            "description": "Koniec formalnego stanu wojennego",
+            "category": "politics"
+          },
+          {
+            "id": "popieluszko",
+            "trackId": "poland-modern",
+            "title": "Zabójstwo ks. Jerzego Popiełuszki",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1984-10-19",
+            "startDatePrecision": "day",
+            "description": "Morderstwo popełnione przez funkcjonariuszy SB",
+            "category": "atrocity"
+          },
+          {
+            "id": "strikes-88",
+            "trackId": "poland-modern",
+            "title": "Strajki 1988",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1988-08-15",
+            "startDatePrecision": "day",
+            "description": "Fala strajków prowadzi do rozmów z opozycją",
+            "category": "politics"
+          },
+          {
+            "id": "round-table",
+            "trackId": "poland-modern",
+            "title": "Okrągły Stół",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1989-02-06",
+            "startDatePrecision": "day",
+            "description": "Rozmowy władz z opozycją",
+            "category": "politics",
+            "endDate": "1989-04-05",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "elections-89",
+            "trackId": "poland-modern",
+            "title": "Wybory 4 czerwca 1989",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1989-06-04",
+            "startDatePrecision": "day",
+            "description": "Klęska komunistów w częściowo wolnych wyborach",
+            "category": "politics"
+          },
+          {
+            "id": "mazowiecki",
+            "trackId": "poland-modern",
+            "title": "Rząd Tadeusza Mazowieckiego",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1989-08-24",
+            "startDatePrecision": "day",
+            "description": "Pierwszy niekomunistyczny premier w bloku wschodnim",
+            "category": "politics"
+          },
+          {
+            "id": "third-republic",
+            "trackId": "poland-modern",
+            "title": "Powstanie III RP",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1989-12-29",
+            "startDatePrecision": "day",
+            "description": "Zmiana nazwy państwa na Rzeczpospolita Polska",
+            "category": "politics"
+          },
+          {
+            "id": "balcerowicz",
+            "trackId": "poland-modern",
+            "title": "Plan Balcerowicza",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1990-01-01",
+            "startDatePrecision": "day",
+            "description": "Początek transformacji rynkowej",
+            "category": "economy"
+          },
+          {
+            "id": "walesa",
+            "trackId": "poland-modern",
+            "title": "Wałęsa prezydentem",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1990-12-09",
+            "startDatePrecision": "day",
+            "description": "Zwycięstwo w wyborach powszechnych (zaprzysiężenie 22 XII 1990)",
+            "category": "politics"
+          },
+          {
+            "id": "warsaw-pact-end",
+            "trackId": "poland-modern",
+            "title": "Rozwiązanie Układu Warszawskiego",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1991-02-25",
+            "startDatePrecision": "day",
+            "description": "Koniec bloku wschodniego",
+            "category": "politics"
+          },
+          {
+            "id": "german-treaty",
+            "trackId": "poland-modern",
+            "title": "Traktat polsko-niemiecki",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1991-06-17",
+            "startDatePrecision": "day",
+            "description": "O dobrym sąsiedztwie i przyjaznej współpracy",
+            "category": "politics"
+          },
+          {
+            "id": "election-91",
+            "trackId": "poland-modern",
+            "title": "Pierwsze wolne wybory parlamentarne",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1991-10-27",
+            "startDatePrecision": "day",
+            "description": "Wybory do Sejmu i Senatu",
+            "category": "politics"
+          },
+          {
+            "id": "little-const",
+            "trackId": "poland-modern",
+            "title": "Mała Konstytucja",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1992-10-28",
+            "startDatePrecision": "day",
+            "description": "Tymczasowa ustawa konstytucyjna",
+            "category": "politics"
+          },
+          {
+            "id": "russians-leave",
+            "trackId": "poland-modern",
+            "title": "Wyjście wojsk rosyjskich z Polski",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1993-09-17",
+            "startDatePrecision": "day",
+            "description": "Ostatni żołnierze opuszczają kraj",
+            "category": "military"
+          },
+          {
+            "id": "kwasniewski",
+            "trackId": "poland-modern",
+            "title": "Kwaśniewski prezydentem",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1995-11-19",
+            "startDatePrecision": "day",
+            "description": "Wygrywa z Wałęsą",
+            "category": "politics"
+          },
+          {
+            "id": "constitution-97",
+            "trackId": "poland-modern",
+            "title": "Konstytucja z 1997",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1997-04-02",
+            "startDatePrecision": "day",
+            "description": "Uchwalona 2 IV, referendum 25 V, w życiu od 17 X",
+            "category": "politics"
+          },
+          {
+            "id": "flood",
+            "trackId": "poland-modern",
+            "title": "Powódź tysiąclecia",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1997-07",
+            "startDatePrecision": "month",
+            "description": "Wielka powódź na Odrze i Wiśle",
+            "category": "society"
+          },
+          {
+            "id": "reforms-99",
+            "trackId": "poland-modern",
+            "title": "Cztery reformy",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1999-01-01",
+            "startDatePrecision": "day",
+            "description": "Wprowadzenie nowego podziału administracyjnego, gmin, powiatów i województw",
+            "category": "politics"
+          },
+          {
+            "id": "nato",
+            "trackId": "poland-modern",
+            "title": "Polska w NATO",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1999-03-12",
+            "startDatePrecision": "day",
+            "description": "Przystąpienie do Sojuszu",
+            "category": "politics"
+          },
+          {
+            "id": "eu",
+            "trackId": "poland-modern",
+            "title": "Polska w UE",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2004-05-01",
+            "startDatePrecision": "day",
+            "description": "Wejście do Unii Europejskiej",
+            "category": "politics"
+          },
+          {
+            "id": "jp2-death",
+            "trackId": "poland-modern",
+            "title": "Śmierć Jana Pawła II",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2005-04-02",
+            "startDatePrecision": "day",
+            "description": "Żałoba narodowa",
+            "category": "society"
+          },
+          {
+            "id": "kaczynski",
+            "trackId": "poland-modern",
+            "title": "Lech Kaczyński prezydentem",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2005-10-23",
+            "startDatePrecision": "day",
+            "description": "Zwycięstwo w II turze",
+            "category": "politics"
+          },
+          {
+            "id": "schengen",
+            "trackId": "poland-modern",
+            "title": "Polska w strefie Schengen",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2007-12-21",
+            "startDatePrecision": "day",
+            "description": "Zniesienie kontroli granicznych",
+            "category": "politics"
+          },
+          {
+            "id": "smolensk",
+            "trackId": "poland-modern",
+            "title": "Katastrofa smoleńska",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2010-04-10",
+            "startDatePrecision": "day",
+            "description": "Zginął prezydent Lech Kaczyński i 95 osób",
+            "category": "atrocity"
+          },
+          {
+            "id": "komorowski",
+            "trackId": "poland-modern",
+            "title": "Komorowski prezydentem",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2010-07-04",
+            "startDatePrecision": "day",
+            "description": "Wygrana z Jarosławem Kaczyńskim",
+            "category": "politics"
+          },
+          {
+            "id": "tusk-eu",
+            "trackId": "poland-modern",
+            "title": "Tusk szefem Rady Europejskiej",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2014-08-30",
+            "startDatePrecision": "day",
+            "description": "Wybór Donalda Tuska",
+            "category": "politics"
+          },
+          {
+            "id": "pis-win",
+            "trackId": "poland-modern",
+            "title": "Zwycięstwo PiS",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2015-10-25",
+            "startDatePrecision": "day",
+            "description": "Pierwsza samodzielna większość po 1989",
+            "category": "politics"
+          },
+          {
+            "id": "500plus",
+            "trackId": "poland-modern",
+            "title": "Program 500+",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2016-04-01",
+            "startDatePrecision": "day",
+            "description": "Świadczenie na dzieci",
+            "category": "economy"
+          },
+          {
+            "id": "covid",
+            "trackId": "poland-modern",
+            "title": "Pierwszy przypadek COVID-19",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2020-03-04",
+            "startDatePrecision": "day",
+            "description": "Początek epidemii w Polsce",
+            "category": "society"
+          },
+          {
+            "id": "duda-2",
+            "trackId": "poland-modern",
+            "title": "Reelekcja Andrzeja Dudy",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2020-07-12",
+            "startDatePrecision": "day",
+            "description": "Wygrana z Trzaskowskim w II turze",
+            "category": "politics"
+          },
+          {
+            "id": "tk-abortion",
+            "trackId": "poland-modern",
+            "title": "Wyrok TK w sprawie aborcji",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2020-10-22",
+            "startDatePrecision": "day",
+            "description": "Strajk Kobiet i największe protesty od lat",
+            "category": "politics"
+          },
+          {
+            "id": "ukraine-refugees",
+            "trackId": "poland-modern",
+            "title": "Atak Rosji na Ukrainę",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2022-02-24",
+            "startDatePrecision": "day",
+            "description": "Polska przyjmuje miliony uchodźców",
+            "category": "society"
+          },
+          {
+            "id": "przewodow",
+            "trackId": "poland-modern",
+            "title": "Rakieta w Przewodowie",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2022-11-15",
+            "startDatePrecision": "day",
+            "description": "Zginęły dwie osoby",
+            "category": "military"
+          },
+          {
+            "id": "election-2023",
+            "trackId": "poland-modern",
+            "title": "Wybory parlamentarne 2023",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2023-10-15",
+            "startDatePrecision": "day",
+            "description": "Rekordowa frekwencja i porażka PiS",
+            "category": "politics"
+          },
+          {
+            "id": "tusk-gov",
+            "trackId": "poland-modern",
+            "title": "Rząd Donalda Tuska",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2023-12-13",
+            "startDatePrecision": "day",
+            "description": "Zaprzysiężenie gabinetu",
+            "category": "politics"
+          },
+          {
+            "id": "presidency",
+            "trackId": "poland-modern",
+            "title": "Polska prezydencja w Radzie UE",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2025-01-01",
+            "startDatePrecision": "day",
+            "description": "Pierwszy semestr 2025 roku",
+            "category": "politics",
+            "endDate": "2025-06-30",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "president-election",
+            "trackId": "poland-modern",
+            "title": "Wybory prezydenckie 2025",
+            "sources": [
+              {
+                "citation": "Kancelaria Prezydenta - Rok od wyboru Karola Nawrockiego",
+                "url": "https://www.prezydent.pl/aktualnosci/wydarzenia/rok-od-wyboru-karola-nawrockiego-na-prezydenta-rp,121333",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2025-06-01",
+            "startDatePrecision": "day",
+            "description": "II tura: Nawrocki 50,89%, Trzaskowski 49,11%",
+            "category": "politics"
+          },
+          {
+            "id": "nawrocki-oath",
+            "trackId": "poland-modern",
+            "title": "Przysięga Karola Nawrockiego",
+            "sources": [
+              {
+                "citation": "PAP - Karol Nawrocki złożył przysięgę",
+                "url": "https://www.pap.pl/aktualnosci/karol-nawrocki-zlozyl-przysiege-przed-zgromadzeniem-narodowym-i-objal-urzad-prezydenta",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2025-08-06",
+            "startDatePrecision": "day",
+            "description": "Objęcie urzędu prezydenta RP",
+            "category": "politics"
+          },
+          {
+            "id": "drones",
+            "trackId": "poland-modern",
+            "title": "Rosyjskie drony nad Polską",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2025-09-10",
+            "startDatePrecision": "day",
+            "description": "Naruszenie przestrzeni powietrznej i uruchomienie obrony powietrznej",
+            "category": "military"
+          },
+          {
+            "id": "safe-veto",
+            "trackId": "poland-modern",
+            "title": "Weto w sprawie SAFE",
+            "sources": [
+              {
+                "citation": "Wikipedia - 2026 in Poland",
+                "url": "https://en.wikipedia.org/wiki/2026_in_Poland",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2026-03-12",
+            "startDatePrecision": "day",
+            "description": "Nawrocki blokuje ustawę o unijnych pożyczkach na obronność",
+            "category": "politics"
+          },
+          {
+            "id": "tribunal",
+            "trackId": "poland-modern",
+            "title": "Przejęcie Trybunału Konstytucyjnego",
+            "sources": [
+              {
+                "citation": "Politico - Poland’s veto war",
+                "url": "https://www.politico.eu/article/poland-veto-war-tusk-makes-high-risk-gambit-to-bypass-president/",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2026-10-30",
+            "startDatePrecision": "day",
+            "description": "Sędziowie wybrani przez koalicję wchodzą do budynku i wypierają dotychczasowe władze TK",
+            "category": "politics"
+          },
+          {
+            "id": "abortion-veto",
+            "trackId": "poland-modern",
+            "title": "Weta w sprawie aborcji",
+            "sources": [
+              {
+                "citation": "Politico - Poland’s veto war",
+                "url": "https://www.politico.eu/article/poland-veto-war-tusk-makes-high-risk-gambit-to-bypass-president/",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "2026-11-30",
+            "startDatePrecision": "day",
+            "description": "Nawrocki wetuje dwie ustawy łagodzące przepisy",
+            "category": "politics"
+          },
+          {
+            "id": "2ndWW",
+            "trackId": "poland-modern",
+            "title": "Druga Woja Światowa",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of Polish history",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_Polish_history",
+                "license": "Wewnętrzne źródło historyczne"
+              }
+            ],
+            "startDate": "1939-09-01",
+            "startDatePrecision": "day",
+            "description": "Druga Wojna Światowa",
+            "category": "military",
+            "endDate": "1945-05-08",
+            "endDatePrecision": "day"
+          }
+        ]
+      }
     ]
   }
 }

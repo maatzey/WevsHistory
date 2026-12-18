@@ -276,7 +276,6 @@ function App() {
             onOpenExample={(showcaseId) => openShowcase(false, showcaseId)}
             onCopyExample={(showcaseId) => openShowcase(true, showcaseId)}
             onCreateBlank={createBlankProject}
-            onImport={() => setShowStartScreen(false)}
             savedProjects={savedProjects}
             onOpenProject={openSavedProject}
           />

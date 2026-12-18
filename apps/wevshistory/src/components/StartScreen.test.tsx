@@ -9,29 +9,25 @@ describe('StartScreen', () => {
     const onOpenExample = vi.fn()
     const onCopyExample = vi.fn()
     const onCreateBlank = vi.fn()
-    const onImport = vi.fn()
     render(
       <StartScreen
         onOpenExample={onOpenExample}
         onCopyExample={onCopyExample}
         onCreateBlank={onCreateBlank}
-        onImport={onImport}
       />,
     )
 
     expect(screen.getByRole('heading', { name: 'Compare histories on one shared time scale.' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Inventions' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Music and art' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'World buildings' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Nowoczesna historia Polski' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'World wars' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Open example read-only copy' }))
     await user.click(screen.getAllByRole('button', { name: 'Make a local editable copy' })[0])
-    await user.click(screen.getByRole('button', { name: 'Create blank project' }))
-    await user.click(screen.getByRole('button', { name: 'Import a project' }))
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
     expect(onOpenExample).toHaveBeenCalledOnce()
     expect(onCopyExample).toHaveBeenCalledOnce()
     expect(onCreateBlank).toHaveBeenCalledOnce()
-    expect(onImport).toHaveBeenCalledOnce()
   })
 })
