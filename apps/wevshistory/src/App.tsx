@@ -4,7 +4,7 @@ import { TrackEditor } from './components/TrackEditor'
 import { EventForm } from './components/EventForm'
 import { ImportExportPanel } from './components/ImportExportPanel'
 import { StartScreen } from './components/StartScreen'
-import showcaseData from './data/showcase-tracks.json'
+import discoveriesData from './data/showcase-discoveries.json'
 import musicArtData from './data/showcase-music-art.json'
 import buildingsData from './data/showcase-buildings.json'
 import worldWarsData from './data/showcase-world-wars.json'
@@ -33,6 +33,7 @@ function App() {
   const [readOnlyExample, setReadOnlyExample] = useState(false)
   const [showcaseDatasetVersion, setShowcaseDatasetVersion] = useState<string | undefined>()
   const [isEditorCollapsed, setIsEditorCollapsed] = useState(false)
+  const [hiddenTrackIds, setHiddenTrackIds] = useState<Set<string>>(new Set())
   useEffect(() => {
     readAllProjects()
       .then((projects) => {
@@ -133,9 +134,10 @@ function App() {
     setMessage(t('importedTracksAdded', { count: appendedTracks.length }))
   }
 
-  function openShowcase(editable: boolean, showcaseId = 'showcase-inventions') {
-    const showcase = [showcaseData, musicArtData, buildingsData, worldWarsData]
-      .find((item) => item.project.id === showcaseId) ?? showcaseData
+  function openShowcase(editable: boolean, showcaseId = 'showcase-discoveries') {
+    const showcase = [discoveriesData, musicArtData, buildingsData, worldWarsData]
+      .find((item) => item.project.id === showcaseId) ?? discoveriesData
+    setHiddenTrackIds(new Set())
     const project = showcase.project as ComparisonProject
     setShowcaseDatasetVersion(showcase.datasetVersion)
     setProjectTitle(project.title)
@@ -159,10 +161,11 @@ function App() {
     setReadOnlyExample(false)
     setProjectPersisted(false)
     setShowStartScreen(false)
+    setHiddenTrackIds(new Set())
   }
 
   function addShowcaseTracks(showcaseId: string) {
-    const showcase = [showcaseData, musicArtData, buildingsData, worldWarsData]
+    const showcase = [discoveriesData, musicArtData, buildingsData, worldWarsData]
       .find((item) => item.project.id === showcaseId)
     if (!showcase) return
 
@@ -189,6 +192,37 @@ function App() {
     setShowcaseDatasetVersion(undefined)
     void persistProject(projectTitle, nextTracks)
     setMessage(t('readyHistoryAdded', { title: showcase.topic }))
+  }
+
+  function mergeTracks(trackIds: string[]) {
+    if (trackIds.length < 2) return
+    const selected = tracks.filter((track) => trackIds.includes(track.id))
+    if (selected.length < 2) return
+    const mergedTrackId = crypto.randomUUID()
+    const mergedEvents = selected.flatMap((track) =>
+      track.events.map((event) => ({ ...event, trackId: mergedTrackId })),
+    )
+    const mergedTrack: Track = {
+      id: mergedTrackId,
+      title: t('mergedTrackTitle'),
+      sortOrder: 0,
+      color: getTrackColor(undefined, tracks.length),
+      fontFamily: getTrackFontFamily(undefined),
+      bold: true,
+      italic: false,
+      events: mergedEvents,
+    }
+    const remaining = tracks.filter((track) => !trackIds.includes(track.id))
+      .map((track, index) => ({ ...track, sortOrder: index + 1 }))
+    const nextTracks = [mergedTrack, ...remaining]
+    setTracks(nextTracks)
+    setHiddenTrackIds((hidden) => {
+      const next = new Set(hidden)
+      trackIds.forEach((trackId) => next.delete(trackId))
+      return next
+    })
+    void persistProject(projectTitle, nextTracks)
+    setMessage(t('tracksMerged', { count: selected.length }))
   }
 
   function addTrack(event: FormEvent<HTMLFormElement>) {
@@ -348,7 +382,7 @@ function App() {
               tracks={tracks}
               error={trackNameError}
               showcaseOptions={[
-                showcaseData,
+                discoveriesData,
                 musicArtData,
                 buildingsData,
                 worldWarsData,
@@ -367,6 +401,16 @@ function App() {
               editingEventId={editingEvent?.id}
               onDeleteEvent={readOnlyExample ? undefined : deleteEvent}
               onTrackAppearanceChange={readOnlyExample ? undefined : updateTrackAppearance}
+              hiddenTrackIds={hiddenTrackIds}
+              onToggleTrackVisibility={(trackId, visible) => {
+                setHiddenTrackIds((hidden) => {
+                  const next = new Set(hidden)
+                  if (visible) next.delete(trackId)
+                  else next.add(trackId)
+                  return next
+                })
+              }}
+              onMergeTracks={readOnlyExample ? undefined : mergeTracks}
             />
             {tracks.length > 0 && !readOnlyExample && (
               <div className="event-editor">
@@ -421,6 +465,7 @@ function App() {
               tracks={tracks}
               datasetVersion={showcaseDatasetVersion}
               editingEventId={editingEvent?.id}
+              hiddenTrackIds={hiddenTrackIds}
             />
           </section>
         </div>

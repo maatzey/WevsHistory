@@ -19,6 +19,7 @@ interface TimelineProps {
   tracks: Track[]
   datasetVersion?: string
   editingEventId?: string
+  hiddenTrackIds?: Set<string>
 }
 
 function eventDateLabel(event: TimelineEvent) {
@@ -85,7 +86,7 @@ interface MonthTick {
   unit: number
 }
 
-export function Timeline({ tracks, datasetVersion, editingEventId }: TimelineProps) {
+export function Timeline({ tracks, datasetVersion, editingEventId, hiddenTrackIds = new Set() }: TimelineProps) {
   const { t } = useI18n()
   const [zoom, setZoom] = useState(1)
   const [pan, setPan] = useState(0)
@@ -99,7 +100,7 @@ export function Timeline({ tracks, datasetVersion, editingEventId }: TimelinePro
     tracks.flatMap((track) => track.events.map((event) => event.category?.trim() || UNCATEGORIZED)),
   )).sort((left, right) => left.localeCompare(right))
   const [hiddenCategories, setHiddenCategories] = useState<string[]>([])
-  const visibleTracks = tracks.map((track) => ({
+  const visibleTracks = tracks.filter((track) => !hiddenTrackIds.has(track.id)).map((track) => ({
     ...track,
     events: track.events.filter((event) =>
       !hiddenCategories.includes(event.category?.trim() || UNCATEGORIZED),

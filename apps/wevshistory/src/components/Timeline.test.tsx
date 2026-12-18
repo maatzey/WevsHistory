@@ -5,6 +5,40 @@ import type { Track } from '../types/track'
 import { Timeline } from './Timeline'
 
 describe('Timeline', () => {
+  it('hides a track from the timeline when its track ID is excluded', () => {
+    const tracks: Track[] = [
+      {
+        id: 'visible-track',
+        title: 'Visible',
+        sortOrder: 0,
+        events: [{
+          id: 'visible-event',
+          trackId: 'visible-track',
+          title: 'Visible event',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        }],
+      },
+      {
+        id: 'hidden-track',
+        title: 'Hidden',
+        sortOrder: 1,
+        events: [{
+          id: 'hidden-event',
+          trackId: 'hidden-track',
+          title: 'Hidden event',
+          sources: [],
+          startDate: '1910',
+          startDatePrecision: 'year',
+        }],
+      },
+    ]
+    render(<Timeline tracks={tracks} hiddenTrackIds={new Set(['hidden-track'])} />)
+    expect(screen.queryByText('Hidden')).not.toBeInTheDocument()
+    expect(screen.getAllByText('Visible').length).toBeGreaterThan(0)
+  })
+
   it('creates a wider timeline view for exports', async () => {
     const tracks: Track[] = [{
       id: 'track-export',

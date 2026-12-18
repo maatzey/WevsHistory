@@ -2,31 +2,902 @@
   "datasetVersion": "music-art-1",
   "reviewDate": "2026-12-17",
   "topic": "Music and art",
-  "period": "c. 1400-present",
-  "scope": "A broad starting line across visual art, classical music and popular music. Dates mark widely recognized turning points.",
-  "license": "CC BY 4.0",
+  "period": "c. 1700 BCE–present",
+  "scope": "A broad starting line across visual art, classical music, opera and stage works.",
+  "license": "CC BY-SA 4.0",
   "project": {
     "id": "showcase-music-art",
-    "title": "Music and art across eras",
-    "createdAt": "2026-12-17T11:00:00Z",
-    "updatedAt": "2026-12-17T11:00:00Z",
+    "title": "Music and Art – Humanity’s Greatest Works",
+    "createdAt": "2026-12-17T12:00:00Z",
+    "updatedAt": "2026-12-17T12:00:00Z",
     "tracks": [
-      {"id":"showcase-visual-art","title":"Visual art","sortOrder":0,"events":[
-        {"id":"showcase-art-renaissance","trackId":"showcase-visual-art","title":"European Renaissance in full development","category":"Art","sources":[{"citation":"Metropolitan Museum: Renaissance art","url":"https://www.metmuseum.org/toah/ht/08/euwr.html","license":"Copyrighted reference"}],"startDate":"1400","startDatePrecision":"year"},
-        {"id":"showcase-art-impressionism","trackId":"showcase-visual-art","title":"First Impressionist exhibition","category":"Art","sources":[{"citation":"National Gallery: Impressionism","url":"https://www.nationalgallery.org.uk/paintings/glossary/impressionism","license":"Copyrighted reference"}],"startDate":"1874","startDatePrecision":"year"},
-        {"id":"showcase-art-cubism","trackId":"showcase-visual-art","title":"Cubism emerges in Paris","category":"Art","sources":[{"citation":"MoMA: Cubism","url":"https://www.moma.org/collection/terms/cubism","license":"Copyrighted reference"}],"startDate":"1907","startDatePrecision":"year"},
-        {"id":"showcase-art-surrealism","trackId":"showcase-visual-art","title":"Surrealist Manifesto published","category":"Art","sources":[{"citation":"Britannica: Surrealism","url":"https://www.britannica.com/art/Surrealism","license":"Copyrighted reference"}],"startDate":"1924","startDatePrecision":"year"}
-      ]},
-      {"id":"showcase-classical-music","title":"Classical music","sortOrder":1,"events":[
-        {"id":"showcase-music-baroque","trackId":"showcase-classical-music","title":"Baroque period flourishes","category":"Music","sources":[{"citation":"Britannica: Baroque music","url":"https://www.britannica.com/art/baroque-music","license":"Copyrighted reference"}],"startDate":"1600","startDatePrecision":"year"},
-        {"id":"showcase-music-beethoven","trackId":"showcase-classical-music","title":"Beethoven premieres the Eroica Symphony","category":"Music","sources":[{"citation":"Berlin State Library: Beethoven","url":"https://www.bild.b-s-b.net/","license":"Copyrighted reference"}],"startDate":"1804","startDatePrecision":"year"},
-        {"id":"showcase-music-romantic","trackId":"showcase-classical-music","title":"Romantic music becomes dominant","category":"Music","sources":[{"citation":"Britannica: Romanticism","url":"https://www.britannica.com/art/Romanticism","license":"Copyrighted reference"}],"startDate":"1820","startDatePrecision":"year"}
-      ]},
-      {"id":"showcase-popular-music","title":"Popular music","sortOrder":2,"events":[
-        {"id":"showcase-music-blues","trackId":"showcase-popular-music","title":"Recorded blues reaches a wide audience","category":"Music","sources":[{"citation":"Library of Congress: Blues","url":"https://www.loc.gov/collections/","license":"Copyrighted reference"}],"startDate":"1920","startDatePrecision":"year"},
-        {"id":"showcase-music-rock","trackId":"showcase-popular-music","title":"Rock and roll enters the mainstream","category":"Music","sources":[{"citation":"Rock & Roll Hall of Fame","url":"https://rockhall.com/","license":"Copyrighted reference"}],"startDate":"1955","startDatePrecision":"year"},
-        {"id":"showcase-music-hiphop","trackId":"showcase-popular-music","title":"Hip-hop culture emerges in the Bronx","category":"Music","sources":[{"citation":"Smithsonian: Hip-hop","url":"https://www.si.edu/search/collection-images?edan_q=hip-hop","license":"Copyrighted reference"}],"startDate":"1973","startDatePrecision":"year"}
-      ]}
+      {
+        "id": "ART",
+        "title": "World Art",
+        "sortOrder": 3,
+        "events": [
+          {
+            "id": "parthenon",
+            "trackId": "ART",
+            "title": "Parthenon",
+            "category": "architecture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "-438",
+            "startDatePrecision": "year",
+            "description": "Dedication of the temple of Athena on the Acropolis in Athens (completed c. 432 BCE)"
+          },
+          {
+            "id": "hagia-sophia",
+            "trackId": "ART",
+            "title": "Hagia Sophia",
+            "category": "architecture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "0537-12-27",
+            "startDatePrecision": "day",
+            "description": "Consecration of the cathedral in Constantinople"
+          },
+          {
+            "id": "last-supper",
+            "trackId": "ART",
+            "title": "The Last Supper",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1498",
+            "startDatePrecision": "year",
+            "description": "Leonardo da Vinci paints the mural in Milan (c. 1495–1498)"
+          },
+          {
+            "id": "pieta",
+            "trackId": "ART",
+            "title": "Michelangelo’s Pietà",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1499",
+            "startDatePrecision": "year",
+            "description": "Sculpture in St Peter’s Basilica"
+          },
+          {
+            "id": "mona-lisa",
+            "trackId": "ART",
+            "title": "Mona Lisa",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1503",
+            "startDatePrecision": "year",
+            "description": "Leonardo da Vinci begins work on the portrait"
+          },
+          {
+            "id": "david",
+            "trackId": "ART",
+            "title": "Michelangelo’s David",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1504-09-08",
+            "startDatePrecision": "day",
+            "description": "Statue unveiled in Florence"
+          },
+          {
+            "id": "school-athens",
+            "trackId": "ART",
+            "title": "The School of Athens",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1511",
+            "startDatePrecision": "year",
+            "description": "Raphael paints the fresco in the Vatican (c. 1509–1511)"
+          },
+          {
+            "id": "sistine",
+            "trackId": "ART",
+            "title": "Sistine Chapel ceiling",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1512-10-31",
+            "startDatePrecision": "day",
+            "description": "Michelangelo completes the frescoes (unveiled 1 November 1512)"
+          },
+          {
+            "id": "hunters-snow",
+            "trackId": "ART",
+            "title": "Hunters in the Snow",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1565",
+            "startDatePrecision": "year",
+            "description": "Painting by Pieter Bruegel the Elder"
+          },
+          {
+            "id": "night-watch",
+            "trackId": "ART",
+            "title": "The Night Watch",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1642",
+            "startDatePrecision": "year",
+            "description": "Rembrandt completes the group portrait"
+          },
+          {
+            "id": "taj-mahal",
+            "trackId": "ART",
+            "title": "Taj Mahal",
+            "category": "architecture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1653",
+            "startDatePrecision": "year",
+            "description": "Completion of the main mausoleum in Agra"
+          },
+          {
+            "id": "meninas",
+            "trackId": "ART",
+            "title": "Las Meninas",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1656",
+            "startDatePrecision": "year",
+            "description": "Diego Velázquez paints the picture"
+          },
+          {
+            "id": "pearl-earring",
+            "trackId": "ART",
+            "title": "Girl with a Pearl Earring",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1665",
+            "startDatePrecision": "year",
+            "description": "Painting by Vermeer (c. 1665)"
+          },
+          {
+            "id": "brandenburg",
+            "trackId": "ART",
+            "title": "Brandenburg Concertos",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1721-03-24",
+            "startDatePrecision": "day",
+            "description": "Bach dedicates the set to the Margrave of Brandenburg"
+          },
+          {
+            "id": "seasons",
+            "trackId": "ART",
+            "title": "The Four Seasons",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1725",
+            "startDatePrecision": "year",
+            "description": "Vivaldi publishes the cycle of concertos"
+          },
+          {
+            "id": "matthew",
+            "trackId": "ART",
+            "title": "St Matthew Passion",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1727-04-11",
+            "startDatePrecision": "day",
+            "description": "Bach – premiere in Leipzig (traditionally accepted date)"
+          },
+          {
+            "id": "messiah",
+            "trackId": "ART",
+            "title": "Messiah",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1742-04-13",
+            "startDatePrecision": "day",
+            "description": "Premiere of Handel’s oratorio in Dublin"
+          },
+          {
+            "id": "don-giovanni",
+            "trackId": "ART",
+            "title": "Don Giovanni",
+            "category": "opera-stage",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1787-10-29",
+            "startDatePrecision": "day",
+            "description": "Premiere of Mozart’s opera in Prague"
+          },
+          {
+            "id": "magic-flute",
+            "trackId": "ART",
+            "title": "The Magic Flute",
+            "category": "opera-stage",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1791-09-30",
+            "startDatePrecision": "day",
+            "description": "Premiere of Mozart’s opera in Vienna"
+          },
+          {
+            "id": "requiem",
+            "trackId": "ART",
+            "title": "Mozart’s Requiem",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1791-12-05",
+            "startDatePrecision": "day",
+            "description": "Unfinished work; Mozart dies on 5 December 1791"
+          },
+          {
+            "id": "beethoven5",
+            "trackId": "ART",
+            "title": "Beethoven’s Fifth and Sixth Symphonies",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1808-12-22",
+            "startDatePrecision": "day",
+            "description": "Premiere at the Theater an der Wien"
+          },
+          {
+            "id": "beethoven9",
+            "trackId": "ART",
+            "title": "Beethoven’s Ninth Symphony",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1824-05-07",
+            "startDatePrecision": "day",
+            "description": "Premiere in Vienna with the \"Ode to Joy\""
+          },
+          {
+            "id": "liberty",
+            "trackId": "ART",
+            "title": "Liberty Leading the People",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1830",
+            "startDatePrecision": "year",
+            "description": "Painting by Delacroix"
+          },
+          {
+            "id": "wave",
+            "trackId": "ART",
+            "title": "The Great Wave off Kanagawa",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1831",
+            "startDatePrecision": "year",
+            "description": "Woodblock print by Hokusai (c. 1831)"
+          },
+          {
+            "id": "chopin-etudes",
+            "trackId": "ART",
+            "title": "Chopin’s Études, Op. 10",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1833",
+            "startDatePrecision": "year",
+            "description": "Publication of the set of études"
+          },
+          {
+            "id": "traviata",
+            "trackId": "ART",
+            "title": "La traviata",
+            "category": "opera-stage",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1853-03-06",
+            "startDatePrecision": "day",
+            "description": "Premiere of Verdi’s opera in Venice"
+          },
+          {
+            "id": "impression",
+            "trackId": "ART",
+            "title": "Impression, Sunrise",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1872",
+            "startDatePrecision": "year",
+            "description": "Painting by Monet that gave Impressionism its name"
+          },
+          {
+            "id": "impressionist-expo",
+            "trackId": "ART",
+            "title": "First Impressionist exhibition",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1874-04-15",
+            "startDatePrecision": "day",
+            "description": "Exhibition in Paris"
+          },
+          {
+            "id": "carmen",
+            "trackId": "ART",
+            "title": "Carmen",
+            "category": "opera-stage",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1875-03-03",
+            "startDatePrecision": "day",
+            "description": "Premiere of Bizet’s opera in Paris"
+          },
+          {
+            "id": "ring",
+            "trackId": "ART",
+            "title": "The Ring of the Nibelung",
+            "category": "opera-stage",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1876-08-13",
+            "startDatePrecision": "day",
+            "description": "First complete performance of Wagner’s cycle in Bayreuth"
+          },
+          {
+            "id": "swan-lake",
+            "trackId": "ART",
+            "title": "Swan Lake",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1877-03-04",
+            "startDatePrecision": "day",
+            "description": "Premiere of Tchaikovsky’s ballet in Moscow"
+          },
+          {
+            "id": "grunwald",
+            "trackId": "ART",
+            "title": "Battle of Grunwald",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1878",
+            "startDatePrecision": "year",
+            "description": "Painting by Jan Matejko"
+          },
+          {
+            "id": "eiffel",
+            "trackId": "ART",
+            "title": "Eiffel Tower",
+            "category": "architecture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1889-03-31",
+            "startDatePrecision": "day",
+            "description": "Opening of the tower for the World’s Fair in Paris"
+          },
+          {
+            "id": "starry-night",
+            "trackId": "ART",
+            "title": "The Starry Night",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1889-06",
+            "startDatePrecision": "month",
+            "description": "Vincent van Gogh paints the picture in Saint-Rémy"
+          },
+          {
+            "id": "scream",
+            "trackId": "ART",
+            "title": "The Scream",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1893",
+            "startDatePrecision": "year",
+            "description": "First version of the painting by Edvard Munch"
+          },
+          {
+            "id": "new-world",
+            "trackId": "ART",
+            "title": "\"From the New World\" Symphony",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1893-12-16",
+            "startDatePrecision": "day",
+            "description": "Dvořák’s premiere in New York"
+          },
+          {
+            "id": "demoiselles",
+            "trackId": "ART",
+            "title": "Les Demoiselles d’Avignon",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1907",
+            "startDatePrecision": "year",
+            "description": "Picasso paints the work that heralds Cubism"
+          },
+          {
+            "id": "kiss",
+            "trackId": "ART",
+            "title": "The Kiss",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1908",
+            "startDatePrecision": "year",
+            "description": "Gustav Klimt completes the painting"
+          },
+          {
+            "id": "rite",
+            "trackId": "ART",
+            "title": "The Rite of Spring",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1913-05-29",
+            "startDatePrecision": "day",
+            "description": "Scandalous premiere of Stravinsky’s ballet in Paris"
+          },
+          {
+            "id": "fountain",
+            "trackId": "ART",
+            "title": "Duchamp’s Fountain",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1917",
+            "startDatePrecision": "year",
+            "description": "Readymade that launched conceptual art"
+          },
+          {
+            "id": "rhapsody",
+            "trackId": "ART",
+            "title": "Rhapsody in Blue",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1924-02-12",
+            "startDatePrecision": "day",
+            "description": "Premiere of Gershwin’s work in New York"
+          },
+          {
+            "id": "metropolis",
+            "trackId": "ART",
+            "title": "Metropolis",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1927-01-10",
+            "startDatePrecision": "day",
+            "description": "Premiere of Fritz Lang’s film in Berlin"
+          },
+          {
+            "id": "chopin-competition",
+            "trackId": "ART",
+            "title": "First Chopin Competition",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1927-01-23",
+            "startDatePrecision": "day",
+            "description": "Edition held in Warsaw"
+          },
+          {
+            "id": "bolero",
+            "trackId": "ART",
+            "title": "Boléro",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1928-11-22",
+            "startDatePrecision": "day",
+            "description": "Premiere of Ravel’s work in Paris"
+          },
+          {
+            "id": "persistence",
+            "trackId": "ART",
+            "title": "The Persistence of Memory",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1931",
+            "startDatePrecision": "year",
+            "description": "Painting by Salvador Dalí"
+          },
+          {
+            "id": "guernica",
+            "trackId": "ART",
+            "title": "Guernica",
+            "category": "painting-sculpture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1937-05",
+            "startDatePrecision": "month",
+            "description": "Picasso paints the work after the bombing of the town"
+          },
+          {
+            "id": "citizen-kane",
+            "trackId": "ART",
+            "title": "Citizen Kane",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-05-01",
+            "startDatePrecision": "day",
+            "description": "Premiere of Orson Welles’s film"
+          },
+          {
+            "id": "kind-blue",
+            "trackId": "ART",
+            "title": "Kind of Blue",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1959-08-17",
+            "startDatePrecision": "day",
+            "description": "Miles Davis album (recorded in spring 1959, released 17 August)"
+          },
+          {
+            "id": "threnody",
+            "trackId": "ART",
+            "title": "Threnody to the Victims of Hiroshima",
+            "category": "classical-music",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1961-05-31",
+            "startDatePrecision": "day",
+            "description": "Penderecki – premiere of the piece"
+          },
+          {
+            "id": "warhol",
+            "trackId": "ART",
+            "title": "Campbell’s Soup Cans",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1962-07-09",
+            "startDatePrecision": "day",
+            "description": "Andy Warhol exhibition in Los Angeles"
+          },
+          {
+            "id": "sgt-pepper",
+            "trackId": "ART",
+            "title": "Sgt. Pepper’s",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1967-06-01",
+            "startDatePrecision": "day",
+            "description": "The Beatles release the album"
+          },
+          {
+            "id": "woodstock",
+            "trackId": "ART",
+            "title": "Woodstock festival",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1969-08-15",
+            "startDatePrecision": "day",
+            "description": "Three-day music festival"
+          },
+          {
+            "id": "sydney",
+            "trackId": "ART",
+            "title": "Sydney Opera House",
+            "category": "architecture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1973-10-20",
+            "startDatePrecision": "day",
+            "description": "Official opening of the building"
+          },
+          {
+            "id": "thriller",
+            "trackId": "ART",
+            "title": "Thriller",
+            "category": "modern-popular",
+            "sources": [
+              {
+                "citation": "Wikipedia - History of music",
+                "url": "https://en.wikipedia.org/wiki/History_of_music",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1982-11-30",
+            "startDatePrecision": "day",
+            "description": "Michael Jackson releases the best-selling album in history"
+          },
+          {
+            "id": "bilbao",
+            "trackId": "ART",
+            "title": "Guggenheim Museum Bilbao",
+            "category": "architecture",
+            "sources": [
+              {
+                "citation": "Wikipedia - Art history",
+                "url": "https://en.wikipedia.org/wiki/Art_history",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1997-10-18",
+            "startDatePrecision": "day",
+            "description": "Opening of Frank Gehry’s building"
+          }
+        ]
+      }
     ]
   }
 }

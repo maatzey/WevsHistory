@@ -24,6 +24,9 @@ interface TrackEditorProps {
   onSubmit: (event: FormEvent<HTMLFormElement>) => void
   showcaseOptions?: Array<{ id: string; title: string; trackCount: number }>
   onAddShowcase?: (showcaseId: string) => void
+  hiddenTrackIds?: Set<string>
+  onToggleTrackVisibility?: (trackId: string, visible: boolean) => void
+  onMergeTracks?: (trackIds: string[]) => void
 }
 
 export function TrackEditor({
@@ -38,14 +41,24 @@ export function TrackEditor({
   onSubmit,
   showcaseOptions = [],
   onAddShowcase,
+  hiddenTrackIds = new Set(),
+  onToggleTrackVisibility,
+  onMergeTracks,
 }: TrackEditorProps) {
   const { t, language } = useI18n()
   const showcaseTitle = (option: { id: string; title: string }) => {
-    if (language !== 'en') return option.title
-    if (option.id === 'showcase-poland-modern') return 'Modern history of Poland'
-    if (option.id === 'showcase-inventions') return 'Inventions'
-    if (option.id === 'showcase-music-art') return 'Music and art'
-    if (option.id === 'showcase-world-wars') return 'World wars'
+    if (option.id === 'showcase-poland-modern') {
+      return language === 'pl' ? 'Nowoczesna historia Polski' : 'Modern history of Poland'
+    }
+    if (option.id === 'showcase-discoveries') {
+      return language === 'pl' ? 'Odkrycia' : 'Discoveries'
+    }
+    if (option.id === 'showcase-music-art') {
+      return language === 'pl' ? 'Muzyka i sztuka' : 'Music and art'
+    }
+    if (option.id === 'showcase-world-wars') {
+      return language === 'pl' ? 'Wojny światowe' : 'World wars'
+    }
     return option.title
   }
   const [selectedShowcaseId, setSelectedShowcaseId] = useState(
@@ -53,6 +66,7 @@ export function TrackEditor({
       ?? showcaseOptions[0]?.id
       ?? '',
   )
+  const [mergeTrackIds, setMergeTrackIds] = useState<Set<string>>(new Set())
 
   return (
     <>
@@ -167,7 +181,7 @@ export function TrackEditor({
                     ))}
                   </select>
                 </label>
-                <div className="track-font-flags" role="group" aria-label={`Font style for ${track.title}`}>
+                <div className="track-font-flags" role="group" aria-label={t('fontStyleFor', { title: track.title })}>
                   <label>
                     <input
                       type="checkbox"
@@ -190,9 +204,52 @@ export function TrackEditor({
                   </label>
                 </div>
               </div>
+              {(onToggleTrackVisibility || onMergeTracks) && (
+                <div className="track-view-controls">
+                  {onToggleTrackVisibility && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={!hiddenTrackIds.has(track.id)}
+                        onChange={(event) => onToggleTrackVisibility(track.id, event.target.checked)}
+                      />
+                      {hiddenTrackIds.has(track.id) ? t('showTrack') : t('hideTrack')}
+                    </label>
+                  )}
+                  {onMergeTracks && (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={mergeTrackIds.has(track.id)}
+                        onChange={(event) => {
+                          setMergeTrackIds((selected) => {
+                            const next = new Set(selected)
+                            if (event.target.checked) next.add(track.id)
+                            else next.delete(track.id)
+                            return next
+                          })
+                        }}
+                      />
+                      {t('selectForMerge')}
+                    </label>
+                  )}
+                </div>
+              )}
             </li>
           ))}
         </ul>
+      )}
+      {onMergeTracks && mergeTrackIds.size >= 2 && (
+        <button
+          type="button"
+          className="merge-tracks-button"
+          onClick={() => {
+            onMergeTracks([...mergeTrackIds])
+            setMergeTrackIds(new Set())
+          }}
+        >
+          {t('mergeTracks')}
+        </button>
       )}
     </>
   )

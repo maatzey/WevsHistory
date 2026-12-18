@@ -12,9 +12,9 @@ The app keeps project data in browser IndexedDB. JSON and CSV import/export, PNG
 
 The start screen offers four reviewed showcase collections:
 
-- Inventions
-- Music and art
+- Odkrycia
+- Muzyka i sztuka
 - Nowoczesna historia Polski
-- World wars
+- Wojny światowe
 
 Each collection is bundled as static, source-cited JSON and opens either read-only or as a separate editable local copy.

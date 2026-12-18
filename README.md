@@ -11,7 +11,7 @@ WevsHistory is a client-side React application for comparing histories on a shar
 - Compare tracks in an accessible SVG timeline.
 - Customize each track's color, font, and bold/italic text treatment.
 - Export the timeline as SVG, PNG, print PNG, or PDF.
-- Open or copy one of four reviewed showcase collections: inventions, music and art, modern Polish history, or world wars.
+- Open or copy one of four reviewed showcase collections: discoveries, music and art, modern Polish history, or world wars.
 - Create a local-only correction proposal for a public showcase event.
 
 GEDCOM import is explicitly deferred to Phase 2.

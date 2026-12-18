@@ -1,29 +1,2028 @@
 {
-  "datasetVersion": "world-wars-1",
+  "datasetVersion": "world-wars-2",
   "reviewDate": "2026-12-17",
   "topic": "World wars",
-  "period": "1914-1945",
-  "scope": "Key military, political and humanitarian turning points of the First and Second World Wars.",
-  "license": "CC BY 4.0",
+  "period": "1939–1945",
+  "scope": "A focused comparison of the Second World War across countries, fronts, diplomacy and atrocities.",
+  "license": "CC BY-SA 4.0",
   "project": {
     "id": "showcase-world-wars",
-    "title": "The First and Second World Wars",
-    "createdAt": "2026-12-17T11:00:00Z",
-    "updatedAt": "2026-12-17T11:00:00Z",
+    "title": "World War II 1939–1945",
+    "createdAt": "2026-12-17T12:00:00Z",
+    "updatedAt": "2026-12-17T12:00:00Z",
     "tracks": [
-      {"id":"showcase-first-world-war","title":"First World War","sortOrder":0,"events":[
-        {"id":"showcase-ww1-outbreak","trackId":"showcase-first-world-war","title":"War begins across Europe","category":"War","sources":[{"citation":"Imperial War Museums: First World War","url":"https://www.iwm.org.uk/history/first-world-war","license":"Copyrighted reference"}],"startDate":"1914","startDatePrecision":"year"},
-        {"id":"showcase-ww1-somme","trackId":"showcase-first-world-war","title":"Battle of the Somme","category":"Battle","sources":[{"citation":"Imperial War Museums: The Somme","url":"https://www.iwm.org.uk/history/voices-of-the-first-world-war-the-battle-of-the-somme","license":"Copyrighted reference"}],"startDate":"1916-07-01","endDate":"1916-11-18","startDatePrecision":"day","endDatePrecision":"day"},
-        {"id":"showcase-ww1-us","trackId":"showcase-first-world-war","title":"United States enters the war","category":"Politics","sources":[{"citation":"US National Archives: WWI","url":"https://www.archives.gov/research/military/ww1","license":"Public domain / US government"}],"startDate":"1917","startDatePrecision":"year"},
-        {"id":"showcase-ww1-end","trackId":"showcase-first-world-war","title":"Armistice and end of fighting","category":"War","sources":[{"citation":"Imperial War Museums: Armistice","url":"https://www.iwm.org.uk/history/why-was-the-armistice-signed","license":"Copyrighted reference"}],"startDate":"1918-11-11","startDatePrecision":"day"}
-      ]},
-      {"id":"showcase-second-world-war","title":"Second World War","sortOrder":1,"events":[
-        {"id":"showcase-ww2-outbreak","trackId":"showcase-second-world-war","title":"War begins in Europe","category":"War","sources":[{"citation":"Imperial War Museums: Second World War","url":"https://www.iwm.org.uk/history/second-world-war","license":"Copyrighted reference"}],"startDate":"1939","startDatePrecision":"year"},
-        {"id":"showcase-ww2-battle-britain","trackId":"showcase-second-world-war","title":"Battle of Britain","category":"Battle","sources":[{"citation":"Imperial War Museums: Battle of Britain","url":"https://www.iwm.org.uk/history/the-battle-of-britain","license":"Copyrighted reference"}],"startDate":"1940-07","startDatePrecision":"month"},
-        {"id":"showcase-ww2-pearl","trackId":"showcase-second-world-war","title":"Attack on Pearl Harbor","category":"War","sources":[{"citation":"US National Archives: Pearl Harbor","url":"https://www.archives.gov/research/military/ww2","license":"Public domain / US government"}],"startDate":"1941-12-07","startDatePrecision":"day"},
-        {"id":"showcase-ww2-dday","trackId":"showcase-second-world-war","title":"D-Day landings","category":"Battle","sources":[{"citation":"Imperial War Museums: D-Day","url":"https://www.iwm.org.uk/history/the-real-d-day-why-the-normandy-landings-were-so-crucial","license":"Copyrighted reference"}],"startDate":"1944-06-06","startDatePrecision":"day"},
-        {"id":"showcase-ww2-end","trackId":"showcase-second-world-war","title":"War ends","category":"War","sources":[{"citation":"UN: 80 years since the end of World War II","url":"https://www.un.org/en/","license":"Copyrighted reference"}],"startDate":"1945","startDatePrecision":"year"}
-      ]}
+      {
+        "id": "poland-1939",
+        "title": "Poland 1939–1945",
+        "sortOrder": 0,
+        "events": [
+          {
+            "id": "westerplatte",
+            "trackId": "poland-1939",
+            "title": "Attack on Westerplatte",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-09-01",
+            "startDatePrecision": "day",
+            "description": "The Schleswig-Holstein shells the Military Transit Depot; the war begins",
+            "endDate": "1939-09-07",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "wielun",
+            "trackId": "poland-1939",
+            "title": "Bombing of Wieluń",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-09-01",
+            "startDatePrecision": "day",
+            "description": "First major air raid on a town; hundreds of civilians killed"
+          },
+          {
+            "id": "bzura",
+            "trackId": "poland-1939",
+            "title": "Battle of the Bzura",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-09-09",
+            "startDatePrecision": "day",
+            "description": "Largest battle of the September Campaign",
+            "endDate": "1939-09-19",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "ussr-invasion",
+            "trackId": "poland-1939",
+            "title": "Soviet invasion of Poland",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-09-17",
+            "startDatePrecision": "day",
+            "description": "The Red Army crosses the eastern border"
+          },
+          {
+            "id": "warsaw-capitulation",
+            "trackId": "poland-1939",
+            "title": "Surrender of Warsaw",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-09-28",
+            "startDatePrecision": "day",
+            "description": "End of the defence of the capital"
+          },
+          {
+            "id": "kock",
+            "trackId": "poland-1939",
+            "title": "Battle of Kock",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-10-02",
+            "startDatePrecision": "day",
+            "description": "Last battle of the September Campaign",
+            "endDate": "1939-10-06",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "zamosc",
+            "trackId": "poland-1939",
+            "title": "Expulsions in the Zamość region",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-11-27",
+            "startDatePrecision": "day",
+            "description": "German colonisation action",
+            "endDate": "1943-08-31",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "katyn-discovery",
+            "trackId": "poland-1939",
+            "title": "Katyn graves revealed",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-04-13",
+            "startDatePrecision": "day",
+            "description": "Germans announce discovery of mass graves"
+          },
+          {
+            "id": "ghetto-uprising",
+            "trackId": "poland-1939",
+            "title": "Warsaw Ghetto Uprising",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-04-19",
+            "startDatePrecision": "day",
+            "description": "Fighting by ŻOB and ŻZW against the Germans",
+            "endDate": "1943-05-16",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "gibraltar",
+            "trackId": "poland-1939",
+            "title": "Gibraltar crash",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-07-04",
+            "startDatePrecision": "day",
+            "description": "General Sikorski killed"
+          },
+          {
+            "id": "warsaw-uprising",
+            "trackId": "poland-1939",
+            "title": "Warsaw Uprising",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-08-01",
+            "startDatePrecision": "day",
+            "description": "Home Army fights the Germans for the capital",
+            "endDate": "1944-10-02",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "vistula-oder",
+            "trackId": "poland-1939",
+            "title": "Vistula–Oder Offensive",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-01-12",
+            "startDatePrecision": "day",
+            "description": "Soviets liberate most of Poland",
+            "endDate": "1945-02-02",
+            "endDatePrecision": "day"
+          }
+        ]
+      },
+      {
+        "id": "western-europe",
+        "title": "Western Front",
+        "sortOrder": 1,
+        "events": [
+          {
+            "id": "denmark-norway",
+            "trackId": "western-europe",
+            "title": "Invasion of Denmark and Norway",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-04-09",
+            "startDatePrecision": "day",
+            "description": "Operation Weserübung",
+            "endDate": "1940-06-10",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "france-offensive",
+            "trackId": "western-europe",
+            "title": "German attack on France and the Low Countries",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-05-10",
+            "startDatePrecision": "day",
+            "description": "Start of the Western campaign (Fall Gelb)"
+          },
+          {
+            "id": "dunkirk",
+            "trackId": "western-europe",
+            "title": "Dunkirk evacuation",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-05-26",
+            "startDatePrecision": "day",
+            "description": "Operation Dynamo; about 338,000 soldiers evacuated",
+            "endDate": "1940-06-04",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "paris",
+            "trackId": "western-europe",
+            "title": "Germans enter Paris",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-06-14",
+            "startDatePrecision": "day",
+            "description": "The Wehrmacht marches into the French capital"
+          },
+          {
+            "id": "compiegne",
+            "trackId": "western-europe",
+            "title": "Armistice in France",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-06-22",
+            "startDatePrecision": "day",
+            "description": "Armistice signed at Compiègne"
+          },
+          {
+            "id": "normandy",
+            "trackId": "western-europe",
+            "title": "Normandy landings",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-06-06",
+            "startDatePrecision": "day",
+            "description": "D-Day, Operation Overlord"
+          },
+          {
+            "id": "cobra",
+            "trackId": "western-europe",
+            "title": "Operation Cobra",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-07-25",
+            "startDatePrecision": "day",
+            "description": "Americans break out of the Normandy beachhead"
+          },
+          {
+            "id": "paris-liberation",
+            "trackId": "western-europe",
+            "title": "Liberation of Paris",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-08-25",
+            "startDatePrecision": "day",
+            "description": "German garrison surrenders"
+          },
+          {
+            "id": "market-garden",
+            "trackId": "western-europe",
+            "title": "Operation Market Garden",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-09-17",
+            "startDatePrecision": "day",
+            "description": "Failed operation in the Netherlands, including the fighting of Sosabowski’s Parachute Brigade",
+            "endDate": "1944-09-25",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "ardennes",
+            "trackId": "western-europe",
+            "title": "Ardennes Offensive",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-12-16",
+            "startDatePrecision": "day",
+            "description": "Last major German counteroffensive in the West",
+            "endDate": "1945-01-25",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "dresden",
+            "trackId": "western-europe",
+            "title": "Bombing of Dresden",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-02-13",
+            "startDatePrecision": "day",
+            "description": "Allied air raids on the city",
+            "endDate": "1945-02-15",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "remagen",
+            "trackId": "western-europe",
+            "title": "Capture of the Remagen Bridge",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-03-07",
+            "startDatePrecision": "day",
+            "description": "Allies cross the Rhine"
+          },
+          {
+            "id": "elbe",
+            "trackId": "western-europe",
+            "title": "Meeting on the Elbe",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-04-25",
+            "startDatePrecision": "day",
+            "description": "US and Soviet troops link up at Torgau"
+          }
+        ]
+      },
+      {
+        "id": "eastern-front",
+        "title": "Eastern Front",
+        "sortOrder": 2,
+        "events": [
+          {
+            "id": "winter-war",
+            "trackId": "eastern-front",
+            "title": "Winter War",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-11-30",
+            "startDatePrecision": "day",
+            "description": "The USSR attacks Finland",
+            "endDate": "1940-03-13",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "barbarossa",
+            "trackId": "eastern-front",
+            "title": "Operation Barbarossa",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-06-22",
+            "startDatePrecision": "day",
+            "description": "Germany attacks the USSR"
+          },
+          {
+            "id": "smolensk",
+            "trackId": "eastern-front",
+            "title": "Battle of Smolensk",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-07-10",
+            "startDatePrecision": "day",
+            "description": "Encirclement of Soviet armies",
+            "endDate": "1941-09-10",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "kiev",
+            "trackId": "eastern-front",
+            "title": "Battle of Kiev",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-08-23",
+            "startDatePrecision": "day",
+            "description": "Encirclement of the Soviet South-Western Front",
+            "endDate": "1941-09-26",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "leningrad-siege",
+            "trackId": "eastern-front",
+            "title": "Siege of Leningrad",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-09-08",
+            "startDatePrecision": "day",
+            "description": "The blockade lasted 872 days",
+            "endDate": "1944-01-27",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "moscow",
+            "trackId": "eastern-front",
+            "title": "Battle of Moscow",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-10-02",
+            "startDatePrecision": "day",
+            "description": "Germans halted outside the Soviet capital",
+            "endDate": "1942-01-07",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "stalingrad",
+            "trackId": "eastern-front",
+            "title": "Battle of Stalingrad",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-08-23",
+            "startDatePrecision": "day",
+            "description": "Turning point of the war on the Eastern Front",
+            "endDate": "1943-02-02",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "uranus",
+            "trackId": "eastern-front",
+            "title": "Operation Uranus",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-11-19",
+            "startDatePrecision": "day",
+            "description": "Soviet encirclement of the 6th Army at Stalingrad"
+          },
+          {
+            "id": "paulus",
+            "trackId": "eastern-front",
+            "title": "Paulus surrenders",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-02-02",
+            "startDatePrecision": "day",
+            "description": "The 6th Army capitulates at Stalingrad"
+          },
+          {
+            "id": "kursk",
+            "trackId": "eastern-front",
+            "title": "Battle of Kursk",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-07-05",
+            "startDatePrecision": "day",
+            "description": "Largest tank battle of the war",
+            "endDate": "1943-08-23",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "bagration",
+            "trackId": "eastern-front",
+            "title": "Operation Bagration",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-06-22",
+            "startDatePrecision": "day",
+            "description": "Destruction of Army Group Centre",
+            "endDate": "1944-08-19",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "berlin",
+            "trackId": "eastern-front",
+            "title": "Battle of Berlin",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-04-16",
+            "startDatePrecision": "day",
+            "description": "Red Army assault on the Reich capital",
+            "endDate": "1945-05-02",
+            "endDatePrecision": "day"
+          }
+        ]
+      },
+      {
+        "id": "pacific",
+        "title": "Pacific and Asia",
+        "sortOrder": 3,
+        "events": [
+          {
+            "id": "pearl-harbor",
+            "trackId": "pacific",
+            "title": "Attack on Pearl Harbor",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-12-07",
+            "startDatePrecision": "day",
+            "description": "Japan strikes the US base in Hawaii"
+          },
+          {
+            "id": "hong-kong",
+            "trackId": "pacific",
+            "title": "Fall of Hong Kong",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-12-25",
+            "startDatePrecision": "day",
+            "description": "Surrender of the British colony"
+          },
+          {
+            "id": "singapore",
+            "trackId": "pacific",
+            "title": "Fall of Singapore",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-02-15",
+            "startDatePrecision": "day",
+            "description": "Largest surrender of British troops in history"
+          },
+          {
+            "id": "java-sea",
+            "trackId": "pacific",
+            "title": "Battle of the Java Sea",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-02-27",
+            "startDatePrecision": "day",
+            "description": "Japanese victory over the Allies"
+          },
+          {
+            "id": "bataan",
+            "trackId": "pacific",
+            "title": "Surrender at Bataan",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-04-09",
+            "startDatePrecision": "day",
+            "description": "Bataan Death March"
+          },
+          {
+            "id": "doolittle",
+            "trackId": "pacific",
+            "title": "Doolittle Raid",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-04-18",
+            "startDatePrecision": "day",
+            "description": "First American air raid on Tokyo"
+          },
+          {
+            "id": "coral-sea",
+            "trackId": "pacific",
+            "title": "Battle of the Coral Sea",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-05-04",
+            "startDatePrecision": "day",
+            "description": "First carrier battle",
+            "endDate": "1942-05-08",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "midway",
+            "trackId": "pacific",
+            "title": "Battle of Midway",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-06-04",
+            "startDatePrecision": "day",
+            "description": "Four Japanese aircraft carriers sunk",
+            "endDate": "1942-06-07",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "guadalcanal",
+            "trackId": "pacific",
+            "title": "Guadalcanal campaign",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-08-07",
+            "startDatePrecision": "day",
+            "description": "First major Allied offensive in the Pacific",
+            "endDate": "1943-02-09",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "tarawa",
+            "trackId": "pacific",
+            "title": "Battle of Tarawa",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-11-20",
+            "startDatePrecision": "day",
+            "description": "First major American amphibious operation in the Pacific",
+            "endDate": "1943-11-23",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "saipan",
+            "trackId": "pacific",
+            "title": "Battle of Saipan",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-06-15",
+            "startDatePrecision": "day",
+            "description": "US captures the Marianas",
+            "endDate": "1944-07-09",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "philippine-sea",
+            "trackId": "pacific",
+            "title": "Battle of the Philippine Sea",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-06-19",
+            "startDatePrecision": "day",
+            "description": "Heavy losses for Japanese air power",
+            "endDate": "1944-06-20",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "leyte-gulf",
+            "trackId": "pacific",
+            "title": "Battle of Leyte Gulf",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-10-23",
+            "startDatePrecision": "day",
+            "description": "Largest naval battle in history",
+            "endDate": "1944-10-26",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "iwo-jima",
+            "trackId": "pacific",
+            "title": "Battle of Iwo Jima",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-02-19",
+            "startDatePrecision": "day",
+            "description": "US captures the island",
+            "endDate": "1945-03-26",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "tokyo-raid",
+            "trackId": "pacific",
+            "title": "Firebombing of Tokyo",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-03-09",
+            "startDatePrecision": "day",
+            "description": "Incendiary raid destroyed large parts of the city",
+            "endDate": "1945-03-10",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "okinawa",
+            "trackId": "pacific",
+            "title": "Battle of Okinawa",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-04-01",
+            "startDatePrecision": "day",
+            "description": "Last major battle in the Pacific",
+            "endDate": "1945-06-22",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "trinity",
+            "trackId": "pacific",
+            "title": "Trinity nuclear test",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-07-16",
+            "startDatePrecision": "day",
+            "description": "First atomic bomb detonation"
+          },
+          {
+            "id": "hiroshima",
+            "trackId": "pacific",
+            "title": "Atomic bomb on Hiroshima",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-08-06",
+            "startDatePrecision": "day",
+            "description": "Attack by the bomber Enola Gay"
+          },
+          {
+            "id": "nagasaki",
+            "trackId": "pacific",
+            "title": "Atomic bomb on Nagasaki",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-08-09",
+            "startDatePrecision": "day",
+            "description": "Second nuclear attack"
+          },
+          {
+            "id": "soviet-japan",
+            "trackId": "pacific",
+            "title": "USSR declares war on Japan",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-08-09",
+            "startDatePrecision": "day",
+            "description": "Soviet invasion of Manchuria"
+          },
+          {
+            "id": "japan-surrender",
+            "trackId": "pacific",
+            "title": "Japan announces surrender",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-08-15",
+            "startDatePrecision": "day",
+            "description": "Emperor Hirohito’s broadcast"
+          },
+          {
+            "id": "vj-day",
+            "trackId": "pacific",
+            "title": "Japan signs surrender",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-09-02",
+            "startDatePrecision": "day",
+            "description": "Instrument signed aboard USS Missouri; end of World War II"
+          }
+        ]
+      },
+      {
+        "id": "med-africa",
+        "title": "Mediterranean and Africa",
+        "sortOrder": 4,
+        "events": [
+          {
+            "id": "italy-greece",
+            "trackId": "med-africa",
+            "title": "Italy attacks Greece",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-10-28",
+            "startDatePrecision": "day",
+            "description": "Start of the Greek campaign"
+          },
+          {
+            "id": "sidi-barrani",
+            "trackId": "med-africa",
+            "title": "Operation Compass",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-12-09",
+            "startDatePrecision": "day",
+            "description": "British offensive in Libya",
+            "endDate": "1941-02-09",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "afrika-korps",
+            "trackId": "med-africa",
+            "title": "Afrika Korps in Libya",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-03-31",
+            "startDatePrecision": "day",
+            "description": "Rommel begins his offensive in North Africa"
+          },
+          {
+            "id": "yugoslavia-greece",
+            "trackId": "med-africa",
+            "title": "Invasion of Yugoslavia and Greece",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-04-06",
+            "startDatePrecision": "day",
+            "description": "Germany attacks the Balkans",
+            "endDate": "1941-04-30",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "crete",
+            "trackId": "med-africa",
+            "title": "Battle of Crete",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-05-20",
+            "startDatePrecision": "day",
+            "description": "Largest German airborne landing",
+            "endDate": "1941-06-01",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "tobruk",
+            "trackId": "med-africa",
+            "title": "Fall of Tobruk",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-06-21",
+            "startDatePrecision": "day",
+            "description": "Rommel captures the fortress"
+          },
+          {
+            "id": "el-alamein-1",
+            "trackId": "med-africa",
+            "title": "First Battle of El Alamein",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-07-01",
+            "startDatePrecision": "day",
+            "description": "Axis offensive in Egypt halted",
+            "endDate": "1942-07-27",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "el-alamein-2",
+            "trackId": "med-africa",
+            "title": "Second Battle of El Alamein",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-10-23",
+            "startDatePrecision": "day",
+            "description": "Montgomery’s victory",
+            "endDate": "1942-11-11",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "torch",
+            "trackId": "med-africa",
+            "title": "Operation Torch",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-11-08",
+            "startDatePrecision": "day",
+            "description": "Allied landings in Morocco and Algeria"
+          },
+          {
+            "id": "tunisia",
+            "trackId": "med-africa",
+            "title": "Axis surrender in Tunisia",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-05-13",
+            "startDatePrecision": "day",
+            "description": "End of fighting in North Africa"
+          },
+          {
+            "id": "husky",
+            "trackId": "med-africa",
+            "title": "Allied landing in Sicily",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-07-10",
+            "startDatePrecision": "day",
+            "description": "Operation Husky",
+            "endDate": "1943-08-17",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "mussolini-fall",
+            "trackId": "med-africa",
+            "title": "Mussolini overthrown",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-07-25",
+            "startDatePrecision": "day",
+            "description": "Grand Council of Fascism votes against him and the Duce is arrested"
+          },
+          {
+            "id": "italy-armistice",
+            "trackId": "med-africa",
+            "title": "Armistice with Italy",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-09-08",
+            "startDatePrecision": "day",
+            "description": "Italy’s surrender announced"
+          },
+          {
+            "id": "salerno",
+            "trackId": "med-africa",
+            "title": "Salerno landings",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-09-09",
+            "startDatePrecision": "day",
+            "description": "Allies land on the Italian mainland"
+          },
+          {
+            "id": "monte-cassino",
+            "trackId": "med-africa",
+            "title": "Battle of Monte Cassino",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-01-17",
+            "startDatePrecision": "day",
+            "description": "Capture of the monastery by the Polish 2nd Corps",
+            "endDate": "1944-05-18",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "anzio",
+            "trackId": "med-africa",
+            "title": "Anzio landings",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-01-22",
+            "startDatePrecision": "day",
+            "description": "Operation Shingle"
+          },
+          {
+            "id": "rome",
+            "trackId": "med-africa",
+            "title": "Liberation of Rome",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-06-04",
+            "startDatePrecision": "day",
+            "description": "US 5th Army enters the city"
+          },
+          {
+            "id": "mussolini-death",
+            "trackId": "med-africa",
+            "title": "Death of Mussolini",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-04-28",
+            "startDatePrecision": "day",
+            "description": "Executed by Italian partisans"
+          }
+        ]
+      },
+      {
+        "id": "holocaust-crimes",
+        "title": "Holocaust and Atrocities",
+        "sortOrder": 5,
+        "events": [
+          {
+            "id": "katyn-order",
+            "trackId": "holocaust-crimes",
+            "title": "Decision to carry out the Katyn massacre",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-03-05",
+            "startDatePrecision": "day",
+            "description": "Politburo of the Soviet Communist Party approves the execution of Polish prisoners"
+          },
+          {
+            "id": "katyn",
+            "trackId": "holocaust-crimes",
+            "title": "Katyn massacre",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-04-03",
+            "startDatePrecision": "day",
+            "description": "The NKVD murders about 22,000 Polish officers and citizens",
+            "endDate": "1940-05-19",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "auschwitz-founded",
+            "trackId": "holocaust-crimes",
+            "title": "Auschwitz camp established",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-06-14",
+            "startDatePrecision": "day",
+            "description": "First transport of political prisoners"
+          },
+          {
+            "id": "warsaw-ghetto-closed",
+            "trackId": "holocaust-crimes",
+            "title": "Warsaw Ghetto sealed",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-11-16",
+            "startDatePrecision": "day",
+            "description": "A wall cuts off about 400,000 people"
+          },
+          {
+            "id": "jedwabne",
+            "trackId": "holocaust-crimes",
+            "title": "Jedwabne massacre",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-07-10",
+            "startDatePrecision": "day",
+            "description": "Murder of the Jewish population"
+          },
+          {
+            "id": "zyklon",
+            "trackId": "holocaust-crimes",
+            "title": "First Zyklon B tests",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-09-03",
+            "startDatePrecision": "day",
+            "description": "Gassing experiment at Auschwitz"
+          },
+          {
+            "id": "babi-yar",
+            "trackId": "holocaust-crimes",
+            "title": "Babi Yar massacre",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-09-29",
+            "startDatePrecision": "day",
+            "description": "More than 33,000 Jews shot near Kiev",
+            "endDate": "1941-09-30",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "chelmno",
+            "trackId": "holocaust-crimes",
+            "title": "Start of extermination at Chełmno on the Ner",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-12-08",
+            "startDatePrecision": "day",
+            "description": "First extermination centre using gas vans"
+          },
+          {
+            "id": "wannsee",
+            "trackId": "holocaust-crimes",
+            "title": "Wannsee Conference",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-01-20",
+            "startDatePrecision": "day",
+            "description": "Coordination of the \"Final Solution\""
+          },
+          {
+            "id": "reinhard",
+            "trackId": "holocaust-crimes",
+            "title": "Operation Reinhard",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-03-17",
+            "startDatePrecision": "day",
+            "description": "Extermination of Jews at Bełżec, Sobibór and Treblinka",
+            "endDate": "1943-11-03",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "warsaw-deportation",
+            "trackId": "holocaust-crimes",
+            "title": "Great liquidation action in the Warsaw Ghetto",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1942)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1942)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-07-22",
+            "startDatePrecision": "day",
+            "description": "Deportation of about 265,000 people to Treblinka",
+            "endDate": "1942-09-21",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "auschwitz-liberation",
+            "trackId": "holocaust-crimes",
+            "title": "Liberation of Auschwitz",
+            "category": "atrocity",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-01-27",
+            "startDatePrecision": "day",
+            "description": "Red Army enters the camp"
+          },
+          {
+            "id": "nuremberg",
+            "trackId": "holocaust-crimes",
+            "title": "Nuremberg Trials",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-11-20",
+            "startDatePrecision": "day",
+            "description": "Trial of the main German war criminals",
+            "endDate": "1946-10-01",
+            "endDatePrecision": "day"
+          }
+        ]
+      },
+      {
+        "id": "diplomacy",
+        "title": "Diplomacy and Politics",
+        "sortOrder": 6,
+        "events": [
+          {
+            "id": "nazi-soviet-pact",
+            "trackId": "diplomacy",
+            "title": "Molotov–Ribbentrop Pact",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-08-23",
+            "startDatePrecision": "day",
+            "description": "Signing of the German-Soviet non-aggression pact with a secret protocol dividing Eastern Europe"
+          },
+          {
+            "id": "uk-fr-declare",
+            "trackId": "diplomacy",
+            "title": "Britain and France declare war",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-09-03",
+            "startDatePrecision": "day",
+            "description": "Response to the attack on Poland"
+          },
+          {
+            "id": "border-treaty",
+            "trackId": "diplomacy",
+            "title": "German-Soviet Treaty of Borders and Friendship",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-09-28",
+            "startDatePrecision": "day",
+            "description": "Adjustment of the partition of Poland"
+          },
+          {
+            "id": "churchill-pm",
+            "trackId": "diplomacy",
+            "title": "Churchill becomes Prime Minister",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-05-10",
+            "startDatePrecision": "day",
+            "description": "Winston Churchill takes office as British Prime Minister"
+          },
+          {
+            "id": "tripartite",
+            "trackId": "diplomacy",
+            "title": "Tripartite Pact",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-09-27",
+            "startDatePrecision": "day",
+            "description": "Germany, Italy and Japan sign the pact in Berlin"
+          },
+          {
+            "id": "lend-lease",
+            "trackId": "diplomacy",
+            "title": "Lend-Lease Act",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-03-11",
+            "startDatePrecision": "day",
+            "description": "President Roosevelt signs the act providing aid to the Allies"
+          },
+          {
+            "id": "sikorski-maisky",
+            "trackId": "diplomacy",
+            "title": "Sikorski–Maisky Agreement",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-07-30",
+            "startDatePrecision": "day",
+            "description": "Restoration of Polish-Soviet relations"
+          },
+          {
+            "id": "atlantic-charter",
+            "trackId": "diplomacy",
+            "title": "Atlantic Charter",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-08-14",
+            "startDatePrecision": "day",
+            "description": "Roosevelt and Churchill announce war aims"
+          },
+          {
+            "id": "us-declares",
+            "trackId": "diplomacy",
+            "title": "US declares war on Japan",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-12-08",
+            "startDatePrecision": "day",
+            "description": "The United States enters the war"
+          },
+          {
+            "id": "germany-declares-us",
+            "trackId": "diplomacy",
+            "title": "Germany and Italy declare war on the US",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-12-11",
+            "startDatePrecision": "day",
+            "description": "The war becomes global"
+          },
+          {
+            "id": "casablanca",
+            "trackId": "diplomacy",
+            "title": "Casablanca Conference",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-01-14",
+            "startDatePrecision": "day",
+            "description": "Demand for unconditional surrender agreed",
+            "endDate": "1943-01-24",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "soviet-break",
+            "trackId": "diplomacy",
+            "title": "USSR breaks relations with the Polish government",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-04-25",
+            "startDatePrecision": "day",
+            "description": "Consequence of the demand for an explanation of Katyn"
+          },
+          {
+            "id": "tehran",
+            "trackId": "diplomacy",
+            "title": "Tehran Conference",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-11-28",
+            "startDatePrecision": "day",
+            "description": "Meeting of the Big Three",
+            "endDate": "1943-12-01",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "bretton-woods",
+            "trackId": "diplomacy",
+            "title": "Bretton Woods Conference",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-07-01",
+            "startDatePrecision": "day",
+            "description": "Establishing the postwar financial order",
+            "endDate": "1944-07-22",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "july-plot",
+            "trackId": "diplomacy",
+            "title": "Assassination attempt on Hitler",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1944)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1944)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1944-07-20",
+            "startDatePrecision": "day",
+            "description": "Failed Stauffenberg plot"
+          },
+          {
+            "id": "yalta",
+            "trackId": "diplomacy",
+            "title": "Yalta Conference",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-02-04",
+            "startDatePrecision": "day",
+            "description": "Agreements on occupation zones and Poland’s borders",
+            "endDate": "1945-02-11",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "fdr-death",
+            "trackId": "diplomacy",
+            "title": "Death of Roosevelt",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-04-12",
+            "startDatePrecision": "day",
+            "description": "Harry Truman becomes president"
+          },
+          {
+            "id": "hitler-death",
+            "trackId": "diplomacy",
+            "title": "Hitler’s suicide",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-04-30",
+            "startDatePrecision": "day",
+            "description": "Death in the bunker in Berlin"
+          },
+          {
+            "id": "ve-day",
+            "trackId": "diplomacy",
+            "title": "German surrender",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-05-08",
+            "startDatePrecision": "day",
+            "description": "Instrument signed 7 May in Reims and 8–9 May in Berlin; Victory in Europe Day"
+          },
+          {
+            "id": "un-charter",
+            "trackId": "diplomacy",
+            "title": "Signing of the UN Charter",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-06-26",
+            "startDatePrecision": "day",
+            "description": "San Francisco Conference"
+          },
+          {
+            "id": "potsdam",
+            "trackId": "diplomacy",
+            "title": "Potsdam Conference",
+            "category": "politics",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1945)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1945)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1945-07-17",
+            "startDatePrecision": "day",
+            "description": "Decisions on Germany and the Polish border",
+            "endDate": "1945-08-02",
+            "endDatePrecision": "day"
+          }
+        ]
+      },
+      {
+        "id": "sea-air",
+        "title": "Naval and Air War",
+        "sortOrder": 7,
+        "events": [
+          {
+            "id": "river-plate",
+            "trackId": "sea-air",
+            "title": "Battle of the River Plate",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1939)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1939)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1939-12-13",
+            "startDatePrecision": "day",
+            "description": "Graf Spee forced to take refuge in Montevideo"
+          },
+          {
+            "id": "battle-britain",
+            "trackId": "sea-air",
+            "title": "Battle of Britain",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-07-10",
+            "startDatePrecision": "day",
+            "description": "Air battles over the United Kingdom, including No. 303 Squadron",
+            "endDate": "1940-10-31",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "blitz",
+            "trackId": "sea-air",
+            "title": "The Blitz",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1940)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1940)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1940-09-07",
+            "startDatePrecision": "day",
+            "description": "German bombing of British cities",
+            "endDate": "1941-05-11",
+            "endDatePrecision": "day"
+          },
+          {
+            "id": "bismarck",
+            "trackId": "sea-air",
+            "title": "Sinking of the Bismarck",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1941)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1941)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1941-05-27",
+            "startDatePrecision": "day",
+            "description": "British ships destroy the German battleship"
+          },
+          {
+            "id": "atlantic-turn",
+            "trackId": "sea-air",
+            "title": "Turning point in the Battle of the Atlantic",
+            "category": "military",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of World War II (1943)",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_World_War_II_(1943)",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1943-05",
+            "startDatePrecision": "month",
+            "description": "Allies gain the upper hand over U-boats"
+          }
+        ]
+      }
     ]
   }
 }

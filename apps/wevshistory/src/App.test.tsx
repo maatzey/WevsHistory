@@ -59,7 +59,7 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Otwórz przykład tylko do odczytu' }))
 
-    expect(screen.getByLabelText('Kolor dla Writing and mechanics')).toBeDisabled()
+    expect(screen.getByLabelText('Kolor dla Physics and Cosmos')).toBeDisabled()
 
     const importedProject: ComparisonProject = {
       id: 'imported-project',
@@ -120,6 +120,31 @@ describe('application shell', () => {
       within(screen.getByRole('list', { name: 'Linie historii' })).getByText('Polska 1918–dziś'),
     ).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Dodano gotową historię: Nowoczesna historia Polski.')
+  })
+
+  it('hides and merges selected tracks from the left editor', async () => {
+    const user = userEvent.setup()
+    render(<App />)
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
+    await user.selectOptions(
+      screen.getByLabelText('Dodaj do porównania z gotowych'),
+      'showcase-poland-modern',
+    )
+    await user.click(screen.getByRole('button', { name: 'Dodaj gotową historię' }))
+
+    const hideCheckboxes = screen.getAllByRole('checkbox', { name: 'Ukryj linię' })
+    await user.click(hideCheckboxes[0])
+    expect(hideCheckboxes[0]).not.toBeChecked()
+
+    const mergeCheckboxes = screen.getAllByRole('checkbox', { name: 'Zaznacz do połączenia' })
+    await user.click(mergeCheckboxes[0])
+    await user.click(mergeCheckboxes[1])
+    await user.click(screen.getByRole('button', { name: 'Połącz zaznaczone linie' }))
+
+    expect(screen.getAllByText('Połączone linie').length).toBeGreaterThan(0)
+    expect(screen.getByRole('status')).toHaveTextContent('Połączono 2 zaznaczonych linii.')
   })
 
   it('lets the user change track color and font styling in the left panel', async () => {

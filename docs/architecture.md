@@ -151,6 +151,8 @@ The comparison view draws each track as a separate lane on one shared horizontal
 
 The chronological summary mirrors the visualization as a structured list. Each row has separate date, track, and event columns; this keeps provenance visible even for densely populated timelines and remains readable on narrow screens.
 
+Track visibility and merging are editor operations, not changes to the stored project data unless the user confirms a merge. A hidden track is filtered only from the rendered timeline and remains available in the editor. Merging creates a new track with the combined events and removes the selected source tracks from the project; event IDs, dates, precision and sources remain unchanged.
+
 Track identity must not rely on color alone; use labels and accessible descriptions as well. Partial dates should retain their precision. An event known only to have happened in 1980 must not silently be treated as January 1, 1980. Unknown or approximate start/end dates must be visually distinguishable from exact dates.
 
 ### 5.3 Local persistence
@@ -259,7 +261,7 @@ The parser should extract the fields identified in the PRD, including names and 
 
 ### 5.6 Showcase collections and historical data
 
-Phase 1 is a comparison engine, not a complete built-in history encyclopedia. Ship carefully scoped, source-cited example collections as static JSON so users can try the comparison immediately. The initial catalog includes inventions, music and art, world buildings, and world wars. Users should also be able to create their own tracks and import other histories using CSV/JSON. Do not promise ready-made datasets for every country, company, city, religion, war, or current event.
+Phase 1 is a comparison engine, not a complete built-in history encyclopedia. Ship carefully scoped, source-cited example collections as static JSON so users can try the comparison immediately. The initial catalog includes discoveries, music and art, modern Polish history, and world wars. Users should also be able to create their own tracks and import other histories using CSV/JSON. Do not promise ready-made datasets for every country, company, city, religion, war, or current event.
 
 #### Start screen and example comparisons
 
@@ -354,7 +356,7 @@ This is not one technical choice. It is four practical questions about the refer
 |---|---|---|
 | **Sources** | Where do the event dates and facts come from? | Use Wikidata to find candidate facts, then check important facts against the linked references or other reputable sources. |
 | **Licensing** | Are we allowed to publish the facts, descriptions, and pictures in our app? | Prefer structured facts published as CC0, write our own short descriptions, and keep a source link and license note for every record. Do not copy article text or images unless their reuse terms are followed. |
-| **Initial content** | Which examples should appear when the app first launches? | Start with four scoped, human-reviewed comparisons: inventions, music and art, world buildings, and world wars. The app should let users build other topics from their own data. |
+| **Initial content** | Which examples should appear when the app first launches? | Start with four scoped, human-reviewed comparisons: discoveries, music and art, modern Polish history, and world wars. The app should let users build other topics from their own data. |
 | **Updates** | Who corrects or adds example events, and how do users receive changes? | Edit the checked-in JSON collection, review the change, then publish a new static app release. User-created projects remain separate. |
 
 In short: this decision sets **the source, reuse permissions, first event list, and maintenance routine**. It does not mean building a live historical-data server.

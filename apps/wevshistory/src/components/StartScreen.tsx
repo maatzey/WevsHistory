@@ -1,10 +1,10 @@
-import inventions from '../data/showcase-tracks.json'
+import discoveries from '../data/showcase-discoveries.json'
 import musicArt from '../data/showcase-music-art.json'
 import buildings from '../data/showcase-buildings.json'
 import worldWars from '../data/showcase-world-wars.json'
 import { useI18n } from '../i18n'
 
-const showcases = [inventions, musicArt, buildings, worldWars]
+const showcases = [discoveries, musicArt, buildings, worldWars]
 
 interface StartScreenProps {
   onOpenExample: (showcaseId?: string) => void
@@ -19,12 +19,12 @@ export function StartScreen({
 }: StartScreenProps) {
   const { t, language } = useI18n()
   const showcaseLabels: Record<string, { topic: string; period: string; scope: string }> = {
-    'showcase-inventions': {
-      topic: language === 'pl' ? 'Wynalazki' : 'Inventions',
-      period: language === 'pl' ? 'ok. 3000 p.n.e.–dziś' : 'c. 3000 BCE-present',
+    'showcase-discoveries': {
+      topic: language === 'pl' ? 'Odkrycia' : 'Discoveries',
+      period: language === 'pl' ? 'ok. 250 p.n.e.–dziś' : 'c. 250 BCE-present',
       scope: language === 'pl'
-        ? 'Początkowy zestaw kamieni milowych w zakresie pisma, mechaniki, energii, transportu i informatyki.'
-        : 'A starting set of milestones in writing, mechanics, energy, transport and computing.',
+        ? 'Największe odkrycia naukowe, medyczne, chemiczne i technologiczne.'
+        : 'Major scientific, medical, chemical and technological breakthroughs across human history.',
     },
     'showcase-music-art': {
       topic: language === 'pl' ? 'Muzyka i sztuka' : 'Music and art',

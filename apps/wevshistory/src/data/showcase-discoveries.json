@@ -1,0 +1,1107 @@
+{
+  "datasetVersion": "discoveries-1",
+  "reviewDate": "2026-12-17",
+  "topic": "Humanity’s greatest discoveries",
+  "period": "c. 250 BCE–present",
+  "scope": "Major scientific, medical, chemical and technological breakthroughs across human history.",
+  "license": "CC BY-SA 4.0",
+  "project": {
+    "id": "showcase-discoveries",
+    "title": "Humanity’s Greatest Discoveries",
+    "createdAt": "2026-12-17T12:00:00Z",
+    "updatedAt": "2026-12-17T12:00:00Z",
+    "tracks": [
+      {
+        "id": "physics-cosmos",
+        "title": "Physics and Cosmos",
+        "sortOrder": 0,
+        "events": [
+          {
+            "id": "archimedes",
+            "trackId": "physics-cosmos",
+            "title": "Archimedes’ principle",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "-0250",
+            "startDatePrecision": "year",
+            "description": "Law of buoyancy in fluids (approximate date)"
+          },
+          {
+            "id": "copernicus",
+            "trackId": "physics-cosmos",
+            "title": "Copernican heliocentrism",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1543",
+            "startDatePrecision": "year",
+            "description": "\"De revolutionibus orbium coelestium\" is published"
+          },
+          {
+            "id": "jupiter-moons",
+            "trackId": "physics-cosmos",
+            "title": "Moons of Jupiter",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1610-01-07",
+            "startDatePrecision": "day",
+            "description": "Galileo discovers the four largest moons of Jupiter through a telescope"
+          },
+          {
+            "id": "principia",
+            "trackId": "physics-cosmos",
+            "title": "Laws of motion and gravitation",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1687-07-05",
+            "startDatePrecision": "day",
+            "description": "Newton publishes the \"Principia\""
+          },
+          {
+            "id": "franklin",
+            "trackId": "physics-cosmos",
+            "title": "Atmospheric electricity",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1752-06",
+            "startDatePrecision": "month",
+            "description": "Franklin’s lightning and kite experiments"
+          },
+          {
+            "id": "oersted",
+            "trackId": "physics-cosmos",
+            "title": "Electromagnetism",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1820-07-21",
+            "startDatePrecision": "day",
+            "description": "Ørsted discovers the effect of electric current on a magnetic needle"
+          },
+          {
+            "id": "faraday",
+            "trackId": "physics-cosmos",
+            "title": "Electromagnetic induction",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1831-08-29",
+            "startDatePrecision": "day",
+            "description": "Faraday discovers the principle of the generator"
+          },
+          {
+            "id": "maxwell",
+            "trackId": "physics-cosmos",
+            "title": "Maxwell’s equations",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1865",
+            "startDatePrecision": "year",
+            "description": "Theory of the electromagnetic field"
+          },
+          {
+            "id": "xrays",
+            "trackId": "physics-cosmos",
+            "title": "X-rays",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1895-11-08",
+            "startDatePrecision": "day",
+            "description": "Röntgen discovers a new kind of radiation"
+          },
+          {
+            "id": "radioactivity",
+            "trackId": "physics-cosmos",
+            "title": "Radioactivity",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1896-03-01",
+            "startDatePrecision": "day",
+            "description": "Becquerel discovers natural radioactivity"
+          },
+          {
+            "id": "electron",
+            "trackId": "physics-cosmos",
+            "title": "Electron",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1897",
+            "startDatePrecision": "year",
+            "description": "J.J. Thomson identifies the first elementary particle"
+          },
+          {
+            "id": "planck",
+            "trackId": "physics-cosmos",
+            "title": "Energy quantum",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1900-12-14",
+            "startDatePrecision": "day",
+            "description": "Planck presents the radiation law, the beginning of quantum physics"
+          },
+          {
+            "id": "special-rel",
+            "trackId": "physics-cosmos",
+            "title": "Special relativity",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1905-06-30",
+            "startDatePrecision": "day",
+            "description": "Einstein publishes his paper on the electrodynamics of moving bodies"
+          },
+          {
+            "id": "nucleus",
+            "trackId": "physics-cosmos",
+            "title": "Atomic nucleus",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1911",
+            "startDatePrecision": "year",
+            "description": "Rutherford describes the structure of the atom"
+          },
+          {
+            "id": "wegener",
+            "trackId": "physics-cosmos",
+            "title": "Continental drift",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1912-01-06",
+            "startDatePrecision": "day",
+            "description": "Wegener presents his theory in Frankfurt"
+          },
+          {
+            "id": "general-rel",
+            "trackId": "physics-cosmos",
+            "title": "General relativity",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1915-11-25",
+            "startDatePrecision": "day",
+            "description": "Einstein presents the field equations"
+          },
+          {
+            "id": "uncertainty",
+            "trackId": "physics-cosmos",
+            "title": "Uncertainty principle",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1927-03",
+            "startDatePrecision": "month",
+            "description": "Heisenberg formulates the principle"
+          },
+          {
+            "id": "hubble",
+            "trackId": "physics-cosmos",
+            "title": "Expanding universe",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1929",
+            "startDatePrecision": "year",
+            "description": "Hubble announces the relation between galaxy velocity and distance"
+          },
+          {
+            "id": "neutron",
+            "trackId": "physics-cosmos",
+            "title": "Neutron",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1932-02-27",
+            "startDatePrecision": "day",
+            "description": "Chadwick confirms the existence of the neutron"
+          },
+          {
+            "id": "fission",
+            "trackId": "physics-cosmos",
+            "title": "Nuclear fission of uranium",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1938-12-17",
+            "startDatePrecision": "day",
+            "description": "Hahn and Strassmann carry out the experiment in Berlin"
+          },
+          {
+            "id": "chain",
+            "trackId": "physics-cosmos",
+            "title": "First chain reaction",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1942-12-02",
+            "startDatePrecision": "day",
+            "description": "Fermi starts Chicago Pile-1"
+          },
+          {
+            "id": "cmb",
+            "trackId": "physics-cosmos",
+            "title": "Cosmic microwave background",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1964",
+            "startDatePrecision": "year",
+            "description": "Penzias and Wilson detect the microwave background"
+          },
+          {
+            "id": "pulsars",
+            "trackId": "physics-cosmos",
+            "title": "Pulsars",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1967-11",
+            "startDatePrecision": "month",
+            "description": "Jocelyn Bell Burnell detects the first pulsar"
+          },
+          {
+            "id": "exoplanets",
+            "trackId": "physics-cosmos",
+            "title": "First exoplanets",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1992",
+            "startDatePrecision": "year",
+            "description": "Wolszczan and Frail discover planets around the pulsar PSR B1257+12"
+          },
+          {
+            "id": "51-peg",
+            "trackId": "physics-cosmos",
+            "title": "Exoplanet around a Sun-like star",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1995-10-06",
+            "startDatePrecision": "day",
+            "description": "Mayor and Queloz announce 51 Pegasi b"
+          },
+          {
+            "id": "higgs",
+            "trackId": "physics-cosmos",
+            "title": "Higgs boson",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "2012-07-04",
+            "startDatePrecision": "day",
+            "description": "CERN announces discovery of the particle"
+          },
+          {
+            "id": "gravwaves",
+            "trackId": "physics-cosmos",
+            "title": "Gravitational waves",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "2015-09-14",
+            "startDatePrecision": "day",
+            "description": "LIGO records a signal from merging black holes (14 Sept 2015, announced 11 Feb 2016)"
+          },
+          {
+            "id": "m87",
+            "trackId": "physics-cosmos",
+            "title": "First image of a black hole",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "2019-04-10",
+            "startDatePrecision": "day",
+            "description": "Event Horizon Telescope publishes the image of M87*"
+          },
+          {
+            "id": "fusion",
+            "trackId": "physics-cosmos",
+            "title": "Fusion ignition at NIF",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "2022-12-05",
+            "startDatePrecision": "day",
+            "description": "First experiment with net energy gain"
+          }
+        ]
+      },
+      {
+        "id": "life-medicine",
+        "title": "Life and Medicine",
+        "sortOrder": 1,
+        "events": [
+          {
+            "id": "vesalius",
+            "trackId": "life-medicine",
+            "title": "Vesalius’s anatomy",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1543",
+            "startDatePrecision": "year",
+            "description": "\"De humani corporis fabrica\" transforms the study of the human body"
+          },
+          {
+            "id": "circulation",
+            "trackId": "life-medicine",
+            "title": "Circulation of blood",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1628",
+            "startDatePrecision": "year",
+            "description": "William Harvey describes the blood’s circuit in \"De Motu Cordis\""
+          },
+          {
+            "id": "cells",
+            "trackId": "life-medicine",
+            "title": "Discovery of the cell",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1665",
+            "startDatePrecision": "year",
+            "description": "Robert Hooke describes cells in \"Micrographia\""
+          },
+          {
+            "id": "microbes",
+            "trackId": "life-medicine",
+            "title": "Microorganisms",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1676",
+            "startDatePrecision": "year",
+            "description": "Leeuwenhoek describes microbes seen under the microscope"
+          },
+          {
+            "id": "linnaeus",
+            "trackId": "life-medicine",
+            "title": "Linnaean taxonomy",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1735",
+            "startDatePrecision": "year",
+            "description": "\"Systema Naturae\" introduces the classification of organisms"
+          },
+          {
+            "id": "vaccination",
+            "trackId": "life-medicine",
+            "title": "First vaccine",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1796-05-14",
+            "startDatePrecision": "day",
+            "description": "Edward Jenner vaccinates against smallpox"
+          },
+          {
+            "id": "ether",
+            "trackId": "life-medicine",
+            "title": "Ether anaesthesia",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1846-10-16",
+            "startDatePrecision": "day",
+            "description": "First public surgery under anaesthesia, in Boston"
+          },
+          {
+            "id": "semmelweis",
+            "trackId": "life-medicine",
+            "title": "Handwashing",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1847",
+            "startDatePrecision": "year",
+            "description": "Semmelweis introduces antisepsis in obstetrics"
+          },
+          {
+            "id": "darwin",
+            "trackId": "life-medicine",
+            "title": "Theory of evolution",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1859-11-24",
+            "startDatePrecision": "day",
+            "description": "Darwin publishes \"On the Origin of Species\""
+          },
+          {
+            "id": "mendel",
+            "trackId": "life-medicine",
+            "title": "Mendel’s laws",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1865-02-08",
+            "startDatePrecision": "day",
+            "description": "Mendel presents the results of his pea experiments"
+          },
+          {
+            "id": "rabies",
+            "trackId": "life-medicine",
+            "title": "Rabies vaccine",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1885-07-06",
+            "startDatePrecision": "day",
+            "description": "Pasteur gives it to a human for the first time"
+          },
+          {
+            "id": "penicillin",
+            "trackId": "life-medicine",
+            "title": "Penicillin",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1928-09-03",
+            "startDatePrecision": "day",
+            "description": "Fleming discovers the antibacterial action of a mould"
+          },
+          {
+            "id": "dna",
+            "trackId": "life-medicine",
+            "title": "DNA double helix",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1953-04-25",
+            "startDatePrecision": "day",
+            "description": "Watson and Crick publish their model in \"Nature\""
+          },
+          {
+            "id": "recombinant",
+            "trackId": "life-medicine",
+            "title": "Recombinant DNA",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1973-11",
+            "startDatePrecision": "month",
+            "description": "Cohen and Boyer carry out the first genetic engineering experiments"
+          },
+          {
+            "id": "ivf",
+            "trackId": "life-medicine",
+            "title": "First IVF baby",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1978-07-25",
+            "startDatePrecision": "day",
+            "description": "Louise Brown is born"
+          },
+          {
+            "id": "dolly",
+            "trackId": "life-medicine",
+            "title": "Dolly the sheep",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1996-07-05",
+            "startDatePrecision": "day",
+            "description": "First mammal cloned from an adult cell"
+          },
+          {
+            "id": "genome",
+            "trackId": "life-medicine",
+            "title": "Human genome",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "2003-04-14",
+            "startDatePrecision": "day",
+            "description": "Completion of sequencing announced"
+          },
+          {
+            "id": "crispr",
+            "trackId": "life-medicine",
+            "title": "CRISPR-Cas9",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "2012-06",
+            "startDatePrecision": "month",
+            "description": "Doudna and Charpentier describe a gene-editing tool"
+          },
+          {
+            "id": "alphafold",
+            "trackId": "life-medicine",
+            "title": "AlphaFold 2",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "2020-11-30",
+            "startDatePrecision": "day",
+            "description": "Breakthrough in protein structure prediction"
+          }
+        ]
+      },
+      {
+        "id": "chemistry",
+        "title": "Chemistry and Materials",
+        "sortOrder": 2,
+        "events": [
+          {
+            "id": "oxygen",
+            "trackId": "chemistry",
+            "title": "Discovery of oxygen",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1774-08-01",
+            "startDatePrecision": "day",
+            "description": "Joseph Priestley isolates oxygen"
+          },
+          {
+            "id": "lavoisier",
+            "trackId": "chemistry",
+            "title": "Conservation of mass",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1789",
+            "startDatePrecision": "year",
+            "description": "Lavoisier publishes \"Traité élémentaire de chimie\""
+          },
+          {
+            "id": "dalton",
+            "trackId": "chemistry",
+            "title": "Dalton’s atomic theory",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1808",
+            "startDatePrecision": "year",
+            "description": "Matter is made of atoms with definite masses"
+          },
+          {
+            "id": "periodic",
+            "trackId": "chemistry",
+            "title": "Periodic table",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1869-03-06",
+            "startDatePrecision": "day",
+            "description": "Mendeleev presents his table of the elements"
+          },
+          {
+            "id": "radium",
+            "trackId": "chemistry",
+            "title": "Polonium and radium",
+            "category": "science",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1898-12",
+            "startDatePrecision": "month",
+            "description": "Maria Skłodowska-Curie and Pierre Curie discover new elements (polonium July 1898, radium December 1898)"
+          }
+        ]
+      },
+      {
+        "id": "tech-computing",
+        "title": "Technology and Computing",
+        "sortOrder": 3,
+        "events": [
+          {
+            "id": "battery",
+            "trackId": "tech-computing",
+            "title": "Voltaic pile",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1800-03-20",
+            "startDatePrecision": "day",
+            "description": "First electric battery"
+          },
+          {
+            "id": "telephone",
+            "trackId": "tech-computing",
+            "title": "Telephone",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1876-03-10",
+            "startDatePrecision": "day",
+            "description": "Bell patents the telephone"
+          },
+          {
+            "id": "bulb",
+            "trackId": "tech-computing",
+            "title": "Practical light bulb",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1879-10-21",
+            "startDatePrecision": "day",
+            "description": "Edison demonstrates a durable incandescent bulb"
+          },
+          {
+            "id": "transistor",
+            "trackId": "tech-computing",
+            "title": "Transistor",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1947-12-23",
+            "startDatePrecision": "day",
+            "description": "Bell Labs demonstrates a transistor amplifier"
+          },
+          {
+            "id": "laser",
+            "trackId": "tech-computing",
+            "title": "Laser",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1960-05-16",
+            "startDatePrecision": "day",
+            "description": "Maiman demonstrates the first laser"
+          },
+          {
+            "id": "arpanet",
+            "trackId": "tech-computing",
+            "title": "First message on ARPANET",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1969-10-29",
+            "startDatePrecision": "day",
+            "description": "Start of the network that became the internet"
+          },
+          {
+            "id": "microprocessor",
+            "trackId": "tech-computing",
+            "title": "Microprocessor",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1971-11-15",
+            "startDatePrecision": "day",
+            "description": "Intel introduces the 4004"
+          },
+          {
+            "id": "www",
+            "trackId": "tech-computing",
+            "title": "World Wide Web",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1989-03-12",
+            "startDatePrecision": "day",
+            "description": "Berners-Lee presents his system proposal at CERN"
+          }
+        ]
+      },
+      {
+        "id": "space",
+        "title": "Space Exploration",
+        "sortOrder": 4,
+        "events": [
+          {
+            "id": "sputnik",
+            "trackId": "space",
+            "title": "Sputnik 1",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1957-10-04",
+            "startDatePrecision": "day",
+            "description": "First artificial satellite of Earth"
+          },
+          {
+            "id": "gagarin",
+            "trackId": "space",
+            "title": "First human spaceflight",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1961-04-12",
+            "startDatePrecision": "day",
+            "description": "Yuri Gagarin orbits the Earth"
+          },
+          {
+            "id": "apollo11",
+            "trackId": "space",
+            "title": "Moon landing",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1969-07-20",
+            "startDatePrecision": "day",
+            "description": "Apollo 11: Armstrong and Aldrin on the surface"
+          },
+          {
+            "id": "hubble-launch",
+            "trackId": "space",
+            "title": "Hubble Space Telescope launch",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "1990-04-24",
+            "startDatePrecision": "day",
+            "description": "The telescope is carried up by Space Shuttle Discovery"
+          },
+          {
+            "id": "jwst",
+            "trackId": "space",
+            "title": "First Webb telescope images",
+            "category": "technology",
+            "sources": [
+              {
+                "citation": "Wikipedia - Timeline of scientific discoveries",
+                "url": "https://en.wikipedia.org/wiki/Timeline_of_scientific_discoveries",
+                "license": "CC BY-SA 4.0"
+              }
+            ],
+            "startDate": "2022-07-12",
+            "startDatePrecision": "day",
+            "description": "Release of deep-field images of the Universe"
+          }
+        ]
+      }
+    ]
+  }
+}
