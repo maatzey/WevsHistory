@@ -189,6 +189,8 @@ The app must handle a browser that blocks storage, a full storage quota, or a fa
 
 Importing a CSV or JSON project is a staged process: choose a local file, parse it in the browser, validate its tracks and events, show a preview and errors, then apply it only after the user confirms.
 
+The import format is defined by the application's export output: use a downloaded JSON or CSV file as the template. `trackSubjectType` is not an import field and extra legacy columns are ignored; the canonical import fields remain project metadata, track appearance and sort settings, events, precisions, and sources.
+
 ```mermaid
 flowchart LR
     Pick["Choose local file"] --> Read["Read in browser"]
@@ -460,7 +462,6 @@ classDiagram
         id
         projectId
         title
-        subjectType
         description
         sortOrder
     }

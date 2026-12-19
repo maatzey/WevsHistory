@@ -86,6 +86,7 @@ export function ImportExportPanel({
             accept=".json,.csv,application/json,text/csv"
             onChange={(event) => void chooseFile(event)}
           />
+          <p className="import-format-hint">{t('importFormatHint')}</p>
         </div>
 
         {issues.length > 0 && (

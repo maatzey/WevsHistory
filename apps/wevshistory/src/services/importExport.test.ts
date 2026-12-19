@@ -89,6 +89,19 @@ describe('import/export serialization', () => {
     expect(csvResult.project?.tracks[0].italic).toBe(true)
   })
 
+  it('ignores a legacy trackSubjectType column in CSV imports', () => {
+    const csv = serializeProjectCsv(project)
+    const lines = csv.split('\r\n')
+    lines[0] = `${lines[0]},trackSubjectType`
+    for (let index = 1; index < lines.length; index += 1) {
+      lines[index] = `${lines[index]},country`
+    }
+
+    const csvResult = parseProjectCsv(lines.join('\r\n'))
+    expect(csvResult.issues).toEqual([])
+    expect(csvResult.project?.tracks[0].title).toBe('Gdańsk')
+  })
+
   it('round trips negative BCE years in JSON and CSV', () => {
     const bceProject: ComparisonProject = {
       ...project,

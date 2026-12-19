@@ -53,6 +53,7 @@ describe('application shell', () => {
     await user.click(screen.getByRole('button', { name: 'Pokaż narzędzia projektu' }))
     expect(screen.getByRole('button', { name: 'Eksportuj CSV' })).toBeInTheDocument()
     expect(screen.getByLabelText('Importuj JSON lub CSV')).toBeInTheDocument()
+    expect(screen.getByText(/najlepszy sposób: najpierw pobierz eksport/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'PNG · 72 DPI' })).toBeInTheDocument()
   })
 
