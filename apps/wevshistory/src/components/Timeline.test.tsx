@@ -305,6 +305,55 @@ describe('Timeline', () => {
     }
   })
 
+  it('marks events within 48 timeline pixels of the selected event in both directions', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'nearby-track',
+      title: 'Nearby track',
+      sortOrder: 0,
+      events: [
+        {
+          id: 'selected',
+          trackId: 'nearby-track',
+          title: 'Selected',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'before',
+          trackId: 'nearby-track',
+          title: 'Before',
+          sources: [],
+          startDate: '1898',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'after',
+          trackId: 'nearby-track',
+          title: 'After',
+          sources: [],
+          startDate: '1902',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'far-away',
+          trackId: 'nearby-track',
+          title: 'Far away',
+          sources: [],
+          startDate: '1950',
+          startDatePrecision: 'year',
+        },
+      ],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+    await user.click(screen.getByRole('button', { name: /Selected, approximate point event/ }))
+
+    expect(container.querySelector('[aria-label^="Before,"]')).toHaveAttribute('data-nearby', 'true')
+    expect(container.querySelector('[aria-label^="After,"]')).toHaveAttribute('data-nearby', 'true')
+    expect(container.querySelector('[aria-label^="Far away,"]')).toHaveAttribute('data-nearby', 'false')
+  })
+
   it('truncates very long event titles so labels cannot extend across the plot', () => {
     const longTitle = 'This is an unusually long historical event title that should never overlap another label'
     const tracks: Track[] = [{
@@ -526,7 +575,7 @@ describe('Timeline', () => {
     ])
     expect(container.querySelectorAll('.svg-axis-start')).toHaveLength(1)
     expect(container.querySelectorAll('.svg-axis-end')).toHaveLength(0)
-    expect(container.querySelectorAll('marker[id^="axis-arrow-"]')).not.toHaveLength(0)
+    expect(container.querySelectorAll('marker[id^="axis-arrow-"]')).toHaveLength(0)
     expect(screen.getByRole('heading', { name: 'Podsumowanie chronologiczne' })).toBeInTheDocument()
     expect(screen.getByText('1989-02-06')).toBeInTheDocument()
     expect(container.querySelector('.timeline-summary-track')).toHaveTextContent('Timeline')

@@ -151,6 +151,8 @@ The comparison view draws each track as a separate lane on one shared horizontal
 
 Track-tinted lane backgrounds and matching markers in the chronological summary help identify each history without relying on color alone. Selecting an event draws a shared vertical guide at its start position when that position is visible; approximate dates retain their existing approximate positions. The details appear before the chronological summary and the selection can be cleared. The guide follows the shared zoom and pan and is omitted when its event or start position is hidden.
 
+The selection guide is rendered as a solid red line underneath lane labels and event text. Events that start or span within 48 SVG pixels of the guide in either direction receive a red emphasis halo. Track end arrows are not rendered; only the left track origin and shared date grid communicate direction and scale. At widths of 760px and below, the lane label column is reduced and track names are shortened so the timeline keeps more horizontal space.
+
 The chronological summary mirrors the visualization as a structured list. Each row has separate date, track, and event columns; this keeps provenance visible even for densely populated timelines and remains readable on narrow screens.
 
 Track visibility and merging are editor operations, not changes to the stored project data unless the user confirms a merge. A hidden track is filtered only from the rendered timeline and remains available in the editor. Merging creates a new track with the combined events and removes the selected source tracks from the project; event IDs, dates, precision and sources remain unchanged.

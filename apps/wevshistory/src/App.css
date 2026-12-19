@@ -1375,11 +1375,28 @@ h2 {
 }
 
 .svg-selection-guide {
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 3;
-  opacity: 0.75;
+  stroke: #b91c1c;
+  stroke-width: 2.5;
+  opacity: 0.92;
+  vector-effect: non-scaling-stroke;
   pointer-events: none;
+}
+
+.timeline-svg [role="button"][data-nearby="true"] .svg-point-exact {
+  stroke: #b91c1c;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 3px rgb(185 28 28 / 48%));
+}
+
+.timeline-svg [role="button"][data-nearby="true"] .svg-point-approximate,
+.timeline-svg [role="button"][data-nearby="true"] .svg-point:not(.svg-point-exact) {
+  filter: drop-shadow(0 0 4px rgb(185 28 28 / 62%));
+}
+
+.timeline-svg [role="button"][data-nearby="true"] .svg-period {
+  stroke: #b91c1c;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 3px rgb(185 28 28 / 42%));
 }
 
 .svg-event-leader {
@@ -1561,6 +1578,10 @@ h2 {
   .timeline-scroll .timeline-svg {
     width: 900px;
     max-width: none;
+  }
+
+  .svg-lane-label {
+    font-size: 9px;
   }
 
   .timeline-controls button,

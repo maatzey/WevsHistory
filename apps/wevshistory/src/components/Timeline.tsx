@@ -102,6 +102,11 @@ export function Timeline({
   const [pan, setPan] = useState(0)
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null)
   const [exportMode, setExportMode] = useState(false)
+  const [compactTimeline, setCompactTimeline] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 760px)').matches
+      : false,
+  )
   const dragPointerX = useRef<number | null>(null)
   const dragPan = useRef(0)
   const panFrame = useRef<number | null>(null)
@@ -125,6 +130,15 @@ export function Timeline({
 
   useEffect(() => () => {
     if (panFrame.current !== null) cancelAnimationFrame(panFrame.current)
+  }, [])
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return
+    const mediaQuery = window.matchMedia('(max-width: 760px)')
+    const updateCompactTimeline = () => setCompactTimeline(mediaQuery.matches)
+    updateCompactTimeline()
+    mediaQuery.addEventListener('change', updateCompactTimeline)
+    return () => mediaQuery.removeEventListener('change', updateCompactTimeline)
   }, [])
 
   useEffect(() => {
@@ -290,7 +304,7 @@ export function Timeline({
     ? Math.min(3600, Math.max(1800, 900 + visibleEventCount * 40))
     : 900
   const renderedViewWidth = exportWidth
-  const plotLeft = 140
+  const plotLeft = compactTimeline ? 72 : 140
   const plotWidth = exportMode ? exportWidth - 180 : 720
   function plotX(position: number) {
     return plotLeft + (position / 100) * plotWidth * zoom + pan
@@ -514,6 +528,31 @@ export function Timeline({
   const selectedX = selectedUnit !== null && scale && isVisibleRange(selectedUnit)
     ? plotX(getTimelinePosition(selectedUnit, scale))
     : null
+  const nearbyEventIds = new Set<string>()
+  if (selectedX !== null && scale) {
+    const proximityPixels = 48
+    for (const track of visibleTracks) {
+      for (const event of track.events) {
+        if (event.id === selectedEventId) continue
+        const startUnit = dateToTimelineUnit(event, 'start')
+        if (startUnit === null) continue
+        const endUnit = 'endDate' in event && event.endDate !== undefined
+          ? dateToTimelineUnit(event, 'end')
+          : startUnit
+        if (endUnit === null) continue
+        const startX = plotX(getTimelinePosition(startUnit, scale))
+        const endX = plotX(getTimelinePosition(endUnit, scale))
+        const intervalLeft = Math.min(startX, endX)
+        const intervalRight = Math.max(startX, endX)
+        const distance = selectedX < intervalLeft
+          ? intervalLeft - selectedX
+          : selectedX > intervalRight
+            ? selectedX - intervalRight
+            : 0
+        if (distance <= proximityPixels) nearbyEventIds.add(event.id)
+      }
+    }
+  }
 
   return (
     <div className="timeline-lanes">
@@ -593,17 +632,6 @@ export function Timeline({
             const trackColor = getTrackColor(track.color, trackIndex)
             return (
               <g key={track.id}>
-                <marker
-                  id={`axis-arrow-${trackIndex}`}
-                  markerWidth="8"
-                  markerHeight="8"
-                  refX="7"
-                  refY="4"
-                  orient="auto"
-                  markerUnits="strokeWidth"
-                >
-                  <path d="M 0 0 L 8 4 L 0 8 z" fill={trackColor} />
-                </marker>
                 <radialGradient id={`approximate-point-${trackIndex}`}>
                   <stop offset="0%" stopColor={trackColor} stopOpacity="0.96" />
                   <stop offset="42%" stopColor={trackColor} stopOpacity="0.82" />
@@ -676,13 +704,15 @@ export function Timeline({
             >
               <text
                 className="svg-lane-label"
-                x="16"
+                x={compactTimeline ? 8 : 16}
                 y={laneY + 5}
                 fontFamily={fontFamily}
                 fontWeight={fontWeight}
                 fontStyle={fontStyle}
               >
-                {track.title}
+                {compactTimeline && track.title.length > 16
+                  ? `${track.title.slice(0, 14).trimEnd()}…`
+                  : track.title}
               </text>
               <line
                 className="svg-lane-line"
@@ -691,7 +721,6 @@ export function Timeline({
                 y1={laneY}
                 y2={laneY}
                 stroke={trackColor}
-                markerEnd={`url(#axis-arrow-${trackIndex})`}
               />
               <line
                 className="svg-axis-start"
@@ -731,6 +760,7 @@ export function Timeline({
                       key={event.id}
                       data-editing={editingEventId === event.id ? 'true' : 'false'}
                       data-selected={selectedEventId === event.id ? 'true' : 'false'}
+                      data-nearby={nearbyEventIds.has(event.id) ? 'true' : 'false'}
                       role="button"
                       tabIndex={0}
                       aria-label={`${event.title}, period, ${eventDateLabel(event)}`}
@@ -791,6 +821,7 @@ export function Timeline({
                     key={event.id}
                     data-editing={editingEventId === event.id ? 'true' : 'false'}
                     data-selected={selectedEventId === event.id ? 'true' : 'false'}
+                    data-nearby={nearbyEventIds.has(event.id) ? 'true' : 'false'}
                     role="button"
                     tabIndex={0}
                     aria-label={`${event.title}, ${event.startDatePrecision === 'day' ? 'point event' : 'approximate point event'}, ${eventDateLabel(event)}`}
