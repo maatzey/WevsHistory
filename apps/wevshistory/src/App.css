@@ -119,13 +119,13 @@ main {
 
 .showcase-card {
   min-width: 0;
-  min-height: 320px;
+  min-height: 180px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border: 1px solid var(--line);
   background: var(--surface);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: 1rem;
   transition: transform 160ms ease, border-color 160ms ease;
 }
 
@@ -201,9 +201,9 @@ main {
 .preview-label--three { top: 92px; }
 
 .showcase-card h2 {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(1.5rem, 2vw, 2.2rem);
+  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
   font-weight: 400;
   line-height: 1.05;
 }
@@ -218,16 +218,17 @@ main {
 
 .showcase-card dl {
   display: grid;
-  gap: 0.75rem;
-  margin: 1.25rem 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0.75rem 0;
 }
 
 .showcase-card dl div {
   display: grid;
-  grid-template-columns: 70px 1fr;
-  gap: 1rem;
+  grid-template-columns: 1fr;
+  gap: 0.15rem;
   border-top: 1px solid var(--line);
-  padding-top: 0.75rem;
+  padding-top: 0.45rem;
 }
 
 .showcase-card dt {
@@ -1549,6 +1550,33 @@ h2 {
 
   .showcase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timeline-controls {
+    grid-template-columns: 44px 44px 44px 44px 44px;
+    justify-content: space-between;
+  }
+
+  .timeline-controls button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .timeline-controls .timeline-zoom-out::before {
+    content: '−';
+    font-size: 1rem;
+  }
+
+  .timeline-controls .timeline-reset::before {
+    content: '↺';
+    font-size: 1.05rem;
+  }
+
+  .timeline-controls .timeline-zoom-in::before {
+    content: '+';
+    font-size: 1rem;
   }
 
   .workspace-intro {

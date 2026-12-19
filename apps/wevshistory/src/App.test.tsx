@@ -27,6 +27,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    expect(screen.getByText('TRYB EDYCJI')).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Ukryj edytor' }))
     expect(screen.getByRole('button', { name: 'Pokaż edytor' })).toHaveAttribute('aria-expanded', 'false')

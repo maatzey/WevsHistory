@@ -61,35 +61,17 @@ export function StartScreen({
           {t('createOwnHistory')}
         </button>
       </div>
-      <p className="showcase-section-label">{t('reviewedComparisons')}</p>
+      <p className="showcase-section-label">{t('pickTimetrack')}</p>
       <div className="showcase-grid">
         {showcases.map((showcase, index) => (
           <article
-            className={`showcase-card${index === 0 ? ' showcase-card--featured' : ''}`}
+            className="showcase-card"
             key={showcase.project.id}
           >
             <div>
-              <p className="showcase-index">
-                {index === 0 ? 'FEATURED · ' : ''}{String(index + 1).padStart(2, '0')}
-              </p>
+              <p className="showcase-index">{String(index + 1).padStart(2, '0')}</p>
               <h2>{showcaseLabels[showcase.project.id]?.topic ?? showcase.topic}</h2>
-              <p className="showcase-scope">{showcaseLabels[showcase.project.id]?.scope ?? showcase.scope}</p>
             </div>
-            {index === 0 && (
-              <div className="showcase-preview" aria-label="Preview of parallel invention history tracks">
-                <div className="preview-axis" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                  <i className="preview-dot preview-dot--one" />
-                  <i className="preview-dot preview-dot--two" />
-                  <i className="preview-dot preview-dot--three" />
-                </div>
-                <div className="preview-label preview-label--one">Writing</div>
-                <div className="preview-label preview-label--two">Industry</div>
-                <div className="preview-label preview-label--three">Computing</div>
-              </div>
-            )}
             <dl>
               <div><dt>{t('period')}</dt><dd>{showcaseLabels[showcase.project.id]?.period ?? showcase.period}</dd></div>
               <div><dt>{t('lines')}</dt><dd>{t('readyTracks', { count: showcase.project.tracks.length })}</dd></div>

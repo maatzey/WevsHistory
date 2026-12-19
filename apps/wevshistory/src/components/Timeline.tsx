@@ -570,13 +570,13 @@ export function Timeline({
           >
             {'<'}
           </button>
-          <button type="button" onClick={() => changeZoom(-1)}>
+          <button type="button" className="timeline-zoom-out" onClick={() => changeZoom(-1)}>
             {t('zoomOut')}
           </button>
-          <button type="button" onClick={() => { setZoom(1); setPan(0) }}>
+          <button type="button" className="timeline-reset" onClick={() => { setZoom(1); setPan(0) }}>
             {t('resetView')}
           </button>
-          <button type="button" onClick={() => changeZoom(1)}>
+          <button type="button" className="timeline-zoom-in" onClick={() => changeZoom(1)}>
             {t('zoomIn')}
           </button>
           <button
@@ -632,6 +632,17 @@ export function Timeline({
             const trackColor = getTrackColor(track.color, trackIndex)
             return (
               <g key={track.id}>
+                <marker
+                  id={`axis-arrow-${trackIndex}`}
+                  markerWidth="8"
+                  markerHeight="8"
+                  refX="7"
+                  refY="4"
+                  orient="auto"
+                  markerUnits="strokeWidth"
+                >
+                  <path d="M 0 0 L 8 4 L 0 8 z" fill={trackColor} />
+                </marker>
                 <radialGradient id={`approximate-point-${trackIndex}`}>
                   <stop offset="0%" stopColor={trackColor} stopOpacity="0.96" />
                   <stop offset="42%" stopColor={trackColor} stopOpacity="0.82" />
@@ -721,14 +732,7 @@ export function Timeline({
                 y1={laneY}
                 y2={laneY}
                 stroke={trackColor}
-              />
-              <line
-                className="svg-axis-start"
-                x1={plotLeft}
-                x2={plotLeft}
-                y1={laneY - 10}
-                y2={laneY + 10}
-                stroke={trackColor}
+                markerEnd={`url(#axis-arrow-${trackIndex})`}
               />
               {scale && track.events.map((event) => {
                 const startUnit = dateToTimelineUnit(event, 'start')

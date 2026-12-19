@@ -459,7 +459,7 @@ function App() {
                 <h2 id="timeline-heading">{projectTitle || t('untitledComparison')}</h2>
               </div>
               <div className="timeline-heading-actions">
-                <span className="timeline-status">{readOnlyExample ? t('showcaseReadOnly') : t('draft')}</span>
+                <span className="timeline-status">{readOnlyExample ? t('showcaseReadOnly') : t('editMode')}</span>
                 <button
                   type="button"
                   className="editor-toggle"

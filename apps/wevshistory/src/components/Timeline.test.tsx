@@ -573,9 +573,9 @@ describe('Timeline', () => {
       'Powiększ',
       '>',
     ])
-    expect(container.querySelectorAll('.svg-axis-start')).toHaveLength(1)
+    expect(container.querySelectorAll('.svg-axis-start')).toHaveLength(0)
     expect(container.querySelectorAll('.svg-axis-end')).toHaveLength(0)
-    expect(container.querySelectorAll('marker[id^="axis-arrow-"]')).toHaveLength(0)
+    expect(container.querySelectorAll('marker[id^="axis-arrow-"]')).toHaveLength(1)
     expect(screen.getByRole('heading', { name: 'Podsumowanie chronologiczne' })).toBeInTheDocument()
     expect(screen.getByText('1989-02-06')).toBeInTheDocument()
     expect(container.querySelector('.timeline-summary-track')).toHaveTextContent('Timeline')

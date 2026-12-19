@@ -112,7 +112,7 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 3.25 Distinguish track lanes with subtle color and match those colors in the chronological summary alongside track names.
   - [x] 3.26 Place selected-event details before the chronological summary, including its track, with Polish and English controls.
   - [x] 3.27 Render the selected-event guide as a solid red line under event labels and emphasize events within 48 pixels in either direction.
-  - [x] 3.28 Remove fixed track-end arrows and reduce the mobile track-name column while shortening long names.
+  - [x] 3.28 Restore track-end arrows, remove the fixed lane-origin vertical lines, and reduce the mobile track-name column while shortening long names.
 
 - [ ] 4.0 Add local persistence and data import/export
   - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.

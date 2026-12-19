@@ -151,7 +151,7 @@ The comparison view draws each track as a separate lane on one shared horizontal
 
 Track-tinted lane backgrounds and matching markers in the chronological summary help identify each history without relying on color alone. Selecting an event draws a shared vertical guide at its start position when that position is visible; approximate dates retain their existing approximate positions. The details appear before the chronological summary and the selection can be cleared. The guide follows the shared zoom and pan and is omitted when its event or start position is hidden.
 
-The selection guide is rendered as a solid red line underneath lane labels and event text. Events that start or span within 48 SVG pixels of the guide in either direction receive a red emphasis halo. Track end arrows are not rendered; only the left track origin and shared date grid communicate direction and scale. At widths of 760px and below, the lane label column is reduced and track names are shortened so the timeline keeps more horizontal space.
+The selection guide is rendered as a solid red line underneath lane labels and event text. Events that start or span within 48 SVG pixels of the guide in either direction receive a red emphasis halo. Track lanes retain directional arrows at their ends. The small vertical line at each lane origin is omitted. At widths of 760px and below, the lane label column is reduced and track names are shortened so the timeline keeps more horizontal space.
 
 The chronological summary mirrors the visualization as a structured list. Each row has separate date, track, and event columns; this keeps provenance visible even for densely populated timelines and remains readable on narrow screens.
 
@@ -209,12 +209,14 @@ Phase 1 CSV/JSON files should contain project metadata, tracks, point events, da
 The canonical JSON format version is `1`. A JSON export must contain `dataFormat: 1` and a `project` object. Project fields use stable IDs, ISO-like date strings, and independent date precision values:
 
 - project: `id`, `title`, optional `description`, `createdAt`, `updatedAt`, and `tracks`;
-- track: `id`, `title`, optional `description`, `subjectType`, six-digit hex `color`, supported `fontFamily`, `bold` and `italic` flags, `sortOrder`, and `events`;
+- track: `id`, `title`, six-digit hex `color`, supported `fontFamily`, `bold` and `italic` flags, `sortOrder`, and `events`;
 - event: `id`, `trackId`, `title`, optional `description` and `category`, `sources`, `startDate`, `startDatePrecision`, and optional `endDate`/`endDatePrecision`;
 - precision: `year`, `month`, or `day`;
 - sources: each source contains `citation` and optional `url` and `license`.
 
 The CSV format is also version `1`. The ordered headers are declared by `CSV_COLUMNS` in `src/types/dataSchema.ts`, including optional `trackColor`, `trackFontFamily`, `trackBold`, and `trackItalic` fields. One row represents one event source. An event with no source has one row with empty source fields; an event with multiple sources has multiple rows. Project and track fields repeat on every row. Blank optional fields are represented as empty CSV cells, never as an invented date or text.
+
+`trackSubjectType` / `subjectType` is not part of the implemented data format. It may appear in older planning documents or third-party spreadsheets, but the application currently determines a track's subject from its title and events rather than storing a separate subject category. Unknown or extra CSV columns are ignored; the canonical track fields remain `id`, `title`, `sortOrder`, appearance settings, and `events`.
 
 Track colors are stored as six-digit hexadecimal values, editable in the track panel, and included in JSON and CSV exports. Files that omit a track color receive a distinct default color for their track order. Track typography is editable per track and included in both export formats. The five supported font choices are Arial, Verdana, Tahoma, Trebuchet MS, and Georgia. JSON uses boolean `bold` and `italic` values; CSV uses `true` or `false`. Older files without font settings default to Arial and to bold, normal, then italic styling by track order.
 
