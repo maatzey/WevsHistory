@@ -309,9 +309,12 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <a className="brand" href={import.meta.env.BASE_URL} aria-label="WevsHistory home">
-          <span className="brand-mark" aria-hidden="true">W</span>
-          <span>WevsHistory</span>
+        <a className="brand" href={import.meta.env.BASE_URL} aria-label="We vs History home">
+          <img
+            className="brand-mark"
+            src={`${import.meta.env.BASE_URL}wevshistory-logo.png`}
+            alt=""
+          />
         </a>
         <div className="header-actions">
           <div className="language-switch" role="group" aria-label={t('languageLabel')}>
@@ -489,7 +492,7 @@ function App() {
       </main>
 
       <footer className="app-footer">
-        <span>WevsHistory</span>
+        <span>We vs History</span>
         <span>{t('footerTagline')}</span>
       </footer>
     </div>

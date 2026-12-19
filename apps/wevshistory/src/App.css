@@ -49,7 +49,6 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
   color: var(--ink);
   font-weight: 700;
   text-decoration: none;
@@ -57,15 +56,11 @@
 }
 
 .brand-mark {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  place-items: center;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.25rem;
-  font-weight: 400;
+  display: block;
+  width: 132px;
+  height: 88px;
+  object-fit: contain;
+  object-position: center;
 }
 
 .header-note,
@@ -218,7 +213,7 @@ main {
 
 .showcase-card dl {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.45rem;
   margin: 0.75rem 0;
 }
@@ -240,6 +235,23 @@ main {
 .showcase-card dd {
   margin: 0;
   line-height: 1.55;
+}
+
+.showcase-card .start-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+}
+
+.showcase-card .start-actions button {
+  width: 100%;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.68rem;
+  padding-inline: 0.45rem;
 }
 
 .start-actions {

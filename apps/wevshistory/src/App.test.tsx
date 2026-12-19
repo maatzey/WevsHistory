@@ -18,6 +18,7 @@ describe('application shell', () => {
     await user.click(screen.getByRole('button', { name: 'EN' }))
     expect(screen.getByRole('heading', { name: 'Compare histories on one shared time scale.' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Create your own history line' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'We vs History home' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'PL' }))
     expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
@@ -58,7 +59,7 @@ describe('application shell', () => {
   it('makes imported projects editable even after opening the read-only example', async () => {
     const user = userEvent.setup()
     render(<App />)
-    await user.click(screen.getByRole('button', { name: 'Otwórz przykład tylko do odczytu' }))
+    await user.click(screen.getAllByRole('button', { name: 'Otwórz' })[0])
 
     expect(screen.getByLabelText('Kolor dla Physics and Cosmos')).toBeDisabled()
 

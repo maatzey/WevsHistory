@@ -24,8 +24,8 @@ describe('StartScreen', () => {
     expect(screen.getByRole('heading', { name: 'Nowoczesna historia Polski' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Wojny światowe' })).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'Otwórz przykład tylko do odczytu' }))
-    await user.click(screen.getAllByRole('button', { name: 'Utwórz lokalną kopię do edycji' })[0])
+    await user.click(screen.getAllByRole('button', { name: 'Otwórz' })[0])
+    await user.click(screen.getAllByRole('button', { name: 'Edytuj kopię' })[0])
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
     expect(onOpenExample).toHaveBeenCalledOnce()
     expect(onCopyExample).toHaveBeenCalledOnce()

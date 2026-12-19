@@ -75,7 +75,6 @@ export function StartScreen({
             <dl>
               <div><dt>{t('period')}</dt><dd>{showcaseLabels[showcase.project.id]?.period ?? showcase.period}</dd></div>
               <div><dt>{t('lines')}</dt><dd>{t('readyTracks', { count: showcase.project.tracks.length })}</dd></div>
-              <div><dt>{t('reviewed')}</dt><dd>{showcase.reviewDate}</dd></div>
             </dl>
             <div className="start-actions">
               <button
@@ -83,7 +82,7 @@ export function StartScreen({
                 className="read-only-action"
                 onClick={() => index === 0 ? onOpenExample() : onOpenExample(showcase.project.id)}
               >
-                {index === 0 ? t('openExampleReadOnly') : t('openReadOnly')}
+                {t('openReadOnly')}
               </button>
               <button type="button" className="copy-action" onClick={() => onCopyExample(showcase.project.id)}>
                 {t('makeEditableCopy')}
