@@ -113,7 +113,7 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 3.26 Place selected-event details before the chronological summary, including its track, with Polish and English controls.
   - [x] 3.27 Render the selected-event guide as a solid red line under event labels and emphasize events within 48 pixels in either direction.
   - [x] 3.28 Restore track-end arrows, remove the fixed lane-origin vertical lines, and reduce the mobile track-name column while shortening long names.
-  - [x] 3.29 Use the full emblem in the header and the simplified emblem as the browser and Apple touch favicon assets.
+  - [x] 3.29 Use the `We vs History` wordmark in the header, show the full emblem beside the desktop start heading, hide it on mobile, and use a transparent circular profile-versus-Spartan favicon.
 
 - [ ] 4.0 Add local persistence and data import/export
   - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.

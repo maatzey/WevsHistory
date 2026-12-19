@@ -310,11 +310,7 @@ function App() {
     <div className="app-shell">
       <header className="app-header">
         <a className="brand" href={import.meta.env.BASE_URL} aria-label="We vs History home">
-          <img
-            className="brand-mark"
-            src={`${import.meta.env.BASE_URL}wevshistory-logo.png`}
-            alt=""
-          />
+          <span>We vs History</span>
         </a>
         <div className="header-actions">
           <div className="language-switch" role="group" aria-label={t('languageLabel')}>

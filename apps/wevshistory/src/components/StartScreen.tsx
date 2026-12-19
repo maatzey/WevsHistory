@@ -56,6 +56,11 @@ export function StartScreen({
         <h1 id="start-heading">{t('startTitle')}</h1>
         <p className="start-description">{t('startDescription')}</p>
       </div>
+      <img
+        className="start-brand-art"
+        src={`${import.meta.env.BASE_URL}wevshistory-logo.png`}
+        alt=""
+      />
       <div className="start-actions start-actions--project">
         <button type="button" className="primary-action" onClick={onCreateBlank}>
           {t('createOwnHistory')}

@@ -44,7 +44,7 @@ flowchart LR
 
 The browser is where the application runs and where user-created projects are processed. The host supplies the application files and reviewed example collections; it is not intended to receive or store users' projects. GEDCOM is a Phase 2 input, not a Phase 1 dependency.
 
-The page header uses the full WevsHistory emblem asset with a square, clipped presentation alongside the wordmark. The browser favicon and Apple touch icon use the simplified circular emblem asset. Both files are copied to Vite's `public` directory so the production host serves them under `/WevsHistory/`.
+The page header shows the `We vs History` wordmark. The full emblem is displayed on the desktop home screen beside the main heading and hidden on narrow screens. The browser favicon and Apple touch icon use the simplified circular profile-versus-Spartan asset with a transparent area outside the circle. Both files are copied to Vite's `public` directory so the production host serves them under `/WevsHistory/`.
 
 ### What the diagram means
 
