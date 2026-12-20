@@ -3,18 +3,29 @@ import type { ComparisonProject } from '../types/project'
 import type { ImportIssue } from '../services/importExport'
 import {
   createCsvBlob,
-  createJsonBlob,
+  createMediaJsonBlob,
   downloadProjectFile,
   parseProjectCsv,
   parseProjectJson,
 } from '../services/importExport'
 import { ExportPanel } from './ExportPanel'
 import { useI18n } from '../i18n'
+import type { MediaAsset } from '../types/media'
+import { getMediaByIds } from '../services/storage'
+import {
+  createProjectArchive,
+  downloadProjectArchive,
+  parseProjectArchive,
+} from '../services/projectArchive'
 
 interface ImportExportPanelProps {
   project: ComparisonProject
   existingTracks: ComparisonProject['tracks']
-  onImport: (project: ComparisonProject, mode: 'new' | 'append') => void
+  onImport: (
+    project: ComparisonProject,
+    mode: 'new' | 'append',
+    mediaAssets?: MediaAsset[],
+  ) => void
 }
 
 export function ImportExportPanel({
@@ -27,10 +38,22 @@ export function ImportExportPanel({
   const [issues, setIssues] = useState<ImportIssue[]>([])
   const [mode, setMode] = useState<'new' | 'append'>('new')
   const [isCollapsed, setIsCollapsed] = useState(false)
+  const [previewMedia, setPreviewMedia] = useState<MediaAsset[]>([])
 
   async function chooseFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
     if (!file) return
+    setPreviewMedia([])
+    if (file.name.toLowerCase().endsWith('.wvh')) {
+      const result = await parseProjectArchive(file)
+      setIssues(result.issues.map((issue) => ({
+        field: issue.field,
+        message: issue.message,
+      })))
+      setPreview(result.project ?? null)
+      setPreviewMedia(result.media)
+      return
+    }
     const text = await file.text()
     const result = file.name.toLowerCase().endsWith('.csv')
       ? parseProjectCsv(text)
@@ -46,6 +69,23 @@ export function ImportExportPanel({
         ),
       ).length
     : 0
+
+  async function exportMediaJson() {
+    const mediaIds = project.tracks.flatMap((track) =>
+      track.events.flatMap((event) => event.mediaIds ?? []),
+    )
+    const mediaAssets = await getMediaByIds([...new Set(mediaIds)])
+    downloadProjectFile(createMediaJsonBlob(project, mediaAssets), `${project.title || 'project'}.json`)
+  }
+
+  async function exportFullArchive() {
+    const mediaIds = project.tracks.flatMap((track) =>
+      track.events.flatMap((event) => event.mediaIds ?? []),
+    )
+    const mediaAssets = await getMediaByIds([...new Set(mediaIds)])
+    const archive = await createProjectArchive(project, mediaAssets)
+    downloadProjectArchive(archive, project.title || 'project')
+  }
 
   return (
     <section className="import-export-panel" aria-labelledby="data-tools-heading">
@@ -68,7 +108,7 @@ export function ImportExportPanel({
         <div className="file-actions">
           <button
             type="button"
-            onClick={() => downloadProjectFile(createJsonBlob(project), `${project.title || 'project'}.json`)}
+            onClick={() => void exportMediaJson()}
           >
             {t('exportJson')}
           </button>
@@ -78,12 +118,15 @@ export function ImportExportPanel({
           >
             {t('exportCsv')}
           </button>
+          <button type="button" onClick={() => void exportFullArchive()}>
+            {t('exportArchive')}
+          </button>
           <label className="import-file-label" htmlFor="project-file">{t('importJsonCsv')}</label>
           <input
             id="project-file"
             type="file"
             className="visually-hidden-file"
-            accept=".json,.csv,application/json,text/csv"
+            accept=".json,.csv,.wvh,application/json,text/csv,application/vnd.wevshistory.archive"
             onChange={(event) => void chooseFile(event)}
           />
           <p className="import-format-hint">{t('importFormatHint')}</p>
@@ -133,7 +176,10 @@ export function ImportExportPanel({
                 {t('addTracksToCurrent')}
               </label>
             </fieldset>
-            <button type="button" onClick={() => onImport(preview, mode)}>
+            {previewMedia.length > 0 && (
+              <span>{previewMedia.length} {t('mediaAssets')}</span>
+            )}
+            <button type="button" onClick={() => onImport(preview, mode, previewMedia)}>
               {t('confirmImport')}
             </button>
           </div>

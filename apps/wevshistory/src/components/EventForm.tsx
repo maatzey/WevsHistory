@@ -1,14 +1,26 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react'
 import type { DatePrecision, TimelineEvent } from '../types/event'
 import type { Track } from '../types/track'
+import type { MediaAsset, SupportedMediaMimeType } from '../types/media'
+import { MAX_MEDIA_BYTES, SUPPORTED_MEDIA_MIME_TYPES } from '../types/media'
 import { validateEvent, type ValidationIssue } from '../utils/validation'
 import { useI18n } from '../i18n'
+import {
+  addMedia,
+  deleteMediaByIds,
+  getMediaByIds,
+  updateMedia,
+} from '../services/storage'
+import {
+  searchWikimediaCommons,
+  type WikimediaCommonsSearchResult,
+} from '../services/wikimediaCommons'
 
 interface EventFormProps {
   tracks: Track[]
   initialEvent?: TimelineEvent
   onCancel?: () => void
-  onSubmit: (event: TimelineEvent) => void
+  onSubmit: (event: TimelineEvent, removedMediaIds?: string[]) => Promise<boolean>
 }
 
 function isDatePrecision(value: string): value is DatePrecision {
@@ -48,12 +60,219 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
     initialEndDatePrecision ?? 'year',
   )
   const [issues, setIssues] = useState<ValidationIssue[]>([])
+  const [mediaAssets, setMediaAssets] = useState<MediaAsset[]>([])
+  const [newMediaIds, setNewMediaIds] = useState<Set<string>>(new Set())
+  const [mediaError, setMediaError] = useState('')
+  const [remoteUrl, setRemoteUrl] = useState('')
+  const [remoteCaption, setRemoteCaption] = useState('')
+  const [remoteAuthor, setRemoteAuthor] = useState('')
+  const [remoteCredit, setRemoteCredit] = useState('')
+  const [remoteLicense, setRemoteLicense] = useState('')
+  const [remoteSourcePageUrl, setRemoteSourcePageUrl] = useState('')
+  const [lightboxAsset, setLightboxAsset] = useState<MediaAsset | null>(null)
+  const [commonsKeywords, setCommonsKeywords] = useState(initialEvent?.title ?? '')
+  const [commonsResults, setCommonsResults] = useState<WikimediaCommonsSearchResult[]>([])
+  const [commonsLoading, setCommonsLoading] = useState(false)
+  const [commonsError, setCommonsError] = useState('')
+  const [commonsFailedIds, setCommonsFailedIds] = useState<Set<number>>(new Set())
+
+  useEffect(() => {
+    let cancelled = false
+    setMediaError('')
+    if (!initialEvent?.mediaIds?.length) {
+      setMediaAssets([])
+      return
+    }
+    void getMediaByIds(initialEvent.mediaIds)
+      .then((assets) => {
+        if (!cancelled) {
+          setMediaAssets(assets.sort((left, right) => left.sortOrder - right.sortOrder))
+        }
+      })
+      .catch((error) => {
+        if (!cancelled) {
+          setMediaError(error instanceof Error ? error.message : t('mediaLoadFailed'))
+        }
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [initialEvent, t])
 
   function issueFor(field: string) {
     return issues.find((issue) => issue.field === field)?.message
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  const localUrls = useMemo(() => {
+    const urls = new Map<string, string>()
+    for (const asset of mediaAssets) {
+      if (asset.type === 'local' && typeof URL.createObjectURL === 'function') {
+        urls.set(asset.id, URL.createObjectURL(asset.blob))
+      }
+    }
+    return urls
+  }, [mediaAssets])
+
+  useEffect(() => () => {
+    localUrls.forEach((url) => {
+      if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url)
+    })
+  }, [localUrls])
+
+  function normalizeMediaOrder(nextAssets: MediaAsset[]) {
+    return nextAssets.map((asset, index) => ({ ...asset, sortOrder: index }))
+  }
+
+  function isHttpUrl(value: string) {
+    try {
+      const url = new URL(value)
+      return url.protocol === 'http:' || url.protocol === 'https:'
+    } catch {
+      return false
+    }
+  }
+
+  function remoteMimeType(url: string): SupportedMediaMimeType {
+    const pathname = url.split(/[?#]/)[0].toLowerCase()
+    return pathname.endsWith('.png') ? 'image/png' : 'image/jpeg'
+  }
+
+  function addLocalFiles(event: ChangeEvent<HTMLInputElement>) {
+    setMediaError('')
+    const files = Array.from(event.target.files ?? [])
+    if (!files.length) return
+    const nextAssets = [...mediaAssets]
+    const addedIds = new Set(newMediaIds)
+    for (const file of files) {
+      if (!SUPPORTED_MEDIA_MIME_TYPES.includes(file.type as SupportedMediaMimeType)) {
+        setMediaError(t('invalidImageType'))
+        continue
+      }
+      if (file.size > MAX_MEDIA_BYTES) {
+        setMediaError(t('imageTooLarge'))
+        continue
+      }
+      const id = crypto.randomUUID()
+      const asset: MediaAsset = {
+        id,
+        type: 'local',
+        filename: file.name,
+        mimeType: file.type as SupportedMediaMimeType,
+        blob: file,
+        sortOrder: nextAssets.length,
+        isPrimary: nextAssets.length === 0,
+      }
+      nextAssets.push(asset)
+      addedIds.add(id)
+    }
+    setMediaAssets(normalizeMediaOrder(nextAssets))
+    setNewMediaIds(addedIds)
+    event.target.value = ''
+  }
+
+  function addRemoteMedia() {
+    setMediaError('')
+    const url = remoteUrl.trim()
+    if (!isHttpUrl(url)) {
+      setMediaError(t('invalidRemoteImageUrl'))
+      return
+    }
+    const id = crypto.randomUUID()
+    const asset: MediaAsset = {
+      id,
+      type: 'remote',
+      url,
+      mimeType: remoteMimeType(url),
+      caption: remoteCaption.trim() || undefined,
+      author: remoteAuthor.trim() || undefined,
+      credit: remoteCredit.trim() || undefined,
+      license: remoteLicense.trim() || undefined,
+      sourcePageUrl: remoteSourcePageUrl.trim() || undefined,
+      sortOrder: mediaAssets.length,
+      isPrimary: mediaAssets.length === 0,
+    }
+    setMediaAssets(normalizeMediaOrder([...mediaAssets, asset]))
+    setNewMediaIds((ids) => new Set([...ids, id]))
+    setRemoteUrl('')
+    setRemoteCaption('')
+    setRemoteAuthor('')
+    setRemoteCredit('')
+    setRemoteLicense('')
+    setRemoteSourcePageUrl('')
+  }
+
+  async function searchCommons() {
+    const keywords = commonsKeywords.trim()
+    if (!keywords) {
+      setCommonsError(t('commonsKeywordsRequired'))
+      return
+    }
+    setCommonsLoading(true)
+    setCommonsError('')
+    setCommonsResults([])
+    setCommonsFailedIds(new Set())
+    try {
+      const results = await searchWikimediaCommons(keywords)
+      setCommonsResults(results)
+      if (!results.length) setCommonsError(t('commonsNoResults'))
+    } catch (error) {
+      setCommonsError(error instanceof Error ? error.message : t('commonsNetworkError'))
+    } finally {
+      setCommonsLoading(false)
+    }
+  }
+
+  function attachCommonsResult(result: WikimediaCommonsSearchResult) {
+    const id = crypto.randomUUID()
+    const isPng = result.imageUrl.split(/[?#]/)[0].toLowerCase().endsWith('.png')
+      || result.thumbnailUrl.split(/[?#]/)[0].toLowerCase().endsWith('.png')
+    const asset: MediaAsset = {
+      id,
+      type: 'remote',
+      url: result.thumbnailUrl,
+      filename: result.title.replace(/^File:/, ''),
+      mimeType: isPng ? 'image/png' : 'image/jpeg',
+      caption: result.caption,
+      author: result.author,
+      credit: result.credit,
+      license: result.license,
+      sourcePageUrl: result.filePageUrl,
+      sortOrder: mediaAssets.length,
+      isPrimary: mediaAssets.length === 0,
+    }
+    setMediaAssets(normalizeMediaOrder([...mediaAssets, asset]))
+    setNewMediaIds((ids) => new Set([...ids, id]))
+  }
+
+  function moveMedia(assetId: string, offset: number) {
+    const currentIndex = mediaAssets.findIndex((asset) => asset.id === assetId)
+    const nextIndex = currentIndex + offset
+    if (currentIndex < 0 || nextIndex < 0 || nextIndex >= mediaAssets.length) return
+    const reordered = [...mediaAssets]
+    const [moved] = reordered.splice(currentIndex, 1)
+    reordered.splice(nextIndex, 0, moved)
+    setMediaAssets(normalizeMediaOrder(reordered))
+  }
+
+  function setPrimary(assetId: string) {
+    setMediaAssets(mediaAssets.map((asset) => ({
+      ...asset,
+      isPrimary: asset.id === assetId,
+    })))
+  }
+
+  function removeMedia(asset: MediaAsset) {
+    if (!window.confirm(t('confirmDeletePhotograph'))) return
+    setMediaAssets((assets) => {
+      const remaining = assets.filter((item) => item.id !== asset.id)
+      if (asset.isPrimary && remaining.length) {
+        remaining[0] = { ...remaining[0], isPrimary: true }
+      }
+      return normalizeMediaOrder(remaining)
+    })
+  }
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const base = {
       id: initialEvent?.id ?? crypto.randomUUID(),
@@ -62,6 +281,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
       description: description.trim() || undefined,
       category: category.trim() || undefined,
       sources: citation.trim() ? [{ citation: citation.trim() }] : [],
+      mediaIds: mediaAssets.map((asset) => asset.id),
       startDate,
       startDatePrecision,
     }
@@ -90,8 +310,39 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
       return
     }
 
+    setMediaError('')
+    const addedAssets = mediaAssets.filter((asset) => newMediaIds.has(asset.id))
+    const existingAssets = mediaAssets.filter((asset) => !newMediaIds.has(asset.id))
+    const addedSuccessfully: string[] = []
+    try {
+      for (const asset of existingAssets) {
+        await updateMedia(asset)
+      }
+      for (const asset of addedAssets) {
+        await addMedia(asset)
+        addedSuccessfully.push(asset.id)
+      }
+    } catch (mediaOperationError) {
+      if (addedSuccessfully.length) {
+        await deleteMediaByIds(addedSuccessfully).catch(() => undefined)
+      }
+      setMediaError(mediaOperationError instanceof Error
+        ? mediaOperationError.message
+        : t('mediaSaveFailed'))
+      return
+    }
+
+    const removedMediaIds = (initialEvent?.mediaIds ?? [])
+      .filter((mediaId) => !mediaAssets.some((asset) => asset.id === mediaId))
     setIssues([])
-    onSubmit(candidate)
+    const saved = await onSubmit(candidate, removedMediaIds)
+    if (!saved) {
+      if (addedSuccessfully.length) {
+        await deleteMediaByIds(addedSuccessfully).catch(() => undefined)
+      }
+      setMediaError(t('mediaSaveFailed'))
+      return
+    }
     setTitle('')
     setDescription('')
     setCategory('')
@@ -228,6 +479,149 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
             <option value="day">{t('fullDate')}</option>
           </select>
         </>
+      )}
+
+      <section className="event-media-editor" aria-label={t('photographs')}>
+        <h4>{t('photographs')}</h4>
+        {mediaError && <p className="media-error" role="alert">{mediaError}</p>}
+
+        <label htmlFor="event-local-media">{t('addLocalPhotographs')}</label>
+        <input
+          id="event-local-media"
+          type="file"
+          accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+          multiple
+          onChange={addLocalFiles}
+        />
+
+        <fieldset className="remote-media-fields">
+          <legend>{t('addRemotePhotograph')}</legend>
+          <label htmlFor="remote-media-url">{t('imageUrl')}</label>
+          <input id="remote-media-url" type="url" value={remoteUrl} onChange={(event) => setRemoteUrl(event.target.value)} />
+          <label htmlFor="remote-media-caption">{t('caption')}</label>
+          <input id="remote-media-caption" value={remoteCaption} onChange={(event) => setRemoteCaption(event.target.value)} />
+          <label htmlFor="remote-media-author">{t('author')}</label>
+          <input id="remote-media-author" value={remoteAuthor} onChange={(event) => setRemoteAuthor(event.target.value)} />
+          <label htmlFor="remote-media-credit">{t('credit')}</label>
+          <input id="remote-media-credit" value={remoteCredit} onChange={(event) => setRemoteCredit(event.target.value)} />
+          <label htmlFor="remote-media-license">{t('license')}</label>
+          <input id="remote-media-license" value={remoteLicense} onChange={(event) => setRemoteLicense(event.target.value)} />
+          <label htmlFor="remote-media-source">{t('commonsFilePage')}</label>
+          <input id="remote-media-source" type="url" value={remoteSourcePageUrl} onChange={(event) => setRemoteSourcePageUrl(event.target.value)} />
+          <button type="button" onClick={addRemoteMedia}>{t('addPhotograph')}</button>
+        </fieldset>
+
+        <fieldset className="commons-media-search">
+          <legend>{t('commonsSearch')}</legend>
+          <p className="commons-privacy-note">{t('commonsPrivacyNote')}</p>
+          <label htmlFor="commons-search-keywords">{t('searchKeywords')}</label>
+          <input
+            id="commons-search-keywords"
+            value={commonsKeywords}
+            onChange={(event) => setCommonsKeywords(event.target.value)}
+          />
+          <button type="button" disabled={commonsLoading} onClick={() => void searchCommons()}>
+            {commonsLoading ? t('searchingCommons') : t('searchCommons')}
+          </button>
+          {commonsError && <p className="media-error" role="alert">{commonsError}</p>}
+          {commonsResults.length > 0 && (
+            <div className="commons-results" aria-live="polite">
+              {commonsResults.map((result) => (
+                <article className="commons-result" key={result.pageId || result.filePageUrl}>
+                  {commonsFailedIds.has(result.pageId) ? (
+                    <div className="commons-image-unavailable">{t('imageUnavailable')}</div>
+                  ) : (
+                    <img
+                      src={result.thumbnailUrl}
+                      alt={result.caption || result.title}
+                      onError={() => setCommonsFailedIds((ids) => new Set([...ids, result.pageId]))}
+                    />
+                  )}
+                  <strong>{result.caption || result.title}</strong>
+                  {(result.author || result.credit) && (
+                    <span>{result.author || result.credit}</span>
+                  )}
+                  {result.license && <span>{t('license')}: {result.license}</span>}
+                  <a href={result.filePageUrl} target="_blank" rel="noreferrer">
+                    {t('commonsFilePage')}
+                  </a>
+                  <button type="button" onClick={() => attachCommonsResult(result)}>
+                    {t('attachPhotograph')}
+                  </button>
+                </article>
+              ))}
+            </div>
+          )}
+        </fieldset>
+
+        {mediaAssets.length > 0 && (
+          <div className="media-editor-list">
+            {mediaAssets.map((asset, index) => {
+              const url = asset.type === 'local' ? localUrls.get(asset.id) : asset.url
+              function updateAsset(patch: Partial<MediaAsset>) {
+                setMediaAssets((assets) => assets.map((item) =>
+                  item.id === asset.id ? { ...item, ...patch } as MediaAsset : item,
+                ))
+              }
+              return (
+                <article className="media-editor-item" key={asset.id}>
+                  <span className="media-source-badge">
+                    {asset.type === 'local' ? t('localPhotograph') : t('remotePhotograph')}
+                  </span>
+                  {url && (
+                    <button type="button" className="media-preview-button" onClick={() => setLightboxAsset(asset)} aria-label={t('openPhotograph')}>
+                      <img src={url} alt={asset.caption || asset.filename || t('photograph')} />
+                    </button>
+                  )}
+                  {asset.type === 'remote' && (
+                    <label>
+                      {t('imageUrl')}
+                      <input value={asset.url} type="url" onChange={(event) => updateAsset({ url: event.target.value })} />
+                    </label>
+                  )}
+                  <label>
+                    {t('caption')}
+                    <input value={asset.caption ?? ''} onChange={(event) => updateAsset({ caption: event.target.value || undefined })} />
+                  </label>
+                  <label>
+                    {t('author')}
+                    <input value={asset.author ?? ''} onChange={(event) => updateAsset({ author: event.target.value || undefined })} />
+                  </label>
+                  <label>
+                    {t('credit')}
+                    <input value={asset.credit ?? ''} onChange={(event) => updateAsset({ credit: event.target.value || undefined })} />
+                  </label>
+                  <label>
+                    {t('license')}
+                    <input value={asset.license ?? ''} onChange={(event) => updateAsset({ license: event.target.value || undefined })} />
+                  </label>
+                  <label>
+                    {t('commonsFilePage')}
+                    <input value={asset.sourcePageUrl ?? ''} type="url" onChange={(event) => updateAsset({ sourcePageUrl: event.target.value || undefined })} />
+                  </label>
+                  <label className="media-primary-control">
+                    <input type="radio" name={`primary-media-${initialEvent?.id ?? 'new'}`} checked={asset.isPrimary} onChange={() => setPrimary(asset.id)} />
+                    {t('primaryPhotograph')}
+                  </label>
+                  <div className="media-order-actions">
+                    <button type="button" disabled={index === 0} onClick={() => moveMedia(asset.id, -1)}>{t('moveEarlier')}</button>
+                    <button type="button" disabled={index === mediaAssets.length - 1} onClick={() => moveMedia(asset.id, 1)}>{t('moveLater')}</button>
+                    <button type="button" className="media-delete-button" onClick={() => removeMedia(asset)}>{t('deletePhotograph')}</button>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </section>
+      {lightboxAsset && (
+        <div className="media-lightbox" role="dialog" aria-modal="true" aria-label={t('photographPreview')}>
+          <button type="button" className="media-lightbox-close" onClick={() => setLightboxAsset(null)}>{t('close')}</button>
+          <img
+            src={lightboxAsset.type === 'local' ? localUrls.get(lightboxAsset.id) : lightboxAsset.url}
+            alt={lightboxAsset.caption || t('photograph')}
+          />
+        </div>
       )}
 
       <button type="submit" disabled={!tracks.length}>

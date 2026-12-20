@@ -32,7 +32,10 @@
             "startDatePrecision": "day",
             "description": "The Schleswig-Holstein shells the Military Transit Depot; the war begins",
             "endDate": "1939-09-07",
-            "endDatePrecision": "day"
+            "endDatePrecision": "day",
+            "mediaIds": [
+              "commons-poland-1939"
+            ]
           },
           {
             "id": "wielun",
@@ -222,7 +225,9 @@
             "endDate": "1945-02-02",
             "endDatePrecision": "day"
           }
-        ]
+        ],
+        "titlePl": "Polska 1939–1945",
+        "titleEn": "Poland 1939–1945"
       },
       {
         "id": "western-europe",
@@ -327,7 +332,10 @@
             ],
             "startDate": "1944-06-06",
             "startDatePrecision": "day",
-            "description": "D-Day, Operation Overlord"
+            "description": "D-Day, Operation Overlord",
+            "mediaIds": [
+              "commons-western-europe"
+            ]
           },
           {
             "id": "cobra",
@@ -447,7 +455,9 @@
             "startDatePrecision": "day",
             "description": "US and Soviet troops link up at Torgau"
           }
-        ]
+        ],
+        "titlePl": "Front zachodni",
+        "titleEn": "Western Front"
       },
       {
         "id": "eastern-front",
@@ -576,7 +586,10 @@
             "startDatePrecision": "day",
             "description": "Turning point of the war on the Eastern Front",
             "endDate": "1943-02-02",
-            "endDatePrecision": "day"
+            "endDatePrecision": "day",
+            "mediaIds": [
+              "commons-eastern-front"
+            ]
           },
           {
             "id": "uranus",
@@ -664,7 +677,9 @@
             "endDate": "1945-05-02",
             "endDatePrecision": "day"
           }
-        ]
+        ],
+        "titlePl": "Front wschodni",
+        "titleEn": "Eastern Front"
       },
       {
         "id": "pacific",
@@ -685,7 +700,10 @@
             ],
             "startDate": "1941-12-07",
             "startDatePrecision": "day",
-            "description": "Japan strikes the US base in Hawaii"
+            "description": "Japan strikes the US base in Hawaii",
+            "mediaIds": [
+              "commons-pacific"
+            ]
           },
           {
             "id": "hong-kong",
@@ -1043,7 +1061,9 @@
             "startDatePrecision": "day",
             "description": "Instrument signed aboard USS Missouri; end of World War II"
           }
-        ]
+        ],
+        "titlePl": "Pacyfik i Azja",
+        "titleEn": "Pacific and Asia"
       },
       {
         "id": "med-africa",
@@ -1186,7 +1206,10 @@
             "startDatePrecision": "day",
             "description": "Montgomery’s victory",
             "endDate": "1942-11-11",
-            "endDatePrecision": "day"
+            "endDatePrecision": "day",
+            "mediaIds": [
+              "commons-med-africa"
+            ]
           },
           {
             "id": "torch",
@@ -1352,7 +1375,9 @@
             "startDatePrecision": "day",
             "description": "Executed by Italian partisans"
           }
-        ]
+        ],
+        "titlePl": "Morze Śródziemne i Afryka",
+        "titleEn": "Mediterranean and Africa"
       },
       {
         "id": "holocaust-crimes",
@@ -1557,7 +1582,10 @@
             ],
             "startDate": "1945-01-27",
             "startDatePrecision": "day",
-            "description": "Red Army enters the camp"
+            "description": "Red Army enters the camp",
+            "mediaIds": [
+              "commons-holocaust-crimes"
+            ]
           },
           {
             "id": "nuremberg",
@@ -1577,7 +1605,9 @@
             "endDate": "1946-10-01",
             "endDatePrecision": "day"
           }
-        ]
+        ],
+        "titlePl": "Holokaust i zbrodnie",
+        "titleEn": "Holocaust and Atrocities"
       },
       {
         "id": "diplomacy",
@@ -1846,7 +1876,10 @@
             "startDatePrecision": "day",
             "description": "Agreements on occupation zones and Poland’s borders",
             "endDate": "1945-02-11",
-            "endDatePrecision": "day"
+            "endDatePrecision": "day",
+            "mediaIds": [
+              "commons-diplomacy"
+            ]
           },
           {
             "id": "fdr-death",
@@ -1930,7 +1963,9 @@
             "endDate": "1945-08-02",
             "endDatePrecision": "day"
           }
-        ]
+        ],
+        "titlePl": "Dyplomacja i polityka",
+        "titleEn": "Diplomacy and Politics"
       },
       {
         "id": "sea-air",
@@ -1969,7 +2004,10 @@
             "startDatePrecision": "day",
             "description": "Air battles over the United Kingdom, including No. 303 Squadron",
             "endDate": "1940-10-31",
-            "endDatePrecision": "day"
+            "endDatePrecision": "day",
+            "mediaIds": [
+              "commons-sea-air"
+            ]
           },
           {
             "id": "blitz",
@@ -2021,8 +2059,150 @@
             "startDatePrecision": "month",
             "description": "Allies gain the upper hand over U-boats"
           }
-        ]
+        ],
+        "titlePl": "Wojna morska i lotnicza",
+        "titleEn": "Naval and Air War"
       }
-    ]
-  }
+    ],
+    "titlePl": "II wojna światowa 1939–1945",
+    "titleEn": "World War II 1939–1945"
+  },
+  "topicPl": "Wojny światowe",
+  "topicEn": "World wars",
+  "periodPl": "1939–1945",
+  "periodEn": "1939–1945",
+  "scopePl": "Porównanie II wojny światowej — państwa, fronty, dyplomacja i zbrodnie.",
+  "scopeEn": "A focused comparison of the Second World War across countries, fronts, diplomacy and atrocities.",
+  "projectTitlePl": "II wojna światowa 1939–1945",
+  "projectTitleEn": "World War II 1939–1945",
+  "media": [
+    {
+      "id": "commons-poland-1939",
+      "type": "remote",
+      "filename": "00565_Westerplatte_barrakcks_basement.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Westerplatte barracks basement",
+      "captionPl": "Piwnica wartowni na Westerplatte",
+      "captionEn": "Westerplatte barracks basement",
+      "author": "Virtual-Pano",
+      "credit": "Virtual-Pano",
+      "license": "CC BY-SA 4.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:00565_Westerplatte_barrakcks_basement.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/00565_Westerplatte_barrakcks_basement.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-western-europe",
+      "type": "remote",
+      "filename": "Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Normandy landings",
+      "captionPl": "Desant w Normandii",
+      "captionEn": "Normandy landings",
+      "author": "US Coast Guard / Wikimedia Commons contributors",
+      "credit": "US Coast Guard / Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-eastern-front",
+      "type": "remote",
+      "filename": "RIAN_archive_602161_Center_of_Stalingrad_after_liberation.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Center of Stalingrad after liberation",
+      "captionPl": "Śródmieście Stalingradu po wyzwoleniu",
+      "captionEn": "Center of Stalingrad after liberation",
+      "author": "RIA Novosti",
+      "credit": "RIA Novosti",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:RIAN_archive_602161_Center_of_Stalingrad_after_liberation.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/RIAN_archive_602161_Center_of_Stalingrad_after_liberation.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-pacific",
+      "type": "remote",
+      "filename": "USS_Arizona_After_Pearl_Harbor.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "USS Arizona after the Pearl Harbor attack",
+      "captionPl": "USS Arizona po ataku na Pearl Harbor",
+      "captionEn": "USS Arizona after the Pearl Harbor attack",
+      "author": "US Navy / Wikimedia Commons contributors",
+      "credit": "US Navy / Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:USS_Arizona_After_Pearl_Harbor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/USS_Arizona_After_Pearl_Harbor.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-med-africa",
+      "type": "remote",
+      "filename": "Bundesarchiv_Bild_101I-785-0293-17,_Tobruk,_motorisierte_deutscher_Truppen.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "German motorized troops in Tobruk",
+      "captionPl": "Niemieckie oddziały zmotoryzowane w Tobruku",
+      "captionEn": "German motorized troops in Tobruk",
+      "author": "German Federal Archives",
+      "credit": "German Federal Archives",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-785-0293-17%2C_Tobruk%2C_motorisierte_deutscher_Truppen.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Bundesarchiv_Bild_101I-785-0293-17%2C_Tobruk%2C_motorisierte_deutscher_Truppen.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-holocaust-crimes",
+      "type": "remote",
+      "filename": "Auschwitz_Liberated_January_1945.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Liberation of Auschwitz",
+      "captionPl": "Wyzwolenie obozu Auschwitz",
+      "captionEn": "Liberation of Auschwitz",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Auschwitz_Liberated_January_1945.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Auschwitz_Liberated_January_1945.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-diplomacy",
+      "type": "remote",
+      "filename": "Yalta_Conference_(Churchill,_Roosevelt,_Stalin)_(B&W).jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Yalta Conference — The Big Three",
+      "captionPl": "Konferencja jałtańska — Wielka Trójka",
+      "captionEn": "Yalta Conference — The Big Three",
+      "author": "US government photographer",
+      "credit": "US government photographer",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Yalta_Conference_(Churchill%2C_Roosevelt%2C_Stalin)_(B%26W).jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Yalta_Conference_(Churchill%2C_Roosevelt%2C_Stalin)_(B%26W).jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-sea-air",
+      "type": "remote",
+      "filename": "Battle_of_Britain.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Pilots during the Battle of Britain",
+      "captionPl": "Piloci w czasie bitwy o Anglię",
+      "captionEn": "Pilots during the Battle of Britain",
+      "author": "Imperial War Museum / Wikimedia Commons contributors",
+      "credit": "Imperial War Museum / Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Britain.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Battle_of_Britain.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    }
+  ]
 }

@@ -20,6 +20,10 @@ The executable React + TypeScript + Vite application lives in `apps/wevshistory/
 - `src/components/ImportExportPanel.tsx` — file selection and import/export controls.
 - `src/services/storage.ts` — local data persistence through IndexedDB and `idb`.
 - `src/services/importExport.ts` — CSV/JSON import and export, and file validation.
+- `src/services/projectArchive.ts` — `.wvh` project backup archive import/export and validation.
+- `src/services/wikimediaCommons.ts` — direct browser API search for Wikimedia Commons photographs.
+- `src/utils/coincidence.ts` — pure Coincidence Window matching engine.
+- `src/utils/showcaseLocalization.ts` — Polish/English localization of ready-made showcase records.
 - `src/services/gedcom.ts` — GEDCOM parsing and data mapping (Phase 2).
 - `src/data/showcase-*.json` — built-in, reviewed, read-only showcase collections with sources. The Phase 1 catalog covers discoveries, music and art, modern Polish history, and world wars.
 - `src/services/imageExport.ts` — SVG/PNG export and PDF generation through jsPDF.
@@ -28,6 +32,10 @@ The executable React + TypeScript + Vite application lives in `apps/wevshistory/
 - `src/services/importExport.test.ts` — tests for CSV/JSON validation and conversion.
 - `src/services/gedcom.test.ts` — tests for GEDCOM parsing, relationships, and dates (Phase 2).
 - `src/components/Timeline.test.tsx` — tests for SVG rendering and timeline interactions.
+- `src/components/LandingPage.tsx` — bilingual public product introduction and actual-timeline preview.
+- `src/components/LegalPage.tsx` — bilingual Privacy, Terms and License/Copyright pages.
+- `src/components/SiteHeader.tsx`, `SiteFooter.tsx` — public-site navigation and legal/footer links.
+- `COPYRIGHT.md` — conservative repository copyright status and unresolved owner licensing decision.
 - `src/services/imageExport.test.ts` — tests for file generation and export error handling.
 
 ### Notes
@@ -79,8 +87,8 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 2.5 Add event categories and represent them with text or icons as well as color.
   - [x] 2.6 Add editing for events with stable IDs and verify that saving updates the existing event.
   - [x] 2.7 Add event deletion and update the project and comparison view.
-  - [ ] 2.8 (P2) If media is retained in scope, validate JPG/PNG type and the 5 MB limit with clear file-read errors.
-  - [ ] 2.9 (P2) If media is retained in scope, preview images and allow users to remove them before saving.
+  - [x] 2.8 Validate JPG/PNG media type and the 5 MB limit with clear file-read errors.
+  - [x] 2.9 Preview event photographs and allow users to reorder, set primary, or remove them before saving.
   - [x] 2.10 Add Vitest tests for project/track/event validation, date ranges, and CRUD operations.
   - [x] 2.11 Add form component tests for saving, editing, validation errors, and accessible labels.
 
@@ -114,12 +122,15 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 3.27 Render the selected-event guide as a solid red line under event labels and emphasize events within 48 pixels in either direction.
   - [x] 3.28 Restore track-end arrows, remove the fixed lane-origin vertical lines, and reduce the mobile track-name column while shortening long names.
   - [x] 3.29 Use the `We vs History` wordmark in the header, show the full emblem beside the desktop start heading, hide it on mobile, and use a transparent circular profile-versus-Spartan favicon.
+  - [x] 3.30 Render optional local/remote photograph indicators and primary thumbnails on SVG events; show `+N` for multiple photographs.
+  - [x] 3.31 Provide hide/icon/thumbnail photo display settings and automatically use icons at highly zoomed-out scales.
+  - [x] 3.32 Implement the Coincidence Window UI for exact dates, overlapping periods and configurable 1/5/10-year proximity.
 
 - [ ] 4.0 Add local persistence and data import/export
   - [x] 4.1 Configure IndexedDB through `idb` for comparison projects, tracks, and events; define the database version and migrations.
   - [x] 4.2 Implement an independent `storage` layer with read, create, update, and delete operations.
   - [x] 4.3 Load projects on startup and show loading, empty-project, and read-error states.
-  - [ ] 4.4 (P2) If media is retained in scope, store image Blobs in IndexedDB and verify they can be read after a refresh.
+  - [x] 4.4 Store local image Blobs in a dedicated IndexedDB `media` object store and verify repository read/write behavior.
   - [x] 4.5 Handle unavailable IndexedDB, transaction errors, and storage limits with an explicit message and no silent data loss.
   - [x] 4.6 Export versioned JSON through a Blob and local download; do not send data to a server.
   - [x] 4.7 Export CSV through Papa Parse with headers and correct handling of Polish characters, separators, quotes, and newlines.
@@ -127,7 +138,7 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 4.9 Let users import as a new project or explicitly add tracks to an existing project; preview conflicts and never overwrite silently. Failed or cancelled imports must leave existing projects unchanged.
   - [x] 4.10 Test full CSV/JSON project round trips, including tracks, Polish characters, empty fields, date ranges, and partial dates.
   - [x] 4.11 Add tests for project-store transactions, schema migrations, and behavior on write failures.
-  - [ ] 4.12 (Later, optional) Consider a ZIP project package only if users need it; include media only if media support is added and document exactly what the archive contains.
+  - [x] 4.12 Add a `.wvh` ZIP-compatible project backup containing `project.json`, local media binaries and remote media metadata; validate paths and limits before import.
   - [x] 4.13 Simplify CSV to the fields required for project, track, event, appearance, date, category, and source data.
   - [x] 4.14 Remove unused project and track description fields, subject type, project ID, and CSV schema-version columns.
   - [x] 4.15 Ignore unknown JSON fields and extra CSV columns during import.
@@ -164,6 +175,8 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 6.12 Replace the world-buildings showcase card with a scoped modern Polish-history showcase imported from the reviewed CSV dataset.
   - [x] 6.13 Allow a custom comparison to append tracks from any ready-made showcase without changing the published collection.
   - [x] 6.14 Replace the inventions, music/art and world-war datasets with the supplied reviewed CSV collections and add Humanity's Greatest Discoveries as the replacement for inventions.
+  - [x] 6.15 Add Polish and English names for ready-made projects and track titles; select the localized name from the current UI language.
+  - [x] 6.16 Enrich ready-made tracks with reviewed Wikimedia Commons remote photographs and attribution metadata.
 
 - [ ] 7.0 Add visualization export and print support
   - [x] 7.1 Export the visible timeline to PNG at screen resolution (72 DPI).
@@ -188,5 +201,27 @@ After completing each sub-task, change its checkbox from `- [ ]` to `- [x]`. Upd
   - [x] 8.10 Update the README with the approved stack, Node/npm requirements, installation, development, tests, build, and limitations.
   - [x] 8.11 Verify Phase 1 criteria: the start screen presents the featured example and create/import actions; users can compare tracks, inspect sources, keep projects local, import/export CSV/JSON, and export PNG/PDF. GEDCOM is not a Phase 1 gate.
   - [x] 8.12 Test that opening or copying an example does not alter the published collection, and that users understand a correction proposal is only exported—not automatically sent or published.
-  - [ ] 8.13 Add a Polish/English language switch in the top-right corner and keep every interface string available in both languages. Polish is the default.
+  - [x] 8.13 Add a Polish/English language switch in the top-right corner and keep interface strings plus ready-made project/track names available in both languages. Polish is the default.
   - [x] 8.14 Do not present user projects as account-backed or maintain a project-list screen; data remains browser-local and is restored only for the active browser profile.
+
+- [x] 9.0 Implement V2 media and coincidence features
+  - [x] 9.1 Add the `MediaAsset` model for local and remote photographs.
+  - [x] 9.2 Store local JPG/PNG binaries in the dedicated IndexedDB `media` object store with 5 MB validation.
+  - [x] 9.3 Add media repository, reference cleanup and shared/local/remote metadata support.
+  - [x] 9.4 Add event-editor media controls and a selected-event photograph gallery/lightbox.
+  - [x] 9.5 Add SVG photo indicators, thumbnails, `+N` badges and hide/icon/thumbnail display settings.
+  - [x] 9.6 Implement the pure coincidence engine with exact, period and proximity matching.
+  - [x] 9.7 Add the Coincidence Window panel, track grouping, filters and timeline selection interaction.
+  - [x] 9.8 Add direct Wikimedia Commons API search and attach selected results as remote media assets.
+  - [x] 9.9 Preserve existing CSV v1, add JSON media format v2 and add `.wvh` full-project backups.
+  - [x] 9.10 Enrich ready-made showcases with Wikimedia Commons photographs and bilingual project/track names.
+
+  - [ ] 10.0 (Public product introduction) Add landing and legal pages
+    - [x] 10.1 Replace the default public entry with a polished Polish/English product introduction.
+    - [x] 10.2 Preserve the existing application at `#/app` and route through hash links compatible with GitHub Pages.
+    - [x] 10.3 Present verified value propositions: shared scale, parallel tracks, periods, sources, media, Coincidence Window and local backups.
+    - [x] 10.4 Use the real timeline component for the hero preview.
+    - [x] 10.5 Add responsive Privacy, Terms and License/Copyright pages.
+    - [x] 10.6 State actual IndexedDB, localStorage, Wikimedia, hosting and server-log boundaries.
+    - [ ] 10.7 Owner to provide official legal name, copyright holder, year and contact address.
+    - [ ] 10.8 Owner to select an open-source, proprietary or other project license.

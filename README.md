@@ -62,6 +62,18 @@ Licenses:
 - `idb`: ISC.
 - Papa Parse: MIT.
 - jsPDF: MIT.
+- `fflate`: MIT.
+- React and React DOM: MIT.
+
+## Public website and legal pages
+
+The default GitHub Pages route is a Polish/English product introduction. The existing application is available at `#/app`. Privacy, Terms and License/Copyright pages are available at `#/privacy`, `#/terms`, and `#/license`. Hash routes remain compatible with static GitHub Pages hosting and refreshes.
+
+## Licensing status
+
+No open-source license has been selected for the We vs History source code. Until the repository owner publishes an explicit licensing decision, do not assume that the code may be reused or redistributed.
+
+See [COPYRIGHT.md](COPYRIGHT.md) for the current conservative copyright notice, unresolved owner decisions and third-party license information.
 
 ## Privacy and limitations
 

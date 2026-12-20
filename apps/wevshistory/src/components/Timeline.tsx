@@ -13,6 +13,13 @@ import {
   getTrackFontWeight,
 } from '../utils/trackAppearance'
 import { useI18n } from '../i18n'
+import { MediaGallery } from './MediaGallery'
+import { getMediaByIds } from '../services/storage'
+import type { MediaAsset } from '../types/media'
+import { findCoincidentEvents, type CoincidenceTrackScope } from '../utils/coincidence'
+
+type PhotoMode = 'hide' | 'icon' | 'thumbnail'
+const THUMBNAIL_ZOOM_THRESHOLD = 1.25
 
 const UNCATEGORIZED = 'Uncategorized'
 interface TimelineProps {
@@ -102,6 +109,16 @@ export function Timeline({
   const [pan, setPan] = useState(0)
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null)
   const [exportMode, setExportMode] = useState(false)
+  const [coincidenceOpen, setCoincidenceOpen] = useState(false)
+  const [coincidenceScope, setCoincidenceScope] = useState<CoincidenceTrackScope>('all')
+  const [proximityYears, setProximityYears] = useState<1 | 5 | 10>(5)
+  const [photoMode, setPhotoMode] = useState<PhotoMode>(() => {
+    if (typeof window === 'undefined') return 'thumbnail'
+    const saved = window.localStorage.getItem('wevshistory-photo-mode')
+    return saved === 'hide' || saved === 'icon' || saved === 'thumbnail'
+      ? saved
+      : 'thumbnail'
+  })
   const [compactTimeline, setCompactTimeline] = useState(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia('(max-width: 760px)').matches
@@ -111,6 +128,9 @@ export function Timeline({
   const dragPan = useRef(0)
   const panFrame = useRef<number | null>(null)
   const pendingPan = useRef<number | null>(null)
+  const photoAssetCache = useRef(new Map<string, MediaAsset>())
+  const photoUrlCache = useRef(new Map<string, string>())
+  const [, setPhotoAssetVersion] = useState(0)
   const categories = Array.from(new Set(
     tracks.flatMap((track) => track.events.map((event) => event.category?.trim() || UNCATEGORIZED)),
   )).sort((left, right) => left.localeCompare(right))
@@ -128,6 +148,10 @@ export function Timeline({
     track.events.some((event) => event.id === selectedEventId),
   )
 
+  useEffect(() => {
+    if (selectedEventId) setCoincidenceOpen(true)
+  }, [selectedEventId])
+
   useEffect(() => () => {
     if (panFrame.current !== null) cancelAnimationFrame(panFrame.current)
   }, [])
@@ -139,6 +163,54 @@ export function Timeline({
     updateCompactTimeline()
     mediaQuery.addEventListener('change', updateCompactTimeline)
     return () => mediaQuery.removeEventListener('change', updateCompactTimeline)
+  }, [])
+
+  const effectivePhotoMode: PhotoMode =
+    photoMode === 'hide'
+      ? 'hide'
+      : photoMode === 'icon' || zoom < THUMBNAIL_ZOOM_THRESHOLD
+        ? 'icon'
+        : 'thumbnail'
+  const visibleMediaIds = Array.from(new Set(
+    visibleTracks.flatMap((track) =>
+      track.events.flatMap((event) => event.mediaIds ?? []),
+    ),
+  ))
+  const visibleMediaIdsKey = visibleMediaIds.join('\u0000')
+
+  useEffect(() => {
+    if (effectivePhotoMode !== 'thumbnail') return
+    const missingIds = visibleMediaIds.filter((mediaId) =>
+      !photoAssetCache.current.has(mediaId),
+    )
+    if (!missingIds.length) return
+    let cancelled = false
+    void getMediaByIds(missingIds)
+      .then((assets) => {
+        if (cancelled) return
+        for (const asset of assets) {
+          photoAssetCache.current.set(asset.id, asset)
+          if (
+            asset.type === 'local'
+            && typeof URL.createObjectURL === 'function'
+            && !photoUrlCache.current.has(asset.id)
+          ) {
+            photoUrlCache.current.set(asset.id, URL.createObjectURL(asset.blob))
+          }
+        }
+        setPhotoAssetVersion((value) => value + 1)
+      })
+      .catch(() => undefined)
+    return () => {
+      cancelled = true
+    }
+  }, [effectivePhotoMode, visibleMediaIdsKey])
+
+  useEffect(() => () => {
+    photoUrlCache.current.forEach((url) => {
+      if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url)
+    })
+    photoUrlCache.current.clear()
   }, [])
 
   useEffect(() => {
@@ -264,6 +336,91 @@ export function Timeline({
     ) {
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
+  }
+
+  function renderPhotoIndicator(
+    event: TimelineEvent,
+    markerX: number,
+    laneY: number,
+    labelX: number,
+    labelWidth: number,
+    labelY: number,
+  ) {
+    if (!event.mediaIds?.length || effectivePhotoMode === 'hide') return null
+    const extraCount = event.mediaIds.length - 1
+
+    if (effectivePhotoMode === 'icon') {
+      return (
+        <g
+          className="svg-photo-icon"
+          data-photo-count={event.mediaIds.length}
+          transform={`translate(${markerX - 8} ${laneY - 28})`}
+          aria-label={t('eventPhotosIcon', { count: event.mediaIds.length })}
+        >
+          <rect width="16" height="16" rx="3" fill="#fbfaf6" stroke="#77736d" />
+          <circle cx="5" cy="5.5" r="1.5" fill="#77736d" />
+          <path d="M3 12l3.5-3.5 2 2 2.5-2.5 2 4z" fill="#77736d" />
+          {extraCount > 0 && (
+            <g transform="translate(10 8)">
+              <circle r="6" fill="#24211e" />
+              <text x="0" y="2.5" textAnchor="middle" className="svg-photo-count">+{extraCount}</text>
+            </g>
+          )}
+        </g>
+      )
+    }
+
+    const mediaAssets = event.mediaIds
+      .map((mediaId) => photoAssetCache.current.get(mediaId))
+      .filter((asset): asset is MediaAsset => asset !== undefined)
+      .sort((left, right) => left.sortOrder - right.sortOrder)
+    const primary = mediaAssets.find((asset) => asset.isPrimary) ?? mediaAssets[0]
+    if (!primary) {
+      return (
+        <g className="svg-photo-icon" data-photo-count={event.mediaIds.length} transform={`translate(${markerX - 8} ${laneY - 28})`}>
+          <rect width="16" height="16" rx="3" fill="#fbfaf6" stroke="#77736d" />
+          <path d="M3 12l3.5-3.5 2 2 2.5-2.5 2 4z" fill="#77736d" />
+        </g>
+      )
+    }
+
+    const thumbnailSize = 34
+    const preferredX = labelX + labelWidth + 6
+    const thumbnailX = preferredX + thumbnailSize <= plotLeft + plotWidth
+      ? preferredX
+      : Math.max(plotLeft, labelX - thumbnailSize - 6)
+    const thumbnailY = Math.max(axisTop - 8, labelY - thumbnailSize - 4)
+    const imageUrl = primary.type === 'local'
+      ? photoUrlCache.current.get(primary.id)
+      : primary.url
+
+    return (
+      <g
+        className="svg-photo-thumbnail"
+        data-photo-count={event.mediaIds.length}
+        transform={`translate(${thumbnailX} ${thumbnailY})`}
+        aria-label={t('eventPhotosThumbnail', { count: event.mediaIds.length })}
+      >
+        <rect width={thumbnailSize} height={thumbnailSize} rx="4" fill="#efede7" stroke="#77736d" />
+        {imageUrl && (
+          <image
+            href={imageUrl}
+            x="2"
+            y="2"
+            width={thumbnailSize - 4}
+            height={thumbnailSize - 4}
+            preserveAspectRatio="xMidYMid slice"
+            onError={() => undefined}
+          />
+        )}
+        {extraCount > 0 && (
+          <g transform={`translate(${thumbnailSize - 5} ${thumbnailSize - 5})`}>
+            <circle r="8" fill="#24211e" />
+            <text x="0" y="3" textAnchor="middle" className="svg-photo-count">+{extraCount}</text>
+          </g>
+        )}
+      </g>
+    )
   }
 
   if (tracks.length === 0) {
@@ -554,6 +711,42 @@ export function Timeline({
     }
   }
 
+  const allEvents = tracks.flatMap((track) => track.events)
+  const visibleTrackIds = tracks
+    .filter((track) => !hiddenTrackIds.has(track.id))
+    .map((track) => track.id)
+  const coincidenceResults = selectedEvent
+    ? findCoincidentEvents(allEvents, selectedEvent, {
+        trackScope: coincidenceScope,
+        visibleTrackIds,
+        proximityYears,
+      })
+    : []
+
+  function selectCoincidenceEvent(event: TimelineEvent) {
+    setSelectedEventId(event.id)
+    setCoincidenceOpen(true)
+    if (scale) {
+      const unit = dateToTimelineUnit(event, 'start')
+      if (unit !== null) {
+        const position = getTimelinePosition(unit, scale)
+        const eventX = plotX(position)
+        if (eventX < plotLeft || eventX > plotLeft + plotWidth) {
+          const nextPan = plotLeft + plotWidth / 2
+            - plotLeft
+            - (position / 100) * plotWidth * zoom
+          setPan(constrainPan(nextPan, zoom))
+        }
+      }
+    }
+  }
+
+  function matchTypeLabel(matchType: 'exact' | 'period' | 'proximity') {
+    if (matchType === 'exact') return t('exactMatch')
+    if (matchType === 'period') return t('periodOverlap')
+    return t('temporalProximity')
+  }
+
   return (
     <div className="timeline-lanes">
       {scale && (
@@ -591,6 +784,33 @@ export function Timeline({
           >
             {'>'}
           </button>
+          <button
+            type="button"
+            className="timeline-coincidence-button"
+            aria-expanded={coincidenceOpen}
+            aria-controls="coincidence-window"
+            disabled={!selectedEvent}
+            onClick={() => setCoincidenceOpen((open) => !open)}
+          >
+            {coincidenceOpen ? t('closeCoincidenceWindow') : t('openCoincidenceWindow')}
+          </button>
+          <label className="timeline-photo-setting">
+            <span>{t('photoDisplay')}</span>
+            <select
+              value={photoMode}
+              onChange={(event) => {
+                const nextMode = event.target.value as PhotoMode
+                setPhotoMode(nextMode)
+                if (typeof window !== 'undefined') {
+                  window.localStorage.setItem('wevshistory-photo-mode', nextMode)
+                }
+              }}
+            >
+              <option value="hide">{t('hidePhotos')}</option>
+              <option value="icon">{t('showPhotoIcons')}</option>
+              <option value="thumbnail">{t('showPhotoThumbnails')}</option>
+            </select>
+          </label>
         </div>
       )}
       <div className="timeline-scroll">
@@ -815,6 +1035,14 @@ export function Timeline({
                               {eventLabelDate(event)}
                             </tspan>
                           </text>
+                          {renderPhotoIndicator(
+                            event,
+                            periodLeft,
+                            laneY,
+                            periodLabelX,
+                            periodPlacement.width,
+                            labelY,
+                          )}
                         </>
                       )}
                     </g>
@@ -875,6 +1103,14 @@ export function Timeline({
                             {eventLabelDate(event)}
                           </tspan>
                         </text>
+                        {renderPhotoIndicator(
+                          event,
+                          startX,
+                          laneY,
+                          pointPlacement.x,
+                          pointPlacement.width,
+                          labelY,
+                        )}
                       </>
                     )}
                   </g>
@@ -907,15 +1143,162 @@ export function Timeline({
               ) : source.citation}
             </span>
           ))}
+          <MediaGallery mediaIds={selectedEvent.mediaIds} />
           {selectedEvent.id.startsWith('showcase-') && (
             <button type="button" onClick={downloadCorrectionProposal}>
               {t('correctionProposal')}
             </button>
           )}
-          <button type="button" onClick={() => setSelectedEventId(null)}>
+          <button type="button" onClick={() => {
+            setSelectedEventId(null)
+            setCoincidenceOpen(false)
+          }}>
             {t('clearSelection')}
           </button>
         </div>
+      )}
+      {coincidenceOpen && selectedEvent && (
+        <section
+          id="coincidence-window"
+          className="coincidence-window"
+          aria-labelledby="coincidence-heading"
+        >
+          <div className="coincidence-header">
+            <div>
+              <p className="eyebrow">{t('coincidenceWindow')}</p>
+              <h3 id="coincidence-heading">{t('coincidenceAtDate')}</h3>
+              <span className="coincidence-anchor">
+                {selectedEvent.title} · {eventDateLabel(selectedEvent)}
+              </span>
+            </div>
+            <button type="button" onClick={() => setCoincidenceOpen(false)}>
+              {t('closeCoincidenceWindow')}
+            </button>
+          </div>
+
+          <div className="coincidence-controls">
+            <fieldset>
+              <legend>{t('trackScope')}</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="coincidence-track-scope"
+                  checked={coincidenceScope === 'all'}
+                  onChange={() => setCoincidenceScope('all')}
+                />
+                {t('allTracks')}
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="coincidence-track-scope"
+                  checked={coincidenceScope === 'visible'}
+                  onChange={() => setCoincidenceScope('visible')}
+                />
+                {t('visibleTracks')}
+              </label>
+            </fieldset>
+            <label>
+              <span>{t('temporalProximityWindow')}</span>
+              <select
+                value={proximityYears}
+                onChange={(event) => setProximityYears(
+                  Number(event.target.value) as 1 | 5 | 10,
+                )}
+              >
+                <option value="1">±1 {t('years')}</option>
+                <option value="5">±5 {t('years')}</option>
+                <option value="10">±10 {t('years')}</option>
+              </select>
+            </label>
+          </div>
+
+          {coincidenceResults.length === 0 ? (
+            <p className="coincidence-empty">{t('noCoincidentEvents')}</p>
+          ) : (
+            <div className="coincidence-results">
+              {tracks.map((track) => {
+                const trackResults = coincidenceResults.filter(
+                  (result) => result.trackId === track.id,
+                )
+                if (!trackResults.length) return null
+                return (
+                  <section className="coincidence-track" key={track.id}>
+                    <h4>
+                      <span
+                        className="coincidence-track-color"
+                        style={{ backgroundColor: getTrackColor(track.color, tracks.indexOf(track)) }}
+                        aria-hidden="true"
+                      />
+                      {track.title}
+                    </h4>
+                    <div className="coincidence-result-list">
+                      {trackResults.map((result) => {
+                        const primaryMediaId = result.event.mediaIds?.[0]
+                        const primaryAsset = primaryMediaId
+                          ? photoAssetCache.current.get(primaryMediaId)
+                          : undefined
+                        const thumbnailUrl = primaryAsset?.type === 'local'
+                          ? photoUrlCache.current.get(primaryAsset.id)
+                          : primaryAsset?.type === 'remote'
+                            ? primaryAsset.url
+                            : undefined
+                        const additionalCount = Math.max(
+                          0,
+                          (result.event.mediaIds?.length ?? 0) - 1,
+                        )
+                        return (
+                          <button
+                            type="button"
+                            className={`coincidence-result match-${result.matchType}`}
+                            key={result.event.id}
+                            onClick={() => selectCoincidenceEvent(result.event)}
+                          >
+                            {thumbnailUrl && (
+                              <span className="coincidence-thumbnail">
+                                <img
+                                  src={thumbnailUrl}
+                                  alt=""
+                                  onError={(imageEvent) => {
+                                    imageEvent.currentTarget.style.display = 'none'
+                                  }}
+                                />
+                                {additionalCount > 0 && (
+                                  <span className="coincidence-thumbnail-count">+{additionalCount}</span>
+                                )}
+                              </span>
+                            )}
+                            {!thumbnailUrl && additionalCount > 0 && (
+                              <span className="coincidence-no-thumbnail-count">+{additionalCount}</span>
+                            )}
+                            <span className="coincidence-result-copy">
+                              <strong>{result.event.title}</strong>
+                              <span>
+                                {eventDateLabel(result.event)}
+                                {' · '}
+                                {t(result.event.startDatePrecision)}
+                              </span>
+                              <span className="coincidence-match-label">
+                                {matchTypeLabel(result.matchType)}
+                              </span>
+                              {result.matchType === 'proximity' && (
+                                <span>
+                                  {result.distance.direction === 'before'
+                                    ? t('yearsBefore', { count: Math.abs(result.distance.years) })
+                                    : t('yearsAfter', { count: Math.abs(result.distance.years) })}
+                                </span>
+                              )}
+                            </span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </section>
+                )
+              })}
+            </div>
+          )}
+        </section>
       )}
       <div className="timeline-legend" role="note" aria-label={t('timelineAria')}>
         <span className="legend-key">

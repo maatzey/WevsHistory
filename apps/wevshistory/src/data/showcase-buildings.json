@@ -30,7 +30,12 @@
             "startDate": "1918-11-11",
             "startDatePrecision": "day",
             "description": "Rada Regencyjna przekazuje władzę wojskową Piłsudskiemu; koniec zaborów",
-            "category": "politics"
+            "category": "politics",
+            "mediaIds": [
+              "commons-poland-modern"
+            ],
+            "titlePl": "Odzyskanie niepodległości",
+            "titleEn": "Regaining independence"
           },
           {
             "id": "pilsudski-chief",
@@ -874,7 +879,9 @@
             "startDate": "1980-11-10",
             "startDatePrecision": "day",
             "description": "Sąd Najwyższy rejestruje NSZZ",
-            "category": "politics"
+            "category": "politics",
+            "titlePl": "Rejestracja „Solidarności”",
+            "titleEn": "Registration of “Solidarity”"
           },
           {
             "id": "martial-law",
@@ -1586,8 +1593,38 @@
             "endDate": "1945-05-08",
             "endDatePrecision": "day"
           }
-        ]
+        ],
+        "titlePl": "Polska 1918–dziś",
+        "titleEn": "Poland 1918–present"
       }
-    ]
-  }
+    ],
+    "titlePl": "Nowoczesna historia Polski 1918–dziś",
+    "titleEn": "Modern history of Poland 1918–present"
+  },
+  "topicPl": "Nowoczesna historia Polski",
+  "topicEn": "Modern history of Poland",
+  "periodPl": "1918–dziś",
+  "periodEn": "1918–present",
+  "scopePl": "Najważniejsze wydarzenia polityczne, społeczne, gospodarcze i militarne Polski.",
+  "scopeEn": "Major political, social, economic and military events in Poland.",
+  "projectTitlePl": "Nowoczesna historia Polski 1918–dziś",
+  "projectTitleEn": "Modern history of Poland 1918–present",
+  "media": [
+    {
+      "id": "commons-poland-modern",
+      "type": "remote",
+      "filename": "Independence_March_2022_-_homophobic_banner.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Independence March — contemporary Poland",
+      "captionPl": "Marsz Niepodległości — współczesna Polska",
+      "captionEn": "Independence March — contemporary Poland",
+      "author": "Tomasz Molina",
+      "credit": "Tomasz Molina",
+      "license": "CC BY-SA 4.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Independence_March_2022_-_homophobic_banner.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Independence_March_2022_-_homophobic_banner.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    }
+  ]
 }

@@ -10,9 +10,14 @@ interface EventDetails {
   id: string
   trackId: string
   title: string
+  titlePl?: string
+  titleEn?: string
   description?: string
+  descriptionPl?: string
+  descriptionEn?: string
   category?: string
   sources: SourceCitation[]
+  mediaIds?: string[]
 }
 
 interface PointEventDate {

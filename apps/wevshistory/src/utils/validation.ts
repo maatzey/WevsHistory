@@ -1,6 +1,11 @@
 import type { TimelineEvent } from '../types/event'
 import type { ComparisonProject } from '../types/project'
 import type { Track } from '../types/track'
+import type { MediaAsset } from '../types/media'
+import {
+  MAX_MEDIA_BYTES,
+  SUPPORTED_MEDIA_MIME_TYPES,
+} from '../types/media'
 import { compareDateParts, parseDateValue } from './date'
 import { isTrackColor, isTrackFontFamily } from './trackAppearance'
 
@@ -72,6 +77,54 @@ export function validateTrack(track: Track): ValidationIssue[] {
   return issues
 }
 
+export function validateMediaAsset(media: MediaAsset): ValidationIssue[] {
+  const issues: ValidationIssue[] = []
+  if (!media.id.trim()) {
+    issues.push({ field: 'id', message: 'A stable media asset ID is required.' })
+  }
+  if (!SUPPORTED_MEDIA_MIME_TYPES.includes(media.mimeType)) {
+    issues.push({ field: 'mimeType', message: 'Only JPG and PNG images are supported.' })
+  }
+  if (!Number.isInteger(media.sortOrder) || media.sortOrder < 0) {
+    issues.push({ field: 'sortOrder', message: 'Media sort order must be a non-negative integer.' })
+  }
+  if (typeof media.isPrimary !== 'boolean') {
+    issues.push({ field: 'isPrimary', message: 'Media primary status must be a boolean.' })
+  }
+  if (media.sourcePageUrl) {
+    try {
+      const url = new URL(media.sourcePageUrl)
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+        issues.push({ field: 'sourcePageUrl', message: 'The source page URL must use HTTP or HTTPS.' })
+      }
+    } catch {
+      issues.push({ field: 'sourcePageUrl', message: 'The source page URL is invalid.' })
+    }
+  }
+  if (media.type === 'local') {
+    if (!(media.blob instanceof Blob)) {
+      issues.push({ field: 'blob', message: 'A local media asset requires an image Blob.' })
+    } else {
+      if (media.blob.size > MAX_MEDIA_BYTES) {
+        issues.push({ field: 'blob', message: 'A local image may not exceed 5 MB.' })
+      }
+      if (media.blob.type && media.blob.type !== media.mimeType) {
+        issues.push({ field: 'blob', message: 'The image Blob type does not match its MIME type.' })
+      }
+    }
+  } else {
+    try {
+      const url = new URL(media.url)
+      if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+        issues.push({ field: 'url', message: 'The remote image URL must use HTTP or HTTPS.' })
+      }
+    } catch {
+      issues.push({ field: 'url', message: 'The remote image URL is invalid.' })
+    }
+  }
+  return issues
+}
+
 export function validateEvent(
   event: TimelineEvent,
   validTrackIds: ReadonlySet<string>,
@@ -91,6 +144,22 @@ export function validateEvent(
       event.endDate,
       event.endDatePrecision,
     ))
+  }
+  if (event.mediaIds !== undefined) {
+    if (!Array.isArray(event.mediaIds)) {
+      issues.push({ field: 'mediaIds', message: 'Media IDs must be an array.' })
+    } else {
+      const seen = new Set<string>()
+      event.mediaIds.forEach((mediaId, index) => {
+        if (typeof mediaId !== 'string' || !mediaId.trim()) {
+          issues.push({ field: `mediaIds.${index}`, message: 'A media ID must be a non-empty string.' })
+        } else if (seen.has(mediaId)) {
+          issues.push({ field: `mediaIds.${index}`, message: 'Media IDs must not be duplicated on an event.' })
+        } else {
+          seen.add(mediaId)
+        }
+      })
+    }
   }
   for (const [index, source] of event.sources.entries()) {
     if (!source.citation.trim()) {
@@ -117,6 +186,15 @@ export function validateProject(project: ComparisonProject): ValidationIssue[] {
       issues.push({ field: `tracks.${track.id}.id`, message: 'Track IDs must be unique.' })
     }
     trackIds.add(track.id)
+  }
+  const eventIds = new Set<string>()
+  for (const track of project.tracks) {
+    for (const event of track.events) {
+      if (eventIds.has(event.id)) {
+        issues.push({ field: `events.${event.id}.id`, message: 'Event IDs must be unique.' })
+      }
+      eventIds.add(event.id)
+    }
   }
   const trackIdsForEvents = new Set(project.tracks.map((track) => track.id))
   for (const [index, track] of project.tracks.entries()) {

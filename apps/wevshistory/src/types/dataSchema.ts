@@ -2,6 +2,7 @@ import type { ComparisonProject } from './project'
 import type { DatePrecision } from './event'
 
 export const DATA_FORMAT_VERSION = 1 as const
+export const MEDIA_DATA_FORMAT_VERSION = 2 as const
 
 export const CSV_COLUMNS = [
   'projectTitle',

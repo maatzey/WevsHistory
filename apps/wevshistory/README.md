@@ -18,3 +18,9 @@ The start screen offers four reviewed showcase collections:
 - Wojny światowe
 
 Each collection is bundled as static, source-cited JSON and opens either read-only or as a separate editable local copy.
+
+## Public site and legal pages
+
+The default public route is a Polish/English product introduction. The application workspace is available at `#/app`; legal pages are available at `#/privacy`, `#/terms`, and `#/license`.
+
+These hash routes are intentionally used for GitHub Pages compatibility without server-side rewrites.

@@ -1,9 +1,34 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { TimelineEvent } from '../types/event'
 import type { Track } from '../types/track'
 import { EventForm } from './EventForm'
+
+const {
+  addMediaMock,
+  updateMediaMock,
+  getMediaByIdsMock,
+  deleteMediaByIdsMock,
+  searchCommonsMock,
+} = vi.hoisted(() => ({
+  addMediaMock: vi.fn(),
+  updateMediaMock: vi.fn(),
+  getMediaByIdsMock: vi.fn(),
+  deleteMediaByIdsMock: vi.fn(),
+  searchCommonsMock: vi.fn(),
+}))
+
+vi.mock('../services/storage', () => ({
+  addMedia: addMediaMock,
+  updateMedia: updateMediaMock,
+  getMediaByIds: getMediaByIdsMock,
+  deleteMediaByIds: deleteMediaByIdsMock,
+}))
+
+vi.mock('../services/wikimediaCommons', () => ({
+  searchWikimediaCommons: searchCommonsMock,
+}))
 
 const track: Track = {
   id: 'track-1',
@@ -13,9 +38,16 @@ const track: Track = {
 }
 
 describe('EventForm', () => {
+  beforeEach(() => {
+    addMediaMock.mockReset().mockResolvedValue(undefined)
+    updateMediaMock.mockReset().mockResolvedValue(undefined)
+    getMediaByIdsMock.mockReset().mockResolvedValue([])
+    deleteMediaByIdsMock.mockReset().mockResolvedValue(undefined)
+    searchCommonsMock.mockReset().mockResolvedValue([])
+  })
   it('saves a point event and exposes accessible labels', async () => {
     const user = userEvent.setup()
-    const onSubmit = vi.fn()
+    const onSubmit = vi.fn().mockResolvedValue(true)
     render(<EventForm tracks={[track]} onSubmit={onSubmit} />)
 
     expect(screen.getByLabelText('Linia historii')).toBeInTheDocument()
@@ -29,7 +61,7 @@ describe('EventForm', () => {
       startDate: '1260',
       startDatePrecision: 'year',
       trackId: 'track-1',
-    }))
+    }), [])
   })
 
   it('shows inline validation for required fields and missing period end date', async () => {
@@ -49,7 +81,7 @@ describe('EventForm', () => {
 
   it('updates an existing event with the same stable ID', async () => {
     const user = userEvent.setup()
-    const onSubmit = vi.fn()
+    const onSubmit = vi.fn().mockResolvedValue(true)
     const initialEvent: TimelineEvent = {
       id: 'event-stable',
       trackId: 'track-1',
@@ -74,6 +106,124 @@ describe('EventForm', () => {
     expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({
       id: 'event-stable',
       title: 'New title',
+    }), [])
+  })
+
+  it('adds a remote photograph and includes its ID on the event', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn().mockResolvedValue(true)
+    render(<EventForm tracks={[track]} onSubmit={onSubmit} />)
+
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Archive event')
+    await user.type(screen.getByLabelText('Data początku'), '1900')
+    await user.type(screen.getByLabelText('Adres obrazu'), 'https://example.test/photo.png')
+    await user.type(screen.getByLabelText('Opis zdjęcia'), 'Archive caption')
+    await user.type(screen.getByLabelText('Autor'), 'Example Archive')
+    await user.click(screen.getByRole('button', { name: 'Dodaj zdjęcie' }))
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+
+    expect(addMediaMock).toHaveBeenCalledWith(expect.objectContaining({
+      type: 'remote',
+      url: 'https://example.test/photo.png',
+      caption: 'Archive caption',
+      author: 'Example Archive',
+      isPrimary: true,
     }))
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: 'Archive event',
+        mediaIds: [expect.any(String)],
+      }),
+      [],
+    )
+  })
+
+  it('searches Wikimedia Commons and attaches a remote photograph', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn().mockResolvedValue(true)
+    searchCommonsMock.mockResolvedValue([{
+      pageId: 123,
+      title: 'File:Historical photograph.jpg',
+      filePageUrl: 'https://commons.wikimedia.org/wiki/File:Historical_photograph.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/thumb/historical.jpg/320px-historical.jpg',
+      imageUrl: 'https://upload.wikimedia.org/historical.jpg',
+      caption: 'Historical photograph',
+      author: 'Example photographer',
+      credit: 'Archive',
+      license: 'CC BY-SA 4.0',
+    }])
+
+    render(<EventForm tracks={[track]} onSubmit={onSubmit} />)
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Archive event')
+    await user.type(screen.getByLabelText('Data początku'), '1900')
+    await user.clear(screen.getByLabelText('Słowa kluczowe'))
+    await user.type(screen.getByLabelText('Słowa kluczowe'), 'historical photograph')
+    await user.click(screen.getByRole('button', { name: 'Szukaj zdjęć' }))
+
+    expect(await screen.findByText('Historical photograph')).toBeInTheDocument()
+    expect(searchCommonsMock).toHaveBeenCalledWith('historical photograph')
+    await user.click(screen.getByRole('button', { name: 'Dodaj do zdarzenia' }))
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+
+    expect(addMediaMock).toHaveBeenCalledWith(expect.objectContaining({
+      type: 'remote',
+      url: 'https://upload.wikimedia.org/thumb/historical.jpg/320px-historical.jpg',
+      caption: 'Historical photograph',
+      author: 'Example photographer',
+      credit: 'Archive',
+      license: 'CC BY-SA 4.0',
+      sourcePageUrl: 'https://commons.wikimedia.org/wiki/File:Historical_photograph.jpg',
+    }))
+  })
+
+  it('reorders and deletes photographs from the event editor', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn().mockResolvedValue(true)
+    const initialEvent: TimelineEvent = {
+      id: 'event-media',
+      trackId: 'track-1',
+      title: 'Media event',
+      sources: [],
+      startDate: '1900',
+      startDatePrecision: 'year',
+      mediaIds: ['photo-a', 'photo-b'],
+    }
+    getMediaByIdsMock.mockResolvedValue([
+      {
+        id: 'photo-a',
+        type: 'remote',
+        url: 'https://example.test/a.jpg',
+        mimeType: 'image/jpeg',
+        sortOrder: 0,
+        isPrimary: true,
+      },
+      {
+        id: 'photo-b',
+        type: 'remote',
+        url: 'https://example.test/b.jpg',
+        mimeType: 'image/jpeg',
+        sortOrder: 1,
+        isPrimary: false,
+      },
+    ])
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+
+    render(
+      <EventForm
+        tracks={[track]}
+        initialEvent={initialEvent}
+        onSubmit={onSubmit}
+      />,
+    )
+
+    await screen.findByDisplayValue('https://example.test/a.jpg')
+    await user.click(screen.getAllByRole('button', { name: 'Przenieś później' })[0])
+    await user.click(screen.getAllByRole('button', { name: 'Usuń zdjęcie' })[1])
+    await user.click(screen.getByRole('button', { name: 'Zaktualizuj' }))
+
+    expect(onSubmit).toHaveBeenCalledWith(
+      expect.objectContaining({ mediaIds: ['photo-b'] }),
+      ['photo-a'],
+    )
   })
 })

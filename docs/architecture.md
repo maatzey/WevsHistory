@@ -1,6 +1,6 @@
 # WevsHistory - System Architecture
 
-> **Status: Implementation in progress.** The React + TypeScript + Vite application includes project, track, event, CSV/JSON, showcase, timeline, export, Polish/English UI, and browser-local storage features. Deployable static files are served by GitHub Pages; no account or project server is part of the architecture.
+> **Status: V2 media and comparison features implemented.** The React + TypeScript + Vite application includes project, track, event, CSV/JSON/.wvh, showcase, photograph management, Wikimedia Commons search, Coincidence Window, timeline export, Polish/English UI, and browser-local storage features. Deployable static files are served by GitHub Pages; no account or project server is part of the architecture.
 
 ## 1. Purpose and guiding principles
 
@@ -45,6 +45,8 @@ flowchart LR
 The browser is where the application runs and where user-created projects are processed. The host supplies the application files and reviewed example collections; it is not intended to receive or store users' projects. GEDCOM is a Phase 2 input, not a Phase 1 dependency.
 
 The page header shows the `We vs History` wordmark. The full emblem is displayed on the desktop home screen beside the main heading and hidden on narrow screens. The browser favicon and Apple touch icon use the simplified circular profile-versus-Spartan asset with a transparent area outside the circle. Both files are copied to Vite's `public` directory so the production host serves them under `/WevsHistory/`.
+
+The default public route is a bilingual product introduction. The existing application is available at `#/app`, and privacy, terms and licensing information are available at `#/privacy`, `#/terms` and `#/license`. Hash routes avoid server rewrite requirements on static GitHub Pages deployments and remain valid after refresh.
 
 ### What the diagram means
 
@@ -189,6 +191,10 @@ The app must handle a browser that blocks storage, a full storage quota, or a fa
 
 Importing a CSV or JSON project is a staged process: choose a local file, parse it in the browser, validate its tracks and events, show a preview and errors, then apply it only after the user confirms.
 
+CSV remains the project-data compatibility format and deliberately does not serialize local photograph binaries. JSON format 1 remains accepted unchanged. JSON format 2 is an additive media-aware format that carries `mediaIds`, media metadata and remote image URLs. Local `Blob` binaries are never embedded as Base64 in JSON.
+
+Full project backups use the `.wvh` archive format. A `.wvh` file is a ZIP-compatible archive containing `project.json` and a `media/` directory for JPG/PNG binaries. Remote media remains represented by URLs and attribution metadata. The importer validates archive size, entry paths, MIME types, 5 MB local-image limits, duplicate IDs, missing files and event-to-media references before previewing the project.
+
 The import format is defined by the application's export output: use a downloaded JSON or CSV file as the template. `trackSubjectType` is not an import field and extra legacy columns are ignored; the canonical import fields remain project metadata, track appearance and sort settings, events, precisions, and sources.
 
 ```mermaid
@@ -235,7 +241,23 @@ Backward compatibility rules:
 - imports are previewed and applied only after user confirmation; failed or cancelled imports leave existing projects unchanged;
 - exported files remain self-describing and include the format version even if all optional fields are blank.
 
-### 5.5 GEDCOM import
+### 5.5 Media assets
+
+An event may reference multiple `MediaAsset` objects through optional `mediaIds`. Local assets keep their JPG/PNG `Blob` in the dedicated IndexedDB `media` object store; remote assets keep only URL and attribution metadata. Repository operations support create, read, update and orphan-safe deletion. Event updates and deletions remove only media references that no remaining event uses.
+
+The timeline shows a small photograph indicator, normally a thumbnail for the primary image, a `+N` marker for additional photographs, or only an icon in icon mode/highly zoomed-out views. The active photo mode is stored only in the browser. Missing images and unavailable remote URLs use a graceful fallback.
+
+Wikimedia Commons search uses the official Commons API directly from the browser. It sends only user-entered search keywords, never project or event data. Search results provide thumbnails and attribution fields; attaching a result creates a remote media asset that preserves its image URL, Commons file page, author/credit and license. Search is optional and the app remains usable offline or if Commons is unavailable.
+
+Ready-made showcase collections contain optional localized track/project fields and reviewed remote media metadata. English and Polish names are selected according to the current UI language. Commons assets are not downloaded into IndexedDB unless a user explicitly exports or imports a local copy; the showcase keeps remote references.
+
+### 5.6 Coincidence Window
+
+The Coincidence Window is computed at render time from existing `TimelineEvent` records. The pure `findCoincidentEvents(events, anchor, options)` utility supports exact date overlap, intersecting periods and configurable 1/5/10-year temporal proximity. It preserves the existing year/month/day precision model and returns the match type, temporal distance and track ID.
+
+The UI opens on event selection and remains anchored to the selected date. It groups results by track, can scope results to all or currently visible tracks, and supports selecting a result to move the timeline viewport and open event details.
+
+### 5.7 GEDCOM import
 
 **Phase 2 only:** GEDCOM import reads a `.ged` file selected from the user's device and adds selected family-history events as a track that can be compared with other tracks. Parsing and conversion should happen in the browser. GEDCOM is not a Phase 1 dependency or release requirement.
 
@@ -280,6 +302,8 @@ The parser should extract the fields identified in the PRD, including names and 
 ### 5.6 Showcase collections and historical data
 
 Phase 1 is a comparison engine, not a complete built-in history encyclopedia. Ship carefully scoped, source-cited example collections as static JSON so users can try the comparison immediately. The initial catalog includes discoveries, music and art, modern Polish history, and world wars. Users should also be able to create their own tracks and import other histories using CSV/JSON. Do not promise ready-made datasets for every country, company, city, religion, war, or current event.
+
+Ready-made showcases now include Polish and English project and track names. The language switch updates these names and the existing UI strings. English and Polish showcase metadata is bundled in the static JSON, so no external translation request is made. Each showcase can include reviewed remote Wikimedia Commons media references; a remote asset is stored as URL and attribution metadata rather than as a downloaded binary.
 
 #### Start screen and example comparisons
 
@@ -431,7 +455,7 @@ These are illustrative model charges only, based on the linked pricing pages che
 
 **Do not call a paid AI API directly from the browser:** that would expose the API key. A production integration needs a protected server-side function or a provider-supported secure flow, adds operational work, and sends at least the submitted prompt to an external provider. That conflicts with the MVP's local-only privacy promise if prompts contain users' personal events. Keep personalized AI narratives out of the MVP unless privacy, consent, retention, and pricing are explicitly redesigned. For example, OpenAI states that API business data is not used for model training by default, but an API request is still processed by an external service; see its [API data usage policy](https://openai.com/policies/api-data-usage-policies/).
 
-### 5.7 Visualization export
+### 5.8 Visualization export
 
 The shared-scale, multi-track SVG comparison is the source for visual exports:
 

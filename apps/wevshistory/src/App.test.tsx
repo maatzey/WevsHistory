@@ -1,12 +1,16 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 import { serializeProjectJson } from './services/importExport'
 import type { ComparisonProject } from './types/project'
 import { I18nProvider } from './i18n'
 
 describe('application shell', () => {
+  beforeEach(() => {
+    window.location.hash = '/app'
+    localStorage.setItem('wevshistory-language', 'pl')
+  })
   it('switches the interface between Polish and English', async () => {
     const user = userEvent.setup()
     render(
@@ -53,7 +57,7 @@ describe('application shell', () => {
     await user.click(screen.getByRole('button', { name: 'Pokaż narzędzia projektu' }))
     expect(screen.getByRole('button', { name: 'Eksportuj CSV' })).toBeInTheDocument()
     expect(screen.getByLabelText('Importuj JSON lub CSV')).toBeInTheDocument()
-    expect(screen.getByText(/najlepszy sposób: najpierw pobierz eksport/i)).toBeInTheDocument()
+    expect(screen.getByText(/Import działa w formacie eksportowanego pliku JSON, CSV lub pełnej kopii .wvh/i)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'PNG · 72 DPI' })).toBeInTheDocument()
   })
 
@@ -62,7 +66,7 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getAllByRole('button', { name: 'Otwórz' })[0])
 
-    expect(screen.getByLabelText('Kolor dla Physics and Cosmos')).toBeDisabled()
+    expect(screen.getByLabelText('Kolor dla Fizyka i kosmos')).toBeDisabled()
 
     const importedProject: ComparisonProject = {
       id: 'imported-project',
@@ -212,7 +216,9 @@ describe('application shell', () => {
     await user.type(screen.getByLabelText('Data początku'), '1260')
     await user.click(screen.getByRole('button', { name: 'Dodaj' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Founding dodano do porównania.')
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent('Founding dodano do porównania.')
+    })
   })
 
   it('edits and deletes an existing event', async () => {
@@ -237,10 +243,14 @@ describe('application shell', () => {
     await user.type(eventTitle, 'Charter granted')
     await user.click(screen.getByRole('button', { name: 'Zaktualizuj' }))
 
-    expect(screen.getByRole('status')).toHaveTextContent('Charter granted zaktualizowano w porównaniu.')
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent('Charter granted zaktualizowano w porównaniu.')
+    })
 
     await user.click(screen.getByRole('button', { name: 'Usuń' }))
-    expect(screen.getByRole('status')).toHaveTextContent('usunięto z porównania.')
+    await waitFor(() => {
+      expect(screen.getByRole('status')).toHaveTextContent('usunięto z porównania.')
+    })
   })
 
   it('keeps each track event list collapsed by default', async () => {

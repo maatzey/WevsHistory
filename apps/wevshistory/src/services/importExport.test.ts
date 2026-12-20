@@ -38,6 +38,62 @@ const project: ComparisonProject = {
 }
 
 describe('import/export serialization', () => {
+  it('exports and imports media metadata in dataFormat 2 while keeping CSV unchanged', () => {
+    const mediaProject: ComparisonProject = {
+      ...project,
+      tracks: [{
+        ...project.tracks[0],
+        events: [{
+          ...project.tracks[0].events[0],
+          mediaIds: ['remote-1', 'local-1'],
+        }],
+      }],
+    }
+    const remote = {
+      id: 'remote-1',
+      type: 'remote' as const,
+      url: 'https://example.test/photo.jpg',
+      mimeType: 'image/jpeg' as const,
+      caption: 'A photograph',
+      sortOrder: 0,
+      isPrimary: true,
+    }
+    const local = {
+      id: 'local-1',
+      type: 'local' as const,
+      filename: 'photo.png',
+      mimeType: 'image/png' as const,
+      blob: new Blob(['png'], { type: 'image/png' }),
+      sortOrder: 1,
+      isPrimary: false,
+    }
+
+    const json = serializeProjectJson(mediaProject, [remote, local])
+    expect(JSON.parse(json).dataFormat).toBe(2)
+    expect(JSON.parse(json).media).toHaveLength(2)
+    expect(json).not.toContain('Base64')
+    expect(parseProjectJson(json).issues).toEqual([])
+
+    const csv = serializeProjectCsv(mediaProject)
+    expect(csv).not.toContain('remote-1')
+    expect(csv).not.toContain('mediaIds')
+  })
+
+  it('imports JSON v1 events with optional mediaIds and leaves CSV v1 compatible', () => {
+    const withMediaIds = JSON.parse(serializeProjectJson(project))
+    withMediaIds.project.tracks[0].events[0].mediaIds = ['media-1', 'media-2', 'media-1']
+
+    const jsonResult = parseProjectJson(JSON.stringify(withMediaIds))
+
+    expect(jsonResult.issues).toEqual([])
+    expect(jsonResult.project?.tracks[0].events[0].mediaIds)
+      .toEqual(['media-1', 'media-2'])
+
+    const csvResult = parseProjectCsv(serializeProjectCsv(project))
+    expect(csvResult.issues).toEqual([])
+    expect(csvResult.project?.tracks[0].events[0].mediaIds).toBeUndefined()
+  })
+
   it('exports a versioned JSON document', () => {
     const parsed = JSON.parse(serializeProjectJson(project))
     expect(parsed.dataFormat).toBe(1)

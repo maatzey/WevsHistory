@@ -3,7 +3,8 @@ import type { ComparisonProject } from '../types/project'
 import type { TimelineEvent, DatePrecision } from '../types/event'
 import type { Track } from '../types/track'
 import type { CsvProjectRow } from '../types/dataSchema'
-import { CSV_COLUMNS, DATA_FORMAT_VERSION } from '../types/dataSchema'
+import { CSV_COLUMNS, DATA_FORMAT_VERSION, MEDIA_DATA_FORMAT_VERSION } from '../types/dataSchema'
+import type { MediaAsset, RemoteMediaAsset } from '../types/media'
 import { validateProject } from '../utils/validation'
 import { normalizeDateValue } from '../utils/date'
 import {
@@ -20,7 +21,10 @@ export interface ImportIssue {
   message: string
 }
 
-export function serializeProjectJson(project: ComparisonProject): string {
+export function serializeProjectJson(
+  project: ComparisonProject,
+  mediaAssets: readonly MediaAsset[] = [],
+): string {
   const projectWithTrackAppearance = {
     ...project,
     tracks: project.tracks.map((track, index) => ({
@@ -31,9 +35,36 @@ export function serializeProjectJson(project: ComparisonProject): string {
       italic: getTrackFontStyle(index, track.italic) === 'italic',
     })),
   }
+  if (mediaAssets.length === 0 && !project.tracks.some((track) =>
+    track.events.some((event) => event.mediaIds?.length),
+  )) {
+    return JSON.stringify({
+      dataFormat: DATA_FORMAT_VERSION,
+      project: projectWithTrackAppearance,
+    }, null, 2)
+  }
+
+  const media = mediaAssets.map((asset) => {
+    const metadata = {
+      id: asset.id,
+      type: asset.type,
+      filename: asset.filename,
+      mimeType: asset.mimeType,
+      caption: asset.caption,
+      credit: asset.credit,
+      author: asset.author,
+      license: asset.license,
+      sourcePageUrl: asset.sourcePageUrl,
+      sortOrder: asset.sortOrder,
+      isPrimary: asset.isPrimary,
+      ...(asset.type === 'remote' ? { url: (asset as RemoteMediaAsset).url } : {}),
+    }
+    return metadata
+  })
   return JSON.stringify({
-    dataFormat: DATA_FORMAT_VERSION,
+    dataFormat: MEDIA_DATA_FORMAT_VERSION,
     project: projectWithTrackAppearance,
+    media,
   }, null, 2)
 }
 
@@ -96,6 +127,19 @@ export function createJsonBlob(project: ComparisonProject) {
   })
 }
 
+export function createMediaJsonBlob(
+  project: ComparisonProject,
+  mediaAssets: readonly MediaAsset[],
+) {
+  const exportedProject = {
+    ...project,
+    updatedAt: new Date().toISOString(),
+  }
+  return new Blob([serializeProjectJson(exportedProject, mediaAssets)], {
+    type: 'application/json;charset=utf-8',
+  })
+}
+
 export function createCsvBlob(project: ComparisonProject) {
   const exportedProject = {
     ...project,
@@ -147,7 +191,8 @@ export function parseProjectJson(text: string): {
   } catch {
     return { issues: [{ field: 'file', message: 'The JSON file contains invalid JSON.' }] }
   }
-  if (!isRecord(parsed) || parsed.dataFormat !== DATA_FORMAT_VERSION) {
+  if (!isRecord(parsed) ||
+    (parsed.dataFormat !== DATA_FORMAT_VERSION && parsed.dataFormat !== MEDIA_DATA_FORMAT_VERSION)) {
     return { issues: [{ field: 'dataFormat', message: 'Unsupported or missing JSON data format version.' }] }
   }
   if (!isRecord(parsed.project)) {
@@ -221,6 +266,28 @@ export function parseProjectJson(text: string): {
             license: requiredString(source, 'license') ?? undefined,
           })).filter((source) => source.citation)
         : []
+      const mediaIdsValue = eventValue.mediaIds
+      if (mediaIdsValue !== undefined && !Array.isArray(mediaIdsValue)) {
+        return {
+          issues: [{
+            field: `tracks.${trackIndex}.events.${eventIndex}.mediaIds`,
+            message: 'Media IDs must be an array.',
+          }],
+        }
+      }
+      if (Array.isArray(mediaIdsValue) && mediaIdsValue.some((value) =>
+        typeof value !== 'string' || !value.trim(),
+      )) {
+        return {
+          issues: [{
+            field: `tracks.${trackIndex}.events.${eventIndex}.mediaIds`,
+            message: 'Media IDs must be non-empty strings.',
+          }],
+        }
+      }
+      const mediaIds = Array.isArray(mediaIdsValue)
+        ? [...new Set(mediaIdsValue as string[])]
+        : undefined
 
       const base = {
         id: eventId,
@@ -229,6 +296,7 @@ export function parseProjectJson(text: string): {
         description: requiredString(eventValue, 'description') ?? undefined,
         category: requiredString(eventValue, 'category') ?? undefined,
         sources,
+        mediaIds,
         startDate: normalizeDateValue(startDate, normalizeDatePrecision(startPrecision)),
         startDatePrecision: normalizeDatePrecision(startPrecision),
       }
@@ -263,10 +331,56 @@ export function parseProjectJson(text: string): {
     updatedAt,
     tracks,
   }
-  const issues = validateProject(project).map((issue) => ({
+  const issues: ImportIssue[] = validateProject(project).map((issue) => ({
     field: issue.field,
     message: issue.message,
   }))
+  if (parsed.dataFormat === MEDIA_DATA_FORMAT_VERSION) {
+    if (parsed.media !== undefined && !Array.isArray(parsed.media)) {
+      issues.push({ field: 'media', message: 'The media metadata must be an array.' })
+    } else if (Array.isArray(parsed.media)) {
+      const mediaIds = new Set<string>()
+      for (const [index, mediaValue] of parsed.media.entries()) {
+        if (!isRecord(mediaValue)) {
+          issues.push({ field: `media.${index}`, message: 'A media entry is invalid.' })
+          continue
+        }
+        const mediaId = requiredString(mediaValue, 'id')
+        const mediaType = mediaValue.type
+        const mimeType = mediaValue.mimeType
+        if (!mediaId) {
+          issues.push({ field: `media.${index}.id`, message: 'A media ID is required.' })
+        } else if (mediaIds.has(mediaId)) {
+          issues.push({ field: `media.${index}.id`, message: 'Media IDs must be unique.' })
+        } else {
+          mediaIds.add(mediaId)
+        }
+        if (mediaType !== 'local' && mediaType !== 'remote') {
+          issues.push({ field: `media.${index}.type`, message: 'Media type must be local or remote.' })
+        }
+        if (mimeType !== 'image/jpeg' && mimeType !== 'image/png') {
+          issues.push({ field: `media.${index}.mimeType`, message: 'Only JPG and PNG media are supported.' })
+        }
+        if (mediaType === 'remote') {
+          const url = requiredString(mediaValue, 'url')
+          if (!url || !/^https?:\/\//i.test(url)) {
+            issues.push({ field: `media.${index}.url`, message: 'A remote media URL must use HTTP or HTTPS.' })
+          }
+        }
+      }
+      const referencedIds = new Set(project.tracks.flatMap((track) =>
+        track.events.flatMap((event) => event.mediaIds ?? []),
+      ))
+      for (const mediaId of referencedIds) {
+        if (!mediaIds.has(mediaId)) {
+          issues.push({
+            field: `mediaIds.${mediaId}`,
+            message: 'An event references missing media metadata.',
+          })
+        }
+      }
+    }
+  }
   return issues.length ? { issues } : { project, issues: [] }
 }
 

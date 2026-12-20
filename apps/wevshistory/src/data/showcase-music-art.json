@@ -30,7 +30,9 @@
             ],
             "startDate": "-438",
             "startDatePrecision": "year",
-            "description": "Dedication of the temple of Athena on the Acropolis in Athens (completed c. 432 BCE)"
+            "description": "Dedication of the temple of Athena on the Acropolis in Athens (completed c. 432 BCE)",
+            "titlePl": "Partenon",
+            "titleEn": "Parthenon"
           },
           {
             "id": "hagia-sophia",
@@ -62,7 +64,9 @@
             ],
             "startDate": "1498",
             "startDatePrecision": "year",
-            "description": "Leonardo da Vinci paints the mural in Milan (c. 1495–1498)"
+            "description": "Leonardo da Vinci paints the mural in Milan (c. 1495–1498)",
+            "titlePl": "Ostatnia Wieczerza",
+            "titleEn": "The Last Supper"
           },
           {
             "id": "pieta",
@@ -94,7 +98,12 @@
             ],
             "startDate": "1503",
             "startDatePrecision": "year",
-            "description": "Leonardo da Vinci begins work on the portrait"
+            "description": "Leonardo da Vinci begins work on the portrait",
+            "mediaIds": [
+              "commons-ART"
+            ],
+            "titlePl": "Mona Lisa",
+            "titleEn": "Mona Lisa"
           },
           {
             "id": "david",
@@ -896,8 +905,38 @@
             "startDatePrecision": "day",
             "description": "Opening of Frank Gehry’s building"
           }
-        ]
+        ],
+        "titlePl": "Sztuka świata",
+        "titleEn": "World Art"
       }
-    ]
-  }
+    ],
+    "titlePl": "Muzyka i sztuka — największe dzieła ludzkości",
+    "titleEn": "Music and Art — Humanity’s Greatest Works"
+  },
+  "topicPl": "Muzyka i sztuka",
+  "topicEn": "Music and art",
+  "periodPl": "ok. 1700 p.n.e.–dziś",
+  "periodEn": "c. 1700 BCE–present",
+  "scopePl": "Przegląd sztuk wizualnych, muzyki klasycznej, opery i teatru.",
+  "scopeEn": "A broad starting line across visual art, classical music, opera and stage works.",
+  "projectTitlePl": "Muzyka i sztuka — największe dzieła ludzkości",
+  "projectTitleEn": "Music and Art — Humanity’s Greatest Works",
+  "media": [
+    {
+      "id": "commons-ART",
+      "type": "remote",
+      "filename": "Mona_Lisa,_by_L._da_Vinci,_from_C2RMF_retouched.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Mona Lisa — Leonardo da Vinci",
+      "captionPl": "Mona Lisa — Leonardo da Vinci",
+      "captionEn": "Mona Lisa — Leonardo da Vinci",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Mona_Lisa%2C_by_L._da_Vinci%2C_from_C2RMF_retouched.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mona_Lisa%2C_by_L._da_Vinci%2C_from_C2RMF_retouched.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    }
+  ]
 }

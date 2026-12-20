@@ -1,11 +1,128 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../i18n'
 import type { Track } from '../types/track'
 import { Timeline } from './Timeline'
 
+const { getMediaByIdsMock } = vi.hoisted(() => ({
+  getMediaByIdsMock: vi.fn(),
+}))
+
+vi.mock('../services/storage', () => ({
+  getMediaByIds: getMediaByIdsMock,
+}))
+
 describe('Timeline', () => {
+  beforeEach(() => {
+    getMediaByIdsMock.mockReset()
+    getMediaByIdsMock.mockResolvedValue([])
+  })
+
+  it('opens the coincidence panel for a selected event and groups results by track', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [
+      {
+        id: 'track-a',
+        title: 'Track A',
+        sortOrder: 0,
+        events: [{
+          id: 'anchor',
+          trackId: 'track-a',
+          title: 'Selected event',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        }],
+      },
+      {
+        id: 'track-b',
+        title: 'Track B',
+        sortOrder: 1,
+        events: [{
+          id: 'match',
+          trackId: 'track-b',
+          title: 'Matching event',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+          mediaIds: ['photo-a', 'photo-b'],
+        }],
+      },
+    ]
+    getMediaByIdsMock.mockResolvedValue([
+      {
+        id: 'photo-a',
+        type: 'remote',
+        url: 'https://example.test/photo-a.jpg',
+        mimeType: 'image/jpeg',
+        sortOrder: 0,
+        isPrimary: true,
+      },
+      {
+        id: 'photo-b',
+        type: 'remote',
+        url: 'https://example.test/photo-b.jpg',
+        mimeType: 'image/jpeg',
+        sortOrder: 1,
+        isPrimary: false,
+      },
+    ])
+    const { container } = render(<Timeline tracks={tracks} />)
+
+    await user.click(screen.getByRole('button', { name: /Selected event, approximate point event/ }))
+
+    expect(screen.getByRole('heading', { name: 'Zdarzenia w tym czasie' })).toBeInTheDocument()
+    expect(screen.getAllByText('Track B').length).toBeGreaterThan(0)
+    expect(container.querySelector('.coincidence-result.match-exact')).toBeInTheDocument()
+  })
+
+  it('filters coincidence results and selects a result on the timeline', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [
+      {
+        id: 'visible-a',
+        title: 'Visible track',
+        sortOrder: 0,
+        events: [{
+          id: 'anchor',
+          trackId: 'visible-a',
+          title: 'Anchor',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        }],
+      },
+      {
+        id: 'hidden-b',
+        title: 'Hidden track',
+        sortOrder: 1,
+        events: [{
+          id: 'hidden-match',
+          trackId: 'hidden-b',
+          title: 'Hidden match',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        }],
+      },
+    ]
+    render(
+      <Timeline
+        tracks={tracks}
+        hiddenTrackIds={new Set(['hidden-b'])}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: /Anchor, approximate point event/ }))
+    await user.click(screen.getByRole('radio', { name: 'Widoczne linie' }))
+    expect(screen.queryByText('Hidden track')).not.toBeInTheDocument()
+    expect(screen.getByText('Brak innych zdarzeń w tym zakresie. Spróbuj większego okna bliskości lub zmień zakres linii.')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('radio', { name: 'Wszystkie linie' }))
+    await user.click(screen.getByRole('button', { name: /Hidden match/ }))
+    expect(screen.getByRole('status')).toHaveTextContent('Hidden match')
+  })
   it('hides a track from the timeline when its track ID is excluded', () => {
     const tracks: Track[] = [
       {
@@ -163,7 +280,6 @@ describe('Timeline', () => {
     const lastPoint = () => container.querySelectorAll('.svg-point')[1]
     const initialX = lastPoint().getAttribute('cx')
 
-    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
     await user.click(screen.getByRole('button', { name: 'Powiększ' }))
     await user.click(screen.getByRole('button', { name: 'Powiększ' }))
     expect(lastPoint().getAttribute('cx')).not.toBe(initialX)
@@ -528,6 +644,98 @@ describe('Timeline', () => {
     ).toBe(true)
   })
 
+  it('shows no photograph indicator for events without photographs', () => {
+    const tracks: Track[] = [{
+      id: 'track-no-photo',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'event-no-photo',
+        trackId: 'track-no-photo',
+        title: 'No photo',
+        sources: [],
+        startDate: '1900',
+        startDatePrecision: 'year',
+      }],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+    expect(container.querySelector('.svg-photo-icon')).not.toBeInTheDocument()
+    expect(container.querySelector('.svg-photo-thumbnail')).not.toBeInTheDocument()
+  })
+
+  it('shows icons at zoomed-out levels and thumbnails after zooming in', async () => {
+    const user = userEvent.setup()
+    getMediaByIdsMock.mockResolvedValue([
+      {
+        id: 'photo-one',
+        type: 'remote',
+        url: 'https://example.test/photo.jpg',
+        mimeType: 'image/jpeg',
+        sortOrder: 0,
+        isPrimary: true,
+      },
+      {
+        id: 'photo-two',
+        type: 'remote',
+        url: 'https://example.test/photo-two.jpg',
+        mimeType: 'image/jpeg',
+        sortOrder: 1,
+        isPrimary: false,
+      },
+    ])
+    const tracks: Track[] = [{
+      id: 'track-photo',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'event-photo',
+        trackId: 'track-photo',
+        title: 'With photos',
+        sources: [],
+        startDate: '1900',
+        startDatePrecision: 'year',
+        mediaIds: ['photo-one', 'photo-two'],
+      }],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+
+    expect(container.querySelector('.svg-photo-icon')).toHaveAttribute('data-photo-count', '2')
+    expect(container.querySelector('.svg-photo-thumbnail')).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    expect(container.querySelector('.svg-photo-icon')).not.toBeInTheDocument()
+  })
+
+  it('supports hiding photographs and selecting icon-only mode', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'track-photo-setting',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'event-photo-setting',
+        trackId: 'track-photo-setting',
+        title: 'Setting event',
+        sources: [],
+        startDate: '1900',
+        startDatePrecision: 'year',
+        mediaIds: ['photo-setting'],
+      }],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+
+    await user.selectOptions(screen.getByLabelText('Zdjęcia'), 'hide')
+    expect(container.querySelector('.svg-photo-icon')).not.toBeInTheDocument()
+
+    await user.selectOptions(screen.getByLabelText('Zdjęcia'), 'icon')
+    expect(container.querySelector('.svg-photo-icon')).toHaveAttribute('data-photo-count', '1')
+  })
+
   it('renders major and minor date grid lines and symmetric controls', () => {
     const tracks: Track[] = [{
       id: 'track-grid',
@@ -572,6 +780,7 @@ describe('Timeline', () => {
       'Resetuj widok',
       'Powiększ',
       '>',
+      'Otwórz okno zbieżności',
     ])
     expect(container.querySelectorAll('.svg-axis-start')).toHaveLength(0)
     expect(container.querySelectorAll('.svg-axis-end')).toHaveLength(0)

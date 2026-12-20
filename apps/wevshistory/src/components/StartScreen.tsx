@@ -68,33 +68,45 @@ export function StartScreen({
       </div>
       <p className="showcase-section-label">{t('pickTimetrack')}</p>
       <div className="showcase-grid">
-        {showcases.map((showcase, index) => (
+        {showcases.map((showcase, index) => {
+          const localizedShowcase = showcase as typeof showcase & {
+            topicPl?: string
+            topicEn?: string
+            periodPl?: string
+            periodEn?: string
+          }
+          return (
           <article
             className="showcase-card"
-            key={showcase.project.id}
+            key={localizedShowcase.project.id}
           >
             <div>
               <p className="showcase-index">{String(index + 1).padStart(2, '0')}</p>
-              <h2>{showcaseLabels[showcase.project.id]?.topic ?? showcase.topic}</h2>
+              <h2>{language === 'pl'
+                ? localizedShowcase.topicPl ?? showcaseLabels[localizedShowcase.project.id]?.topic ?? localizedShowcase.topic
+                : localizedShowcase.topicEn ?? showcaseLabels[localizedShowcase.project.id]?.topic ?? localizedShowcase.topic}</h2>
             </div>
             <dl>
-              <div><dt>{t('period')}</dt><dd>{showcaseLabels[showcase.project.id]?.period ?? showcase.period}</dd></div>
-              <div><dt>{t('lines')}</dt><dd>{t('readyTracks', { count: showcase.project.tracks.length })}</dd></div>
+              <div><dt>{t('period')}</dt><dd>{language === 'pl'
+                ? localizedShowcase.periodPl ?? showcaseLabels[localizedShowcase.project.id]?.period ?? localizedShowcase.period
+                : localizedShowcase.periodEn ?? showcaseLabels[localizedShowcase.project.id]?.period ?? localizedShowcase.period}</dd></div>
+              <div><dt>{t('lines')}</dt><dd>{t('readyTracks', { count: localizedShowcase.project.tracks.length })}</dd></div>
             </dl>
             <div className="start-actions">
               <button
                 type="button"
                 className="read-only-action"
-                onClick={() => index === 0 ? onOpenExample() : onOpenExample(showcase.project.id)}
+                onClick={() => index === 0 ? onOpenExample() : onOpenExample(localizedShowcase.project.id)}
               >
                 {t('openReadOnly')}
               </button>
-              <button type="button" className="copy-action" onClick={() => onCopyExample(showcase.project.id)}>
+              <button type="button" className="copy-action" onClick={() => onCopyExample(localizedShowcase.project.id)}>
                 {t('makeEditableCopy')}
               </button>
             </div>
           </article>
-        ))}
+          )
+        })}
       </div>
     </section>
   )

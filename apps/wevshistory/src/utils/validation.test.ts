@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import type { ComparisonProject } from '../types/project'
 import type { Track } from '../types/track'
-import { validateDate, validateDateRange, validateProject, validateTrack } from './validation'
+import {
+  validateDate,
+  validateDateRange,
+  validateEvent,
+  validateMediaAsset,
+  validateProject,
+  validateTrack,
+} from './validation'
 
 describe('validation', () => {
   it('accepts date values with visible precision suffixes and leading-zero years', () => {
@@ -93,6 +100,58 @@ describe('validation', () => {
     )
     expect(validateTrack(track)).toContainEqual(
       expect.objectContaining({ field: 'fontFamily' }),
+    )
+  })
+
+  it('accepts JPG and PNG local media and rejects oversized or unsupported files', () => {
+    const local = {
+      id: 'media-1',
+      type: 'local' as const,
+      blob: new Blob(['image'], { type: 'image/png' }),
+      mimeType: 'image/png' as const,
+      sortOrder: 0,
+      isPrimary: true,
+    }
+    expect(validateMediaAsset(local)).toEqual([])
+
+    const oversized = {
+      ...local,
+      blob: {
+        size: 5 * 1024 * 1024 + 1,
+        type: 'image/png',
+      } as Blob,
+    }
+    expect(validateMediaAsset(oversized)).toContainEqual(
+      expect.objectContaining({ field: 'blob' }),
+    )
+
+    expect(validateMediaAsset({
+      ...local,
+      mimeType: 'image/gif' as 'image/png',
+    })).toContainEqual(expect.objectContaining({ field: 'mimeType' }))
+  })
+
+  it('validates remote media URLs and event media references', () => {
+    expect(validateMediaAsset({
+      id: 'media-remote',
+      type: 'remote',
+      url: 'javascript:alert(1)',
+      mimeType: 'image/jpeg',
+      sortOrder: 0,
+      isPrimary: false,
+    })).toContainEqual(expect.objectContaining({ field: 'url' }))
+
+    const event = {
+      id: 'event-1',
+      trackId: 'track-1',
+      title: 'Event',
+      sources: [],
+      startDate: '1900',
+      startDatePrecision: 'year' as const,
+      mediaIds: ['media-1', 'media-1'],
+    }
+    expect(validateEvent(event, new Set(['track-1']))).toContainEqual(
+      expect.objectContaining({ field: 'mediaIds.1' }),
     )
   })
 })

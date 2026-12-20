@@ -11,12 +11,23 @@ import worldWarsData from './data/showcase-world-wars.json'
 import type { Track } from './types/track'
 import type { TimelineEvent } from './types/event'
 import type { ComparisonProject } from './types/project'
-import { createProject, readAllProjects, updateProject } from './services/storage'
+import type { MediaAsset } from './types/media'
+import {
+  addMedia,
+  createProject,
+  deleteMediaByIds,
+  deleteUnreferencedMedia,
+  readAllProjects,
+  syncMediaAssets,
+  updateProject,
+} from './services/storage'
 import { getTrackColor, getTrackFontFamily } from './utils/trackAppearance'
+import { localizeProject } from './utils/showcaseLocalization'
 import { useI18n } from './i18n'
+import { LandingPage } from './components/LandingPage'
+import { LegalPage } from './components/LegalPage'
 import './App.css'
-
-function App() {
+function WorkspaceApp() {
   const { t, language, setLanguage } = useI18n()
   const [projectTitle, setProjectTitle] = useState('')
   const [tracks, setTracks] = useState<Track[]>([])
@@ -80,16 +91,35 @@ function App() {
       }
       setStorageState('ready')
       setStorageMessage(t('savedLocally'))
+      return true
     } catch (error) {
       setStorageState('error')
       setStorageMessage(error instanceof Error ? error.message : t('projectSaveFailed'))
+      return false
     }
   }
 
-  async function importProject(importedProject: ComparisonProject, mode: 'new' | 'append') {
+  async function importProject(
+    importedProject: ComparisonProject,
+    mode: 'new' | 'append',
+    mediaAssets: MediaAsset[] = [],
+  ) {
     setReadOnlyExample(false)
     setShowStartScreen(false)
     setShowcaseDatasetVersion(undefined)
+    const addedMediaIds: string[] = []
+    try {
+      for (const mediaAsset of mediaAssets) {
+        await addMedia(mediaAsset)
+        addedMediaIds.push(mediaAsset.id)
+      }
+    } catch (error) {
+      await deleteMediaByIds(addedMediaIds).catch(() => undefined)
+      setStorageState('error')
+      setStorageMessage(error instanceof Error ? error.message : t('projectSaveFailed'))
+      setMessage(t('projectSaveFailed'))
+      return
+    }
     if (mode === 'new') {
       setLeadingTrackId(undefined)
       setHiddenTrackIds(new Set())
@@ -111,6 +141,7 @@ function App() {
         setStorageState('ready')
         setStorageMessage(t('importedSaved'))
       } catch (error) {
+        await deleteMediaByIds(addedMediaIds).catch(() => undefined)
         setStorageState('error')
         setStorageMessage(error instanceof Error ? error.message : t('projectSaveFailed'))
       }
@@ -132,17 +163,23 @@ function App() {
       }
     })
     const nextTracks = [...tracks, ...appendedTracks]
+    const saved = await persistProject(projectTitle, nextTracks)
+    if (!saved) {
+      await deleteMediaByIds(addedMediaIds).catch(() => undefined)
+      return
+    }
     setTracks(nextTracks)
-    await persistProject(projectTitle, nextTracks)
     setMessage(t('importedTracksAdded', { count: appendedTracks.length }))
   }
 
   function openShowcase(editable: boolean, showcaseId = 'showcase-discoveries') {
     const showcase = [discoveriesData, musicArtData, buildingsData, worldWarsData]
       .find((item) => item.project.id === showcaseId) ?? discoveriesData
+    const showcaseMedia = ('media' in showcase ? showcase.media : []) as MediaAsset[]
+    void syncMediaAssets(showcaseMedia).catch(() => undefined)
     setHiddenTrackIds(new Set())
     setLeadingTrackId(undefined)
-    const project = showcase.project as ComparisonProject
+    const project = localizeProject(showcase.project as ComparisonProject, language)
     setShowcaseDatasetVersion(showcase.datasetVersion)
     setProjectTitle(project.title)
     setProjectId(editable ? crypto.randomUUID() : project.id)
@@ -174,7 +211,9 @@ function App() {
       .find((item) => item.project.id === showcaseId)
     if (!showcase) return
 
-    const project = showcase.project as ComparisonProject
+    const showcaseMedia = ('media' in showcase ? showcase.media : []) as MediaAsset[]
+    void syncMediaAssets(showcaseMedia).catch(() => undefined)
+    const project = localizeProject(showcase.project as ComparisonProject, language)
     const existingIds = new Set(tracks.map((track) => track.id))
     const appendedTracks = project.tracks.map((track, index) => {
       let trackId = track.id
@@ -260,18 +299,23 @@ function App() {
     setMessage(t('trackAdded', { title }))
   }
 
-  function addEvent(event: TimelineEvent) {
+  async function addEvent(event: TimelineEvent) {
     const nextTracks = tracks.map((track) =>
         track.id === event.trackId
           ? { ...track, events: [...track.events, event] }
           : track,
     )
     setTracks(nextTracks)
-    void persistProject(projectTitle, nextTracks)
     setMessage(t('eventAdded', { title: event.title }))
+    const saved = await persistProject(projectTitle, nextTracks)
+    return saved || !(event.mediaIds?.length)
   }
 
-  function updateEvent(event: TimelineEvent) {
+  async function updateEvent(event: TimelineEvent) {
+    const previousEvent = tracks.flatMap((track) => track.events)
+      .find((item) => item.id === event.id)
+    const removedMediaIds = (previousEvent?.mediaIds ?? [])
+      .filter((mediaId) => !(event.mediaIds ?? []).includes(mediaId))
     const nextTracks = tracks.map((track) => ({
         ...track,
         events: track.id === event.trackId
@@ -279,9 +323,17 @@ function App() {
           : track.events.filter((item) => item.id !== event.id),
       }))
     setTracks(nextTracks)
-    void persistProject(projectTitle, nextTracks)
+    setMessage(t('eventUpdated', { title: event.title }))
+    const saved = await persistProject(projectTitle, nextTracks)
+    if (!saved) {
+      if (event.mediaIds?.length) return false
+      setEditingEvent(undefined)
+      return true
+    }
+    await deleteUnreferencedMedia(removedMediaIds, nextTracks)
     setEditingEvent(undefined)
     setMessage(t('eventUpdated', { title: event.title }))
+    return true
   }
 
   function updateTrackAppearance(
@@ -295,13 +347,16 @@ function App() {
     void persistProject(projectTitle, nextTracks)
   }
 
-  function deleteEvent(event: TimelineEvent) {
+  async function deleteEvent(event: TimelineEvent) {
     const nextTracks = tracks.map((track) => ({
         ...track,
         events: track.events.filter((item) => item.id !== event.id),
       }))
     setTracks(nextTracks)
-    void persistProject(projectTitle, nextTracks)
+    setMessage(t('eventDeleted', { title: event.title }))
+    const saved = await persistProject(projectTitle, nextTracks)
+    if (!saved) return
+    await deleteUnreferencedMedia(event.mediaIds ?? [], nextTracks)
     if (editingEvent?.id === event.id) setEditingEvent(undefined)
     setMessage(t('eventDeleted', { title: event.title }))
   }
@@ -309,7 +364,7 @@ function App() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <a className="brand" href={import.meta.env.BASE_URL} aria-label="We vs History home">
+        <a className="brand" href={`${import.meta.env.BASE_URL}#/`} aria-label="We vs History home">
           <span>We vs History</span>
         </a>
         <div className="header-actions">
@@ -493,6 +548,78 @@ function App() {
       </footer>
     </div>
   )
+}
+
+type PublicRoute = '/' | '/app' | '/privacy' | '/terms' | '/license'
+
+function readPublicRoute(): PublicRoute {
+  const hash = window.location.hash.replace(/^#/, '')
+  if (hash === '/app') return '/app'
+  if (hash === '/privacy') return '/privacy'
+  if (hash === '/terms') return '/terms'
+  if (hash === '/license') return '/license'
+  return '/'
+}
+
+function App() {
+  const { language } = useI18n()
+  const [route, setRoute] = useState<PublicRoute>(() => readPublicRoute())
+
+  useEffect(() => {
+    const handleHashChange = () => setRoute(readPublicRoute())
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = language
+    const descriptions: Record<PublicRoute, string> = {
+      '/': language === 'pl'
+        ? 'Porównuj różne historie na jednej wspólnej osi czasu.'
+        : 'Compare different histories on one shared timeline.',
+      '/app': language === 'pl'
+        ? 'Twórz i porównuj własne linie historii.'
+        : 'Create and compare your own history timelines.',
+      '/privacy': language === 'pl'
+        ? 'Dowiedz się, jak We vs History traktuje dane i prywatność.'
+        : 'Learn how We vs History handles data and privacy.',
+      '/terms': language === 'pl'
+        ? 'Regulamin korzystania z We vs History.'
+        : 'Terms of Service for We vs History.',
+      '/license': language === 'pl'
+        ? 'Informacje o licencji i prawach autorskich We vs History.'
+        : 'License and copyright information for We vs History.',
+    }
+    const titles: Record<PublicRoute, string> = {
+      '/': 'We vs History',
+      '/app': language === 'pl' ? 'Aplikacja — We vs History' : 'Application — We vs History',
+      '/privacy': language === 'pl' ? 'Polityka prywatności — We vs History' : 'Privacy Policy — We vs History',
+      '/terms': language === 'pl' ? 'Regulamin — We vs History' : 'Terms of Service — We vs History',
+      '/license': language === 'pl' ? 'Licencja i prawa autorskie — We vs History' : 'License and Copyright — We vs History',
+    }
+    document.title = titles[route]
+    const description = document.querySelector('meta[name="description"]')
+    if (description) description.setAttribute('content', descriptions[route])
+  }, [language, route])
+
+  function startExploring() {
+    window.location.hash = '/app'
+    window.scrollTo({ top: 0, left: 0 })
+  }
+
+  if (route === '/') {
+    return <LandingPage onStart={startExploring} />
+  }
+  if (route === '/privacy') {
+    return <LegalPage kind="privacy" onStart={startExploring} />
+  }
+  if (route === '/terms') {
+    return <LegalPage kind="terms" onStart={startExploring} />
+  }
+  if (route === '/license') {
+    return <LegalPage kind="license" onStart={startExploring} />
+  }
+  return <WorkspaceApp />
 }
 
 export default App

@@ -46,7 +46,10 @@
             ],
             "startDate": "1543",
             "startDatePrecision": "year",
-            "description": "\"De revolutionibus orbium coelestium\" is published"
+            "description": "\"De revolutionibus orbium coelestium\" is published",
+            "mediaIds": [
+              "commons-physics-cosmos"
+            ]
           },
           {
             "id": "jupiter-moons",
@@ -480,7 +483,9 @@
             "startDatePrecision": "day",
             "description": "First experiment with net energy gain"
           }
-        ]
+        ],
+        "titlePl": "Fizyka i kosmos",
+        "titleEn": "Physics and Cosmos"
       },
       {
         "id": "life-medicine",
@@ -693,7 +698,10 @@
             ],
             "startDate": "1953-04-25",
             "startDatePrecision": "day",
-            "description": "Watson and Crick publish their model in \"Nature\""
+            "description": "Watson and Crick publish their model in \"Nature\"",
+            "mediaIds": [
+              "commons-life-medicine"
+            ]
           },
           {
             "id": "recombinant",
@@ -791,7 +799,9 @@
             "startDatePrecision": "day",
             "description": "Breakthrough in protein structure prediction"
           }
-        ]
+        ],
+        "titlePl": "Życie i medycyna",
+        "titleEn": "Life and Medicine"
       },
       {
         "id": "chemistry",
@@ -860,7 +870,10 @@
             ],
             "startDate": "1869-03-06",
             "startDatePrecision": "day",
-            "description": "Mendeleev presents his table of the elements"
+            "description": "Mendeleev presents his table of the elements",
+            "mediaIds": [
+              "commons-chemistry"
+            ]
           },
           {
             "id": "radium",
@@ -878,7 +891,9 @@
             "startDatePrecision": "month",
             "description": "Maria Skłodowska-Curie and Pierre Curie discover new elements (polonium July 1898, radium December 1898)"
           }
-        ]
+        ],
+        "titlePl": "Chemia i materiały",
+        "titleEn": "Chemistry and Materials"
       },
       {
         "id": "tech-computing",
@@ -947,7 +962,10 @@
             ],
             "startDate": "1947-12-23",
             "startDatePrecision": "day",
-            "description": "Bell Labs demonstrates a transistor amplifier"
+            "description": "Bell Labs demonstrates a transistor amplifier",
+            "mediaIds": [
+              "commons-tech-computing"
+            ]
           },
           {
             "id": "laser",
@@ -1013,7 +1031,9 @@
             "startDatePrecision": "day",
             "description": "Berners-Lee presents his system proposal at CERN"
           }
-        ]
+        ],
+        "titlePl": "Technologia i informatyka",
+        "titleEn": "Technology and Computing"
       },
       {
         "id": "space",
@@ -1034,7 +1054,10 @@
             ],
             "startDate": "1957-10-04",
             "startDatePrecision": "day",
-            "description": "First artificial satellite of Earth"
+            "description": "First artificial satellite of Earth",
+            "mediaIds": [
+              "commons-space"
+            ]
           },
           {
             "id": "gagarin",
@@ -1100,8 +1123,102 @@
             "startDatePrecision": "day",
             "description": "Release of deep-field images of the Universe"
           }
-        ]
+        ],
+        "titlePl": "Eksploracja kosmosu",
+        "titleEn": "Space Exploration"
       }
-    ]
-  }
+    ],
+    "titlePl": "Największe odkrycia ludzkości",
+    "titleEn": "Humanity’s Greatest Discoveries"
+  },
+  "topicPl": "Odkrycia",
+  "topicEn": "Discoveries",
+  "periodPl": "ok. 250 p.n.e.–dziś",
+  "periodEn": "c. 250 BCE–present",
+  "scopePl": "Najważniejsze odkrycia naukowe, medyczne, chemiczne i technologiczne w dziejach ludzkości.",
+  "scopeEn": "Major scientific, medical, chemical and technological breakthroughs across human history.",
+  "projectTitlePl": "Największe odkrycia ludzkości",
+  "projectTitleEn": "Humanity’s Greatest Discoveries",
+  "media": [
+    {
+      "id": "commons-physics-cosmos",
+      "type": "remote",
+      "filename": "PSM_V78_D331_The_solar_system_as_conceived_by_copernicus.png",
+      "mimeType": "image/jpeg",
+      "caption": "Solar system as conceived by Copernicus",
+      "captionPl": "Schemat układu słonecznego według Kopernika",
+      "captionEn": "Solar system as conceived by Copernicus",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:PSM_V78_D331_The_solar_system_as_conceived_by_copernicus.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/PSM_V78_D331_The_solar_system_as_conceived_by_copernicus.png",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-life-medicine",
+      "type": "remote",
+      "filename": "DNA_Double_Helix.png",
+      "mimeType": "image/jpeg",
+      "caption": "DNA double helix",
+      "captionPl": "Podwójna helisa DNA",
+      "captionEn": "DNA double helix",
+      "author": "Apers0n",
+      "credit": "Apers0n",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:DNA_Double_Helix.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/DNA_Double_Helix.png",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-chemistry",
+      "type": "remote",
+      "filename": "Periodic_table_large.png",
+      "mimeType": "image/jpeg",
+      "caption": "Periodic table",
+      "captionPl": "Układ okresowy pierwiastków",
+      "captionEn": "Periodic table",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "CC0 / Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Periodic_table_large.png",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Periodic_table_large.png",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-tech-computing",
+      "type": "remote",
+      "filename": "First_transistor.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "The first transistor",
+      "captionPl": "Pierwszy tranzystor",
+      "captionEn": "The first transistor",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:First_transistor.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/First_transistor.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-space",
+      "type": "remote",
+      "filename": "Sputnik_asm.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Sputnik 1 replica",
+      "captionPl": "Replika Sputnika 1",
+      "captionEn": "Sputnik 1 replica",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "CC BY-SA 3.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sputnik_asm.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sputnik_asm.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    }
+  ]
 }
