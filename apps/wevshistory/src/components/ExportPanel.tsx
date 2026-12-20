@@ -26,7 +26,7 @@ export function ExportPanel({ project }: { project: ComparisonProject }) {
       <h3>{t('exportTimeline')}</h3>
       <button type="button" onClick={() => void run(exportTimelinePng)}>PNG · 72 DPI</button>
       <button type="button" onClick={() => void run(exportPrintPng)}>Print PNG · 300 DPI · A4</button>
-      <button type="button" onClick={() => void run(() => exportTimelinePdf(project))}>PDF · A4 landscape</button>
+      <button type="button" onClick={() => void run(() => exportTimelinePdf(project))}>PDF · A4 portrait</button>
       <button type="button" onClick={() => void run(exportTimelineSvg)}>SVG</button>
       {message && <p role="status">{message}</p>}
     </section>

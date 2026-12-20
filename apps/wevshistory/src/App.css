@@ -1499,15 +1499,32 @@ h2 {
   line-height: 1.45;
 }
 
+.media-image-fallback {
+  display: grid;
+  min-height: 96px;
+  place-items: center;
+  padding: 0.75rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
 .coincidence-window {
   display: grid;
   gap: 0.65rem;
   max-height: 340px;
   margin-top: 0.75rem;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  border: 1px solid #b91c1c;
+  border-left: 5px solid #b91c1c;
+  background: linear-gradient(115deg, #fff4f1 0%, var(--surface) 44%);
   padding: 0.75rem;
   overflow: hidden;
+  box-shadow: 0 5px 16px rgb(127 29 29 / 12%);
+}
+
+.coincidence-window .eyebrow {
+  color: #b91c1c;
+  font-weight: 700;
 }
 
 .coincidence-header,
@@ -1583,6 +1600,7 @@ h2 {
   gap: 0.65rem;
   overflow-y: auto;
   padding-right: 0.25rem;
+  scrollbar-gutter: stable;
 }
 
 .coincidence-track h4 {
@@ -1849,7 +1867,11 @@ h2 {
 }
 
 .svg-lane-background {
-  opacity: 0.045;
+  opacity: 0.025;
+  pointer-events: none;
+}
+
+.svg-coincidence-window {
   pointer-events: none;
 }
 
@@ -2054,7 +2076,30 @@ h2 {
   }
 
   .coincidence-result-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coincidence-window {
+    max-height: min(58vh, 480px);
+    padding: 0.55rem;
+  }
+
+  .coincidence-result {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 0.35rem;
+    min-height: 52px;
+    padding: 0.3rem;
+  }
+
+  .coincidence-thumbnail,
+  .coincidence-thumbnail img,
+  .coincidence-no-thumbnail-count {
+    width: 40px;
+    height: 40px;
+  }
+
+  .coincidence-result-copy {
+    font-size: 0.62rem;
   }
 
   .timeline-controls button {
@@ -2220,6 +2265,13 @@ h2 {
   width: 38px;
   height: 38px;
   border-radius: 50%;
+}
+
+.site-header .site-brand img {
+  width: 76px;
+  height: 76px;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 .site-nav {
@@ -2646,7 +2698,7 @@ h2 {
   }
 
   .site-header {
-    min-height: 68px;
+    min-height: 88px;
   }
 
   .site-brand span {
@@ -2716,6 +2768,12 @@ h2 {
 @media (max-width: 480px) {
   .site-nav {
     gap: 0.25rem;
+  }
+
+  @media (max-width: 380px) {
+    .site-header .site-brand span {
+      display: none;
+    }
   }
 
   .site-nav .language-switch-button {

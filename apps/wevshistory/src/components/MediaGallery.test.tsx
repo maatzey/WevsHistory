@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../i18n'
@@ -69,5 +69,29 @@ describe('MediaGallery', () => {
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
+  })
+
+  it('shows a clear fallback when an event photograph cannot load', async () => {
+    const photograph: RemoteMediaAsset = {
+      id: 'photo-unavailable',
+      type: 'remote',
+      url: 'https://example.test/unavailable.jpg',
+      mimeType: 'image/jpeg',
+      sortOrder: 0,
+      isPrimary: true,
+    }
+    getMediaByIdsMock.mockResolvedValue([photograph])
+
+    render(
+      <I18nProvider>
+        <MediaGallery mediaIds={['photo-unavailable']} />
+      </I18nProvider>,
+    )
+
+    const image = await screen.findByRole('img', { name: 'Zdjęcie' })
+    fireEvent.error(image)
+
+    expect(await screen.findByText('Nie udało się wyświetlić zdjęcia.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Otwórz zdjęcie' })).toBeDisabled()
   })
 })

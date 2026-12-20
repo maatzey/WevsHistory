@@ -10,7 +10,7 @@ export function SiteHeader({ onStart }: SiteHeaderProps) {
   return (
     <header className="site-header">
       <a className="site-brand" href={`${base}#/`} aria-label="We vs History home">
-        <img src={`${base}wevshistory-favicon.png`} alt="" />
+        <img src={`${base}wevshistory-header-logo.png`} alt="" />
         <span>We vs History</span>
       </a>
       <nav className="site-nav" aria-label={t('languageLabel')}>

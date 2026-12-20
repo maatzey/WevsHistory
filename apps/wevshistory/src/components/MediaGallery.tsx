@@ -12,6 +12,7 @@ export function MediaGallery({ mediaIds }: MediaGalleryProps) {
   const [assets, setAssets] = useState<MediaAsset[]>([])
   const [lightboxAsset, setLightboxAsset] = useState<MediaAsset | null>(null)
   const [error, setError] = useState('')
+  const [failedAssetIds, setFailedAssetIds] = useState<Set<string>>(() => new Set())
   const mediaIdsKey = (mediaIds ?? []).join('\u0000')
   const resolvedMediaIds = mediaIds ?? []
 
@@ -19,6 +20,7 @@ export function MediaGallery({ mediaIds }: MediaGalleryProps) {
     let cancelled = false
     setAssets([])
     setError('')
+    setFailedAssetIds(new Set())
     if (!resolvedMediaIds.length) return
     void getMediaByIds(resolvedMediaIds)
       .then((nextAssets) => {
@@ -73,8 +75,17 @@ export function MediaGallery({ mediaIds }: MediaGalleryProps) {
                   className="media-preview-button"
                   onClick={() => setLightboxAsset(asset)}
                   aria-label={asset.caption || t('openPhotograph')}
+                  disabled={failedAssetIds.has(asset.id)}
                 >
-                  <img src={url} alt={asset.caption || asset.filename || t('photograph')} />
+                  {failedAssetIds.has(asset.id) ? (
+                    <span className="media-image-fallback">{t('photoUnavailable')}</span>
+                  ) : (
+                    <img
+                      src={url}
+                      alt={asset.caption || asset.filename || t('photograph')}
+                      onError={() => setFailedAssetIds((current) => new Set(current).add(asset.id))}
+                    />
+                  )}
                 </button>
                 {asset.isPrimary && <span className="media-primary-badge">{t('primaryPhotograph')}</span>}
                 {asset.caption && <figcaption>{asset.caption}</figcaption>}
@@ -97,7 +108,15 @@ export function MediaGallery({ mediaIds }: MediaGalleryProps) {
           <button type="button" className="media-lightbox-close" onClick={() => setLightboxAsset(null)}>
             {t('close')}
           </button>
-          <img src={assetUrl(lightboxAsset)} alt={lightboxAsset.caption || t('photograph')} />
+          {failedAssetIds.has(lightboxAsset.id) ? (
+            <p className="media-image-fallback">{t('photoUnavailable')}</p>
+          ) : (
+            <img
+              src={assetUrl(lightboxAsset)}
+              alt={lightboxAsset.caption || t('photograph')}
+              onError={() => setFailedAssetIds((current) => new Set(current).add(lightboxAsset.id))}
+            />
+          )}
         </div>
       )}
     </section>

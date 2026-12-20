@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../i18n'
@@ -17,6 +17,7 @@ describe('Timeline', () => {
   beforeEach(() => {
     getMediaByIdsMock.mockReset()
     getMediaByIdsMock.mockResolvedValue([])
+    localStorage.removeItem('wevshistory-coincidence-open')
   })
 
   it('opens the coincidence panel for a selected event and groups results by track', async () => {
@@ -75,6 +76,42 @@ describe('Timeline', () => {
     expect(screen.getByRole('heading', { name: 'Zdarzenia w tym czasie' })).toBeInTheDocument()
     expect(screen.getAllByText('Track B').length).toBeGreaterThan(0)
     expect(container.querySelector('.coincidence-result.match-exact')).toBeInTheDocument()
+    expect(container.querySelector('.svg-coincidence-window')).toBeInTheDocument()
+    const coincidencePanel = container.querySelector('#coincidence-window')!
+    const detailsPanel = container.querySelector('.timeline-details')!
+    expect(
+      (coincidencePanel.compareDocumentPosition(detailsPanel)
+        & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+    ).toBe(true)
+  })
+
+  it('keeps the coincidence window closed when another timeline event is selected', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'track-a',
+      title: 'Track A',
+      sortOrder: 0,
+      events: ['1900', '1910'].map((startDate, index) => ({
+        id: `event-${index}`,
+        trackId: 'track-a',
+        title: `Event ${index}`,
+        sources: [],
+        startDate,
+        startDatePrecision: 'year' as const,
+      })),
+    }]
+    render(<Timeline tracks={tracks} />)
+
+    await user.click(screen.getByRole('button', { name: /Event 0, approximate point event/ }))
+    const coincidencePanel = screen.getByRole('region', { name: 'Zdarzenia w tym czasie' })
+    await user.click(within(coincidencePanel).getByRole('button', { name: 'Zamknij okno zbieżności' }))
+    await user.click(screen.getByRole('button', { name: /Event 1, approximate point event/ }))
+
+    expect(screen.queryByRole('heading', { name: 'Zdarzenia w tym czasie' })).not.toBeInTheDocument()
+    expect(localStorage.getItem('wevshistory-coincidence-open')).toBe('false')
+
+    await user.click(screen.getByRole('button', { name: 'Otwórz okno zbieżności' }))
+    expect(screen.getByRole('heading', { name: 'Zdarzenia w tym czasie' })).toBeInTheDocument()
   })
 
   it('filters coincidence results and selects a result on the timeline', async () => {
@@ -414,7 +451,7 @@ describe('Timeline', () => {
     try {
       render(<I18nProvider><Timeline tracks={tracks} /></I18nProvider>)
       await user.click(screen.getByRole('button', { name: /Event, approximate point event/ }))
-      expect(screen.getByRole('status')).toHaveTextContent('The vertical line marks the start')
+      expect(screen.getByRole('status')).toHaveTextContent('The red line marks the event start')
       expect(screen.getByRole('button', { name: 'Clear selection' })).toBeInTheDocument()
     } finally {
       localStorage.removeItem('wevshistory-language')

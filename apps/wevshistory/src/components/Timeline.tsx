@@ -109,9 +109,14 @@ export function Timeline({
   const [pan, setPan] = useState(0)
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null)
   const [exportMode, setExportMode] = useState(false)
-  const [coincidenceOpen, setCoincidenceOpen] = useState(false)
+  const [coincidenceOpen, setCoincidenceOpen] = useState(() =>
+    typeof window === 'undefined'
+      || window.localStorage.getItem('wevshistory-coincidence-open') !== 'false',
+  )
   const [coincidenceScope, setCoincidenceScope] = useState<CoincidenceTrackScope>('all')
   const [proximityYears, setProximityYears] = useState<1 | 5 | 10>(5)
+  const [photoLoadError, setPhotoLoadError] = useState('')
+  const [failedPhotoIds, setFailedPhotoIds] = useState<Set<string>>(() => new Set())
   const [photoMode, setPhotoMode] = useState<PhotoMode>(() => {
     if (typeof window === 'undefined') return 'thumbnail'
     const saved = window.localStorage.getItem('wevshistory-photo-mode')
@@ -148,10 +153,6 @@ export function Timeline({
     track.events.some((event) => event.id === selectedEventId),
   )
 
-  useEffect(() => {
-    if (selectedEventId) setCoincidenceOpen(true)
-  }, [selectedEventId])
-
   useEffect(() => () => {
     if (panFrame.current !== null) cancelAnimationFrame(panFrame.current)
   }, [])
@@ -172,7 +173,7 @@ export function Timeline({
         ? 'icon'
         : 'thumbnail'
   const visibleMediaIds = Array.from(new Set(
-    visibleTracks.flatMap((track) =>
+    tracks.flatMap((track) =>
       track.events.flatMap((event) => event.mediaIds ?? []),
     ),
   ))
@@ -198,13 +199,18 @@ export function Timeline({
             photoUrlCache.current.set(asset.id, URL.createObjectURL(asset.blob))
           }
         }
+        setPhotoLoadError('')
         setPhotoAssetVersion((value) => value + 1)
       })
-      .catch(() => undefined)
+      .catch((loadError: unknown) => {
+        if (!cancelled) {
+            setPhotoLoadError(loadError instanceof Error ? loadError.message : t('mediaLoadFailed'))
+        }
+      })
     return () => {
       cancelled = true
     }
-  }, [effectivePhotoMode, visibleMediaIdsKey])
+  }, [effectivePhotoMode, t, visibleMediaIdsKey])
 
   useEffect(() => () => {
     photoUrlCache.current.forEach((url) => {
@@ -346,16 +352,18 @@ export function Timeline({
     labelWidth: number,
     labelY: number,
   ) {
-    if (!event.mediaIds?.length || effectivePhotoMode === 'hide') return null
-    const extraCount = event.mediaIds.length - 1
+    const mediaIds = event.mediaIds
+    if (!mediaIds?.length || effectivePhotoMode === 'hide') return null
+    const mediaCount = mediaIds.length
+    const extraCount = mediaCount - 1
 
-    if (effectivePhotoMode === 'icon') {
+    function renderIcon() {
       return (
         <g
           className="svg-photo-icon"
-          data-photo-count={event.mediaIds.length}
+          data-photo-count={mediaCount}
           transform={`translate(${markerX - 8} ${laneY - 28})`}
-          aria-label={t('eventPhotosIcon', { count: event.mediaIds.length })}
+          aria-label={t('eventPhotosIcon', { count: mediaCount })}
         >
           <rect width="16" height="16" rx="3" fill="#fbfaf6" stroke="#77736d" />
           <circle cx="5" cy="5.5" r="1.5" fill="#77736d" />
@@ -370,19 +378,18 @@ export function Timeline({
       )
     }
 
-    const mediaAssets = event.mediaIds
+    if (effectivePhotoMode === 'icon') return renderIcon()
+
+    const mediaAssets = mediaIds
       .map((mediaId) => photoAssetCache.current.get(mediaId))
       .filter((asset): asset is MediaAsset => asset !== undefined)
-      .sort((left, right) => left.sortOrder - right.sortOrder)
-    const primary = mediaAssets.find((asset) => asset.isPrimary) ?? mediaAssets[0]
-    if (!primary) {
-      return (
-        <g className="svg-photo-icon" data-photo-count={event.mediaIds.length} transform={`translate(${markerX - 8} ${laneY - 28})`}>
-          <rect width="16" height="16" rx="3" fill="#fbfaf6" stroke="#77736d" />
-          <path d="M3 12l3.5-3.5 2 2 2.5-2.5 2 4z" fill="#77736d" />
-        </g>
-      )
-    }
+      .sort((left, right) => Number(right.isPrimary) - Number(left.isPrimary)
+        || left.sortOrder - right.sortOrder)
+    const primary = mediaAssets.find((asset) => (
+      !failedPhotoIds.has(asset.id)
+      && (asset.type === 'remote' || photoUrlCache.current.has(asset.id))
+    ))
+    if (!primary) return renderIcon()
 
     const thumbnailSize = 34
     const preferredX = labelX + labelWidth + 6
@@ -397,9 +404,9 @@ export function Timeline({
     return (
       <g
         className="svg-photo-thumbnail"
-        data-photo-count={event.mediaIds.length}
+        data-photo-count={mediaIds.length}
         transform={`translate(${thumbnailX} ${thumbnailY})`}
-        aria-label={t('eventPhotosThumbnail', { count: event.mediaIds.length })}
+        aria-label={t('eventPhotosThumbnail', { count: mediaIds.length })}
       >
         <rect width={thumbnailSize} height={thumbnailSize} rx="4" fill="#efede7" stroke="#77736d" />
         {imageUrl && (
@@ -410,7 +417,7 @@ export function Timeline({
             width={thumbnailSize - 4}
             height={thumbnailSize - 4}
             preserveAspectRatio="xMidYMid slice"
-            onError={() => undefined}
+            onError={() => setFailedPhotoIds((current) => new Set(current).add(primary.id))}
           />
         )}
         {extraCount > 0 && (
@@ -682,8 +689,32 @@ export function Timeline({
     .flatMap((track) => track.events)
     .find((event) => event.id === selectedEventId)
   const selectedUnit = selectedVisibleEvent ? dateToTimelineUnit(selectedVisibleEvent, 'start') : null
+  const selectedEndUnit = selectedVisibleEvent
+    ? dateToTimelineUnit(selectedVisibleEvent, 'end')
+    : null
+  const selectedIntervalStartUnit = selectedUnit !== null && selectedVisibleEvent
+    ? selectedUnit - (
+        selectedVisibleEvent.startDatePrecision === 'year'
+          ? 186
+          : selectedVisibleEvent.startDatePrecision === 'month'
+            ? 15
+            : 0
+      )
+    : null
   const selectedX = selectedUnit !== null && scale && isVisibleRange(selectedUnit)
     ? plotX(getTimelinePosition(selectedUnit, scale))
+    : null
+  const coincidenceWindowStartX = selectedIntervalStartUnit !== null && scale && selectedEndUnit !== null
+    ? Math.max(
+        plotLeft,
+        plotX(getTimelinePosition(selectedIntervalStartUnit - proximityYears * 372, scale)),
+      )
+    : null
+  const coincidenceWindowEndX = selectedUnit !== null && scale && selectedEndUnit !== null
+    ? Math.min(
+        plotLeft + plotWidth,
+        plotX(getTimelinePosition(selectedEndUnit + proximityYears * 372, scale)),
+      )
     : null
   const nearbyEventIds = new Set<string>()
   if (selectedX !== null && scale) {
@@ -741,6 +772,11 @@ export function Timeline({
     }
   }
 
+  function setCoincidenceWindowOpen(open: boolean) {
+    setCoincidenceOpen(open)
+    window.localStorage.setItem('wevshistory-coincidence-open', String(open))
+  }
+
   function matchTypeLabel(matchType: 'exact' | 'period' | 'proximity') {
     if (matchType === 'exact') return t('exactMatch')
     if (matchType === 'period') return t('periodOverlap')
@@ -787,16 +823,18 @@ export function Timeline({
           <button
             type="button"
             className="timeline-coincidence-button"
-            aria-expanded={coincidenceOpen}
+            aria-expanded={coincidenceOpen && Boolean(selectedEvent)}
             aria-controls="coincidence-window"
             disabled={!selectedEvent}
-            onClick={() => setCoincidenceOpen((open) => !open)}
+            onClick={() => setCoincidenceWindowOpen(!coincidenceOpen)}
           >
-            {coincidenceOpen ? t('closeCoincidenceWindow') : t('openCoincidenceWindow')}
+            {coincidenceOpen && selectedEvent
+              ? t('closeCoincidenceWindow')
+              : t('openCoincidenceWindow')}
           </button>
           <label className="timeline-photo-setting">
-            <span>{t('photoDisplay')}</span>
             <select
+              aria-label={t('photoDisplay')}
               value={photoMode}
               onChange={(event) => {
                 const nextMode = event.target.value as PhotoMode
@@ -872,6 +910,11 @@ export function Timeline({
               </g>
             )
           })}
+            <linearGradient id="coincidence-window-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#b91c1c" stopOpacity="0.015" />
+              <stop offset="50%" stopColor="#b91c1c" stopOpacity="0.16" />
+              <stop offset="100%" stopColor="#b91c1c" stopOpacity="0.015" />
+            </linearGradient>
         </defs>
         {visibleGridTicks.map((tick) => {
           const x = plotX(getTimelinePosition(tick.unit, scale as NonNullable<typeof scale>))
@@ -910,6 +953,20 @@ export function Timeline({
             />
           )
         })}
+        {selectedX !== null && (
+          <rect
+            className="svg-coincidence-window"
+            x={coincidenceWindowStartX ?? selectedX}
+            y={axisTop - axisTopExtension}
+            width={Math.max(
+              0,
+              (coincidenceWindowEndX ?? selectedX) - (coincidenceWindowStartX ?? selectedX),
+            )}
+            height={svgHeight + axisBottomExtension - (axisTop - axisTopExtension)}
+            fill="url(#coincidence-window-gradient)"
+            aria-hidden="true"
+          />
+        )}
         {selectedX !== null && (
           <line
             className="svg-selection-guide"
@@ -1121,41 +1178,8 @@ export function Timeline({
         })}
       </svg>
       </div>
-      {selectedEvent && (
-        <div className="timeline-details" role="status" aria-live="polite">
-          <strong>{selectedEvent.title}</strong>
-          {selectedTrack && <span>{t('summaryTrack')}: {selectedTrack.title}</span>}
-          <span>{eventDateLabel(selectedEvent)}</span>
-          <span>{t('selectionGuideHint')}</span>
-          {selectedEvent.description && <p>{selectedEvent.description}</p>}
-          {selectedEvent.category && <span>{t('category')}: {selectedEvent.category}</span>}
-          {selectedEvent.sources.map((source, index) => (
-            <span key={`${source.citation}-${index}`}>
-              {t('source')}: {source.url ? (
-                <a
-                  className="timeline-source-link"
-                  href={source.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {source.citation} — {t('openSource')}
-                </a>
-              ) : source.citation}
-            </span>
-          ))}
-          <MediaGallery mediaIds={selectedEvent.mediaIds} />
-          {selectedEvent.id.startsWith('showcase-') && (
-            <button type="button" onClick={downloadCorrectionProposal}>
-              {t('correctionProposal')}
-            </button>
-          )}
-          <button type="button" onClick={() => {
-            setSelectedEventId(null)
-            setCoincidenceOpen(false)
-          }}>
-            {t('clearSelection')}
-          </button>
-        </div>
+      {photoLoadError && (
+        <p className="media-error" role="alert">{photoLoadError}</p>
       )}
       {coincidenceOpen && selectedEvent && (
         <section
@@ -1171,7 +1195,7 @@ export function Timeline({
                 {selectedEvent.title} · {eventDateLabel(selectedEvent)}
               </span>
             </div>
-            <button type="button" onClick={() => setCoincidenceOpen(false)}>
+            <button type="button" onClick={() => setCoincidenceWindowOpen(false)}>
               {t('closeCoincidenceWindow')}
             </button>
           </div>
@@ -1234,15 +1258,18 @@ export function Timeline({
                     </h4>
                     <div className="coincidence-result-list">
                       {trackResults.map((result) => {
-                        const primaryMediaId = result.event.mediaIds?.[0]
-                        const primaryAsset = primaryMediaId
-                          ? photoAssetCache.current.get(primaryMediaId)
-                          : undefined
+                        const mediaAssets = (result.event.mediaIds ?? [])
+                          .map((mediaId) => photoAssetCache.current.get(mediaId))
+                          .filter((asset): asset is MediaAsset => asset !== undefined)
+                          .sort((left, right) => Number(right.isPrimary) - Number(left.isPrimary)
+                            || left.sortOrder - right.sortOrder)
+                        const primaryAsset = mediaAssets.find((asset) => (
+                          !failedPhotoIds.has(asset.id)
+                          && (asset.type === 'remote' || photoUrlCache.current.has(asset.id))
+                        ))
                         const thumbnailUrl = primaryAsset?.type === 'local'
                           ? photoUrlCache.current.get(primaryAsset.id)
-                          : primaryAsset?.type === 'remote'
-                            ? primaryAsset.url
-                            : undefined
+                          : primaryAsset?.url
                         const additionalCount = Math.max(
                           0,
                           (result.event.mediaIds?.length ?? 0) - 1,
@@ -1259,8 +1286,10 @@ export function Timeline({
                                 <img
                                   src={thumbnailUrl}
                                   alt=""
-                                  onError={(imageEvent) => {
-                                    imageEvent.currentTarget.style.display = 'none'
+                                  onError={() => {
+                                    if (primaryAsset) {
+                                      setFailedPhotoIds((current) => new Set(current).add(primaryAsset.id))
+                                    }
                                   }}
                                 />
                                 {additionalCount > 0 && (
@@ -1299,6 +1328,41 @@ export function Timeline({
             </div>
           )}
         </section>
+      )}
+      {selectedEvent && (
+        <div className="timeline-details" role="status" aria-live="polite">
+          <strong>{selectedEvent.title}</strong>
+          {selectedTrack && <span>{t('summaryTrack')}: {selectedTrack.title}</span>}
+          <span>{eventDateLabel(selectedEvent)}</span>
+          <span>{t('selectionGuideHint')}</span>
+          {selectedEvent.description && <p>{selectedEvent.description}</p>}
+          {selectedEvent.category && <span>{t('category')}: {selectedEvent.category}</span>}
+          {selectedEvent.sources.map((source, index) => (
+            <span key={`${source.citation}-${index}`}>
+              {t('source')}: {source.url ? (
+                <a
+                  className="timeline-source-link"
+                  href={source.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {source.citation} — {t('openSource')}
+                </a>
+              ) : source.citation}
+            </span>
+          ))}
+          <MediaGallery mediaIds={selectedEvent.mediaIds} />
+          {selectedEvent.id.startsWith('showcase-') && (
+            <button type="button" onClick={downloadCorrectionProposal}>
+              {t('correctionProposal')}
+            </button>
+          )}
+          <button type="button" onClick={() => {
+            setSelectedEventId(null)
+          }}>
+            {t('clearSelection')}
+          </button>
+        </div>
       )}
       <div className="timeline-legend" role="note" aria-label={t('timelineAria')}>
         <span className="legend-key">

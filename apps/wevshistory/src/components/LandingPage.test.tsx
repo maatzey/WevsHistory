@@ -17,6 +17,8 @@ describe('LandingPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Historia nie dzieje się w izolacji.' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Od osobnych wątków do wspólnego obrazu' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'We vs History home' }).querySelector('img'))
+      .toHaveAttribute('src', expect.stringContaining('wevshistory-header-logo.png'))
   })
 
   it('starts exploring and exposes bilingual language controls', async () => {
