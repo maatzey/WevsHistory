@@ -24,6 +24,8 @@ function serializedSvg(
   clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
   const viewBox = svgViewBox(clone)
 
+  clone.querySelectorAll('.svg-lane-background, .svg-coincidence-window').forEach((node) => node.remove())
+
   const background = clone.ownerDocument.createElementNS('http://www.w3.org/2000/svg', 'rect')
   background.setAttribute('x', '0')
   background.setAttribute('y', '0')
@@ -44,6 +46,7 @@ function serializedSvg(
     .svg-event-leader { stroke-width:1.25; stroke-linecap:round; stroke-linejoin:round; }
     .svg-axis-start { stroke-width:2; }
     .svg-point-approximate { stroke:none; }
+    .svg-lane-background,.svg-coincidence-window { display:none !important; }
   `
   clone.insertBefore(style, clone.firstChild)
 

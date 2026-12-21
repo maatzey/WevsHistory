@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { serializeProjectJson } from './services/importExport'
 import type { ComparisonProject } from './types/project'
@@ -8,6 +8,7 @@ import { I18nProvider } from './i18n'
 
 describe('application shell', () => {
   beforeEach(() => {
+    vi.restoreAllMocks()
     window.location.hash = '/app'
     localStorage.setItem('wevshistory-language', 'pl')
   })
@@ -26,6 +27,20 @@ describe('application shell', () => {
 
     await user.click(screen.getByRole('button', { name: 'PL' }))
     expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
+  })
+
+  it('closes the active project and returns to the start screen', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Temporary')
+    await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
+    await user.click(screen.getByRole('button', { name: 'Zamknij projekt' }))
+
+    expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
+    expect(screen.queryByText('Temporary')).not.toBeInTheDocument()
   })
 
   it('collapses and restores the history editor panel', async () => {

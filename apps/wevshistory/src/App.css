@@ -381,6 +381,24 @@ main {
   padding: clamp(2.5rem, 6vw, 5.5rem) 0 2.5rem;
 }
 
+.close-project-button {
+  min-width: 140px;
+  min-height: 44px;
+  border: 1px solid #8a2f20;
+  background: transparent;
+  color: #8a2f20;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+}
+
+.close-project-button:hover {
+  background: #8a2f20;
+  color: var(--paper);
+}
+
 .intro-copy {
   max-width: 700px;
 }
@@ -2264,6 +2282,10 @@ h2 {
     flex-direction: column;
     gap: 1.5rem;
     padding-top: 3rem;
+  }
+
+  .close-project-button {
+    width: 100%;
   }
 
   .project-field {

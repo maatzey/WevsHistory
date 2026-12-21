@@ -13,6 +13,7 @@ import {
   addMedia,
   createProject,
   deleteMediaByIds,
+  deleteProject,
   deleteUnreferencedMedia,
   readAllProjects,
   syncMediaAssets,
@@ -86,6 +87,34 @@ function WorkspaceApp() {
     setShowStartScreen(false)
     setStorageState('ready')
     setStorageMessage(t('projectRestored'))
+  }
+
+  async function closeProject() {
+    if (!window.confirm(t('closeProjectConfirm'))) return
+    try {
+      await deleteProject(projectId)
+    } catch (error) {
+      setStorageState('error')
+      setStorageMessage(error instanceof Error ? error.message : t('projectSaveFailed'))
+    }
+
+    setProjectId(crypto.randomUUID())
+    setProjectTitle('')
+    setCreatedAt(new Date().toISOString())
+    setTracks([])
+    setEditingEvent(undefined)
+    setHiddenTrackIds(new Set())
+    setLeadingTrackId(undefined)
+    setReadOnlyExample(false)
+    setShowcaseDatasetVersion(undefined)
+    setProjectPersisted(false)
+    setShowStartScreen(true)
+    setMessage('')
+    try {
+      setSavedProjects(await readAllProjects())
+    } catch {
+      setSavedProjects([])
+    }
   }
 
   async function persistProject(title: string, nextTracks: Track[]) {
@@ -442,6 +471,9 @@ function WorkspaceApp() {
               disabled={readOnlyExample}
             />
           </label>
+          <button type="button" className="close-project-button" onClick={() => void closeProject()}>
+            {t('closeProject')}
+          </button>
         </section>
 
         <div className={`workspace-grid${isEditorCollapsed ? ' workspace-grid--editor-collapsed' : ''}`}>

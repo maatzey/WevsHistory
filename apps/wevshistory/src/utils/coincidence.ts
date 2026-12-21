@@ -18,6 +18,7 @@ export interface CoincidenceOptions {
   selectedTrackIds?: readonly string[]
   visibleTrackIds?: readonly string[]
   proximityYears?: number
+  dateMatchMode?: 'exact' | 'day' | 'proximity'
   matchTypes?: readonly CoincidenceMatchType[]
 }
 
@@ -219,6 +220,7 @@ export function findCoincidentEvents(
   const selectedTrackIds = new Set(options.selectedTrackIds ?? [])
   const visibleTrackIds = new Set(options.visibleTrackIds ?? [])
   const proximityYears = options.proximityYears ?? 5
+  const dateMatchMode = options.dateMatchMode ?? 'proximity'
   const matchTypes = options.matchTypes ?? ['exact', 'period', 'proximity']
   const anchorInterval = eventInterval(anchor)
   if (!anchorInterval) return []
@@ -290,6 +292,33 @@ export function findCoincidentEvents(
         isExactDate: true,
         isPeriodOverlap: false,
       })
+      continue
+    }
+
+    if (dateMatchMode === 'exact') continue
+
+    if (dateMatchMode === 'day') {
+      let nearestCandidateUnit: number
+      if (candidateInterval.endUnit < anchorInterval.startUnit) {
+        nearestCandidateUnit = candidateInterval.endUnit
+      } else if (candidateInterval.startUnit > anchorInterval.endUnit) {
+        nearestCandidateUnit = candidateInterval.startUnit
+      } else {
+        nearestCandidateUnit = candidateInterval.startUnit
+      }
+      if (
+        !intervalsOverlap(anchorInterval, candidateInterval)
+        && Math.abs(nearestCandidateUnit - anchorInterval.startUnit) <= 1
+      ) {
+        results.push({
+          event,
+          trackId: event.trackId,
+          matchType: 'proximity',
+          distance,
+          isExactDate: false,
+          isPeriodOverlap: false,
+        })
+      }
       continue
     }
 

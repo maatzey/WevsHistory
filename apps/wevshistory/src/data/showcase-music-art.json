@@ -32,7 +32,10 @@
             "startDatePrecision": "year",
             "description": "Dedication of the temple of Athena on the Acropolis in Athens (completed c. 432 BCE)",
             "titlePl": "Partenon",
-            "titleEn": "Parthenon"
+            "titleEn": "Parthenon",
+            "mediaIds": [
+              "commons-parthenon"
+            ]
           },
           {
             "id": "hagia-sophia",
@@ -66,7 +69,10 @@
             "startDatePrecision": "year",
             "description": "Leonardo da Vinci paints the mural in Milan (c. 1495–1498)",
             "titlePl": "Ostatnia Wieczerza",
-            "titleEn": "The Last Supper"
+            "titleEn": "The Last Supper",
+            "mediaIds": [
+              "commons-last-supper"
+            ]
           },
           {
             "id": "pieta",
@@ -99,9 +105,6 @@
             "startDate": "1503",
             "startDatePrecision": "year",
             "description": "Leonardo da Vinci begins work on the portrait",
-            "mediaIds": [
-              "commons-ART"
-            ],
             "titlePl": "Mona Lisa",
             "titleEn": "Mona Lisa"
           },
@@ -183,7 +186,10 @@
             ],
             "startDate": "1642",
             "startDatePrecision": "year",
-            "description": "Rembrandt completes the group portrait"
+            "description": "Rembrandt completes the group portrait",
+            "mediaIds": [
+              "commons-night-watch"
+            ]
           },
           {
             "id": "taj-mahal",
@@ -199,7 +205,10 @@
             ],
             "startDate": "1653",
             "startDatePrecision": "year",
-            "description": "Completion of the main mausoleum in Agra"
+            "description": "Completion of the main mausoleum in Agra",
+            "mediaIds": [
+              "commons-taj-mahal"
+            ]
           },
           {
             "id": "meninas",
@@ -215,7 +224,10 @@
             ],
             "startDate": "1656",
             "startDatePrecision": "year",
-            "description": "Diego Velázquez paints the picture"
+            "description": "Diego Velázquez paints the picture",
+            "mediaIds": [
+              "commons-meninas"
+            ]
           },
           {
             "id": "pearl-earring",
@@ -923,18 +935,82 @@
   "projectTitleEn": "Music and Art — Humanity’s Greatest Works",
   "media": [
     {
-      "id": "commons-ART",
+      "id": "commons-parthenon",
       "type": "remote",
-      "filename": "Mona_Lisa,_by_L._da_Vinci,_from_C2RMF_retouched.jpg",
+      "filename": "The_Parthenon_in_Athens.jpg",
       "mimeType": "image/jpeg",
-      "caption": "Mona Lisa — Leonardo da Vinci",
-      "captionPl": "Mona Lisa — Leonardo da Vinci",
-      "captionEn": "Mona Lisa — Leonardo da Vinci",
+      "caption": "The Parthenon in Athens",
+      "captionPl": "Partenon w Atenach",
+      "captionEn": "The Parthenon in Athens",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "CC BY-SA 4.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Parthenon_in_Athens.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-last-supper",
+      "type": "remote",
+      "filename": "The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "The Last Supper — Leonardo da Vinci",
+      "captionPl": "Ostatnia Wieczerza — Leonardo da Vinci",
+      "captionEn": "The Last Supper — Leonardo da Vinci",
       "author": "Wikimedia Commons contributors",
       "credit": "Wikimedia Commons contributors",
       "license": "Public domain",
-      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Mona_Lisa%2C_by_L._da_Vinci%2C_from_C2RMF_retouched.jpg",
-      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mona_Lisa%2C_by_L._da_Vinci%2C_from_C2RMF_retouched.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-night-watch",
+      "type": "remote",
+      "filename": "The_Night_Watch_-_HD.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "The Night Watch — Rembrandt",
+      "captionPl": "Straż nocna — Rembrandt",
+      "captionEn": "The Night Watch — Rembrandt",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_Night_Watch_-_HD.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Night_Watch_-_HD.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-taj-mahal",
+      "type": "remote",
+      "filename": "Taj_Mahal_in_March_2004.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Taj Mahal",
+      "captionPl": "Taj Mahal",
+      "captionEn": "Taj Mahal",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "CC BY-SA 3.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Taj_Mahal_in_March_2004.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-meninas",
+      "type": "remote",
+      "filename": "Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Las Meninas — Diego Velázquez",
+      "captionPl": "Las Meninas — Diego Velázquez",
+      "captionEn": "Las Meninas — Diego Velázquez",
+      "author": "Wikimedia Commons contributors",
+      "credit": "Wikimedia Commons contributors",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
       "sortOrder": 0,
       "isPrimary": true
     }

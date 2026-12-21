@@ -131,6 +131,21 @@ describe('findCoincidentEvents', () => {
     expect(result.find((item) => item.event.id === 'too-far')).toBeUndefined()
   })
 
+  it('supports exact date and one-day match modes', () => {
+    const anchor = point('anchor', 'track-a', 'Anchor', '2000-05-10', 'day')
+    const events = [
+      point('same-day', 'track-b', 'Same day', '2000-05-10', 'day'),
+      point('one-day', 'track-b', 'One day', '2000-05-11', 'day'),
+      point('one-year', 'track-b', 'One year', '2001-05-10', 'day'),
+    ]
+
+    const exact = findCoincidentEvents(events, anchor, { dateMatchMode: 'exact' })
+    expect(exact.map((item) => item.event.id)).toEqual(['same-day'])
+
+    const oneDay = findCoincidentEvents(events, anchor, { dateMatchMode: 'day' })
+    expect(oneDay.map((item) => item.event.id)).toEqual(['same-day', 'one-day'])
+  })
+
   it('supports 1, 5 and 10 year proximity windows', () => {
     const anchor = point('anchor', 'track-a', 'Selected', '2000', 'year')
     const event = point('candidate', 'track-b', 'Candidate', '1992', 'year')

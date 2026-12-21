@@ -19,6 +19,9 @@ const translations = {
   diplomacy: ['Dyplomacja i polityka', 'Diplomacy and Politics'],
   'sea-air': ['Wojna morska i lotnicza', 'Naval and Air War'],
   'poland-modern': ['Polska 1918–dziś', 'Poland 1918–present'],
+  'showcase-ancient': ['Pismo i mechanika', 'Writing and Mechanics'],
+  'showcase-industrial': ['Przemysł i transport', 'Industry and Transport'],
+  'showcase-computing': ['Nowoczesne komputerowe', 'Modern Computing'],
 }
 
 function commonsMedia(id, filename, captionPl, captionEn, author, license, sourcePage) {
@@ -52,11 +55,24 @@ function enrich(fileName, metadata, trackMedia, eventMedia, eventTitles) {
     const [titlePl, titleEn] = translations[track.id] || [track.title, track.title]
     track.titlePl = titlePl
     track.titleEn = titleEn
+    for (const event of track.events) {
+      delete event.mediaIds
+    }
   }
-  for (const [trackId, eventId] of Object.entries(eventMedia)) {
+  for (const [trackId, eventIds] of Object.entries(eventMedia)) {
     const track = data.project.tracks.find((item) => item.id === trackId)
-    const event = track?.events.find((item) => item.id === eventId)
-    if (event) event.mediaIds = [`commons-${trackId}`]
+    if (eventIds && typeof eventIds === 'object' && !Array.isArray(eventIds)) {
+      for (const [eventId, mediaIds] of Object.entries(eventIds)) {
+        const event = track?.events.find((item) => item.id === eventId)
+        if (event) event.mediaIds = Array.isArray(mediaIds) ? mediaIds : [mediaIds]
+      }
+    } else {
+      const eventIdList = Array.isArray(eventIds) ? eventIds : [eventIds]
+      for (const eventId of eventIdList) {
+        const event = track?.events.find((item) => item.id === eventId)
+        if (event) event.mediaIds = [`commons-${trackId}`]
+      }
+    }
   }
   for (const [eventId, titles] of Object.entries(eventTitles || {})) {
     for (const track of data.project.tracks) {
@@ -85,17 +101,33 @@ enrich(
   },
   [
     commonsMedia('commons-physics-cosmos', 'PSM_V78_D331_The_solar_system_as_conceived_by_copernicus.png', 'Schemat układu słonecznego według Kopernika', 'Solar system as conceived by Copernicus', 'Wikimedia Commons contributors', 'Public domain'),
+    commonsMedia('commons-jupiter-moons', 'Jupiter_and_moons_from_Mars.jpg', 'Jowisz i jego księżyce', 'Jupiter and its moons', 'NASA / JPL', 'Public domain'),
     commonsMedia('commons-life-medicine', 'DNA_Double_Helix.png', 'Podwójna helisa DNA', 'DNA double helix', 'Apers0n', 'Public domain'),
     commonsMedia('commons-chemistry', 'Periodic_table_large.png', 'Układ okresowy pierwiastków', 'Periodic table', 'Wikimedia Commons contributors', 'CC0 / Public domain'),
-    commonsMedia('commons-tech-computing', 'First_transistor.jpg', 'Pierwszy tranzystor', 'The first transistor', 'Wikimedia Commons contributors', 'Public domain'),
+    commonsMedia('commons-telephone', 'Northern_Electric_N415H_02.jpg', 'Historyczny telefon', 'Historical telephone', 'Wikimedia Commons contributors', 'CC BY-SA 4.0'),
+    commonsMedia('commons-bulb', 'Edison_light_bulb_with_plate.jpg', 'Żarówka Thomasa Edisona', 'Thomas Edison light bulb', 'Wikimedia Commons contributors', 'Public domain'),
     commonsMedia('commons-space', 'Sputnik_asm.jpg', 'Replika Sputnika 1', 'Sputnik 1 replica', 'Wikimedia Commons contributors', 'CC BY-SA 3.0'),
+    commonsMedia('commons-gagarin', 'Gagarin_in_Sweden.jpg', 'Jurij Gagarin', 'Yuri Gagarin', 'Wikimedia Commons contributors', 'CC BY-SA 3.0'),
   ],
   {
-    'physics-cosmos': 'copernicus',
-    'life-medicine': 'dna',
-    chemistry: 'periodic',
-    'tech-computing': 'transistor',
-    space: 'sputnik',
+    'physics-cosmos': {
+      copernicus: ['commons-physics-cosmos'],
+      'jupiter-moons': ['commons-jupiter-moons'],
+    },
+    'life-medicine': {
+      dna: ['commons-life-medicine'],
+    },
+    chemistry: {
+      periodic: ['commons-chemistry'],
+    },
+    'tech-computing': {
+      telephone: ['commons-telephone'],
+      bulb: ['commons-bulb'],
+    },
+    space: {
+      sputnik: ['commons-space'],
+      gagarin: ['commons-gagarin'],
+    },
   },
   {},
 )
@@ -113,9 +145,21 @@ enrich(
     projectTitleEn: 'Music and Art — Humanity’s Greatest Works',
   },
   [
-    commonsMedia('commons-ART', 'Mona_Lisa,_by_L._da_Vinci,_from_C2RMF_retouched.jpg', 'Mona Lisa — Leonardo da Vinci', 'Mona Lisa — Leonardo da Vinci', 'Wikimedia Commons contributors', 'Public domain'),
+    commonsMedia('commons-parthenon', 'The_Parthenon_in_Athens.jpg', 'Partenon w Atenach', 'The Parthenon in Athens', 'Wikimedia Commons contributors', 'CC BY-SA 4.0'),
+    commonsMedia('commons-last-supper', 'The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg', 'Ostatnia Wieczerza — Leonardo da Vinci', 'The Last Supper — Leonardo da Vinci', 'Wikimedia Commons contributors', 'Public domain'),
+    commonsMedia('commons-night-watch', 'The_Night_Watch_-_HD.jpg', 'Straż nocna — Rembrandt', 'The Night Watch — Rembrandt', 'Wikimedia Commons contributors', 'Public domain'),
+    commonsMedia('commons-taj-mahal', 'Taj_Mahal_in_March_2004.jpg', 'Taj Mahal', 'Taj Mahal', 'Wikimedia Commons contributors', 'CC BY-SA 3.0'),
+    commonsMedia('commons-meninas', 'Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg', 'Las Meninas — Diego Velázquez', 'Las Meninas — Diego Velázquez', 'Wikimedia Commons contributors', 'Public domain'),
   ],
-  { ART: 'mona-lisa' },
+  {
+    ART: {
+      parthenon: ['commons-parthenon'],
+      'last-supper': ['commons-last-supper'],
+      'night-watch': ['commons-night-watch'],
+      'taj-mahal': ['commons-taj-mahal'],
+      meninas: ['commons-meninas'],
+    },
+  },
   {
     'mona-lisa': ['Mona Lisa', 'Mona Lisa'],
     parthenon: ['Partenon', 'Parthenon'],
@@ -139,21 +183,32 @@ enrich(
     commonsMedia('commons-poland-1939', '00565_Westerplatte_barrakcks_basement.jpg', 'Piwnica wartowni na Westerplatte', 'Westerplatte barracks basement', 'Virtual-Pano', 'CC BY-SA 4.0'),
     commonsMedia('commons-western-europe', 'Into_the_Jaws_of_Death_23-0455M_edit.jpg', 'Desant w Normandii', 'Normandy landings', 'US Coast Guard / Wikimedia Commons contributors', 'Public domain'),
     commonsMedia('commons-eastern-front', 'RIAN_archive_602161_Center_of_Stalingrad_after_liberation.jpg', 'Śródmieście Stalingradu po wyzwoleniu', 'Center of Stalingrad after liberation', 'RIA Novosti', 'Public domain'),
-    commonsMedia('commons-pacific', 'USS_Arizona_After_Pearl_Harbor.jpg', 'USS Arizona po ataku na Pearl Harbor', 'USS Arizona after the Pearl Harbor attack', 'US Navy / Wikimedia Commons contributors', 'Public domain'),
     commonsMedia('commons-med-africa', 'Bundesarchiv_Bild_101I-785-0293-17,_Tobruk,_motorisierte_deutscher_Truppen.jpg', 'Niemieckie oddziały zmotoryzowane w Tobruku', 'German motorized troops in Tobruk', 'German Federal Archives', 'Public domain'),
+    commonsMedia('commons-torch', 'Operation_Torch.jpg', 'Operacja Torch', 'Operation Torch', 'US government', 'Public domain'),
     commonsMedia('commons-holocaust-crimes', 'Auschwitz_Liberated_January_1945.jpg', 'Wyzwolenie obozu Auschwitz', 'Liberation of Auschwitz', 'Wikimedia Commons contributors', 'Public domain'),
     commonsMedia('commons-diplomacy', 'Yalta_Conference_(Churchill,_Roosevelt,_Stalin)_(B&W).jpg', 'Konferencja jałtańska — Wielka Trójka', 'Yalta Conference — The Big Three', 'US government photographer', 'Public domain'),
-    commonsMedia('commons-sea-air', 'Battle_of_Britain.jpg', 'Piloci w czasie bitwy o Anglię', 'Pilots during the Battle of Britain', 'Imperial War Museum / Wikimedia Commons contributors', 'Public domain'),
   ],
   {
-    'poland-1939': 'westerplatte',
-    'western-europe': 'normandy',
-    'eastern-front': 'stalingrad',
-    pacific: 'pearl-harbor',
-    'med-africa': 'el-alamein-2',
-    'holocaust-crimes': 'auschwitz-liberation',
-    diplomacy: 'yalta',
-    'sea-air': 'battle-britain',
+    'poland-1939': {
+      westerplatte: ['commons-poland-1939'],
+    },
+    'western-europe': {
+      normandy: ['commons-western-europe'],
+    },
+    'eastern-front': {
+      stalingrad: ['commons-eastern-front'],
+    },
+    pacific: {
+    },
+    'med-africa': {
+      'el-alamein-2': ['commons-med-africa'],
+    },
+    'holocaust-crimes': {
+      'auschwitz-liberation': ['commons-holocaust-crimes'],
+    },
+    diplomacy: {
+      yalta: ['commons-diplomacy'],
+    },
   },
   {},
 )
@@ -173,9 +228,31 @@ enrich(
   [
     commonsMedia('commons-poland-modern', 'Independence_March_2022_-_homophobic_banner.jpg', 'Marsz Niepodległości — współczesna Polska', 'Independence March — contemporary Poland', 'Tomasz Molina', 'CC BY-SA 4.0'),
   ],
-  { 'poland-modern': 'ind' },
+  {
+    'poland-modern': {
+      ind: ['commons-poland-modern'],
+    },
+  },
   {
     ind: ['Odzyskanie niepodległości', 'Regaining independence'],
     solidarity: ['Rejestracja „Solidarności”', 'Registration of “Solidarity”'],
   },
+)
+
+enrich(
+  'showcase-tracks.json',
+  {
+    topicPl: 'Wynalazki',
+    topicEn: 'Inventions',
+    periodPl: 'ok. 3000 p.n.e.–dziś',
+    periodEn: 'c. 3000 BCE–present',
+    scopePl: 'Kamienie milowe wynalazków w piśmie, mechanice, energii, transportie i informatyce.',
+    scopeEn: 'A focused timeline of milestones in writing, mechanics, energy, transport and computing.',
+    projectTitlePl: 'Historia wynalazków',
+    projectTitleEn: 'The History of Inventions',
+  },
+  [
+  ],
+  {},
+  {},
 )

@@ -45,6 +45,12 @@ Use the following Polish/English fields:
 
 If a localized value is omitted, the builder uses its neutral fallback column. A separate description may therefore be provided once and reused in both languages.
 
+## Photo coverage in built-in showcases
+
+The reviewed JSON showcases should contain at least 20 unique Creative Commons or public-domain media assets and at least 20 event assignments with media IDs. Run the app tests before publishing a showcase update. The media coverage test rejects dangling `mediaIds` and prevents the total from dropping below the minimum.
+
+When enriching a built-in showcase with the enrichment script, clear previous `mediaIds` assignments before remapping events and verify every `Special:Redirect/file/...` URL returns an image before publishing.
+
 ## Media
 
 For a remote photograph:

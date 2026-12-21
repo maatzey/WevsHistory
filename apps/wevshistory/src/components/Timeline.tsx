@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 import type { Track } from '../types/track'
 import type { TimelineEvent } from '../types/event'
+import type { ComparisonProject } from '../types/project'
 import {
   dateToTimelineUnit,
   getTimelinePosition,
@@ -17,6 +18,8 @@ import { MediaGallery } from './MediaGallery'
 import { getMediaByIds } from '../services/storage'
 import type { MediaAsset } from '../types/media'
 import { findCoincidentEvents, type CoincidenceTrackScope } from '../utils/coincidence'
+import showcaseData from '../data/showcases.generated.json'
+import { localizeProject } from '../utils/showcaseLocalization'
 
 type PhotoMode = 'hide' | 'icon' | 'thumbnail'
 
@@ -105,9 +108,17 @@ export function Timeline({
   leadingTrackId,
   mediaVersion = 0,
 }: TimelineProps) {
-  const { t } = useI18n()
-  const [zoom, setZoom] = useState(1)
-  const [pan, setPan] = useState(0)
+  const { t, language } = useI18n()
+  const [zoom, setZoom] = useState(() => {
+    if (typeof window === 'undefined') return 1
+    const saved = Number(window.localStorage.getItem('wevshistory-timeline-zoom'))
+    return Number.isFinite(saved) ? Math.min(48, Math.max(1, saved)) : 1
+  })
+  const [pan, setPan] = useState(() => {
+    if (typeof window === 'undefined') return 0
+    const saved = Number(window.localStorage.getItem('wevshistory-timeline-pan'))
+    return Number.isFinite(saved) ? Math.min(0, saved) : 0
+  })
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null)
   const [exportMode, setExportMode] = useState(false)
   const [coincidenceOpen, setCoincidenceOpen] = useState(() =>
@@ -116,6 +127,7 @@ export function Timeline({
   )
   const [coincidenceScope, setCoincidenceScope] = useState<CoincidenceTrackScope>('all')
   const [proximityYears, setProximityYears] = useState<1 | 5 | 10>(5)
+  const [coincidenceDateMode, setCoincidenceDateMode] = useState<'exact' | 'day' | 'proximity'>('proximity')
   const [photoLoadError, setPhotoLoadError] = useState('')
   const [failedPhotoIds, setFailedPhotoIds] = useState<Set<string>>(() => new Set())
   const [photoMode, setPhotoMode] = useState<PhotoMode>(() => {
@@ -225,14 +237,18 @@ export function Timeline({
   }, [])
 
   useEffect(() => {
+    if (typeof window === 'undefined') return
+    window.localStorage.setItem('wevshistory-timeline-zoom', String(zoom))
+    window.localStorage.setItem('wevshistory-timeline-pan', String(pan))
+  }, [zoom, pan])
+
+  useEffect(() => {
     function resetTimelineView() {
       if (panFrame.current !== null) {
         cancelAnimationFrame(panFrame.current)
         panFrame.current = null
       }
       pendingPan.current = null
-      setZoom(1)
-      setPan(0)
       setExportMode(false)
     }
     window.addEventListener('wevshistory-reset-view', resetTimelineView)
@@ -248,8 +264,6 @@ export function Timeline({
       pendingPan.current = null
 
       setExportMode(true)
-      setZoom(1)
-      setPan(0)
     }
     window.addEventListener('wevshistory-prepare-export', prepareExportView)
     return () => window.removeEventListener('wevshistory-prepare-export', prepareExportView)
@@ -750,7 +764,19 @@ export function Timeline({
     }
   }
 
-  const allEvents = tracks.flatMap((track) => track.events)
+  const availableTrackMap = new Map<string, Track>()
+  tracks.forEach((track) => availableTrackMap.set(track.id, track))
+  showcaseData.forEach((showcase) => {
+    const localizedTracks = localizeProject(
+      showcase.project as unknown as ComparisonProject,
+      language,
+    ).tracks
+    localizedTracks.forEach((track) => {
+      if (!availableTrackMap.has(track.id)) availableTrackMap.set(track.id, track)
+    })
+  })
+  const availableTracks = Array.from(availableTrackMap.values())
+  const allEvents = availableTracks.flatMap((track) => track.events)
   const visibleTrackIds = tracks
     .filter((track) => !hiddenTrackIds.has(track.id))
     .map((track) => track.id)
@@ -759,6 +785,7 @@ export function Timeline({
         trackScope: coincidenceScope,
         visibleTrackIds,
         proximityYears,
+        dateMatchMode: coincidenceDateMode,
       })
     : []
 
@@ -1214,7 +1241,7 @@ export function Timeline({
                   checked={coincidenceScope === 'all'}
                   onChange={() => setCoincidenceScope('all')}
                 />
-                {t('allTracks')}
+                {t('allAvailableTracks')}
               </label>
               <label>
                 <input
@@ -1226,6 +1253,20 @@ export function Timeline({
                 {t('visibleTracks')}
               </label>
             </fieldset>
+            <label>
+              <span>{t('coincidenceDateMode')}</span>
+              <select
+                value={coincidenceDateMode}
+                onChange={(event) => setCoincidenceDateMode(
+                  event.target.value as 'exact' | 'day' | 'proximity',
+                )}
+              >
+                <option value="exact">{t('exactDate')}</option>
+                <option value="day">{t('oneDayRange')}</option>
+                <option value="proximity">{t('proximityByYears')}</option>
+              </select>
+            </label>
+            {coincidenceDateMode === 'proximity' && (
             <label>
               <span>{t('temporalProximityWindow')}</span>
               <select
@@ -1239,13 +1280,14 @@ export function Timeline({
                 <option value="10">±10 {t('years')}</option>
               </select>
             </label>
+            )}
           </div>
 
           {coincidenceResults.length === 0 ? (
             <p className="coincidence-empty">{t('noCoincidentEvents')}</p>
           ) : (
             <div className="coincidence-results">
-              {tracks.map((track) => {
+              {availableTracks.map((track, trackIndex) => {
                 const trackResults = coincidenceResults.filter(
                   (result) => result.trackId === track.id,
                 )
@@ -1255,7 +1297,7 @@ export function Timeline({
                     <h4>
                       <span
                         className="coincidence-track-color"
-                        style={{ backgroundColor: getTrackColor(track.color, tracks.indexOf(track)) }}
+                        style={{ backgroundColor: getTrackColor(track.color, trackIndex) }}
                         aria-hidden="true"
                       />
                       {track.title}

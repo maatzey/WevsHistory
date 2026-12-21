@@ -66,7 +66,10 @@
               ],
               "startDate": "1610-01-07",
               "startDatePrecision": "day",
-              "description": "Galileo discovers the four largest moons of Jupiter through a telescope"
+              "description": "Galileo discovers the four largest moons of Jupiter through a telescope",
+              "mediaIds": [
+                "commons-jupiter-moons"
+              ]
             },
             {
               "id": "principia",
@@ -931,7 +934,10 @@
               ],
               "startDate": "1876-03-10",
               "startDatePrecision": "day",
-              "description": "Bell patents the telephone"
+              "description": "Bell patents the telephone",
+              "mediaIds": [
+                "commons-telephone"
+              ]
             },
             {
               "id": "bulb",
@@ -947,7 +953,10 @@
               ],
               "startDate": "1879-10-21",
               "startDatePrecision": "day",
-              "description": "Edison demonstrates a durable incandescent bulb"
+              "description": "Edison demonstrates a durable incandescent bulb",
+              "mediaIds": [
+                "commons-bulb"
+              ]
             },
             {
               "id": "transistor",
@@ -963,10 +972,7 @@
               ],
               "startDate": "1947-12-23",
               "startDatePrecision": "day",
-              "description": "Bell Labs demonstrates a transistor amplifier",
-              "mediaIds": [
-                "commons-tech-computing"
-              ]
+              "description": "Bell Labs demonstrates a transistor amplifier"
             },
             {
               "id": "laser",
@@ -1074,7 +1080,10 @@
               ],
               "startDate": "1961-04-12",
               "startDatePrecision": "day",
-              "description": "Yuri Gagarin orbits the Earth"
+              "description": "Yuri Gagarin orbits the Earth",
+              "mediaIds": [
+                "commons-gagarin"
+              ]
             },
             {
               "id": "apollo11",
@@ -1158,6 +1167,22 @@
         "isPrimary": true
       },
       {
+        "id": "commons-jupiter-moons",
+        "type": "remote",
+        "filename": "Jupiter_and_moons_from_Mars.jpg",
+        "mimeType": "image/jpeg",
+        "caption": "Jupiter and its moons",
+        "captionPl": "Jowisz i jego księżyce",
+        "captionEn": "Jupiter and its moons",
+        "author": "NASA / JPL",
+        "credit": "NASA / JPL",
+        "license": "Public domain",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Jupiter_and_moons_from_Mars.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Jupiter_and_moons_from_Mars.jpg",
+        "sortOrder": 0,
+        "isPrimary": true
+      },
+      {
         "id": "commons-life-medicine",
         "type": "remote",
         "filename": "DNA_Double_Helix.png",
@@ -1190,18 +1215,34 @@
         "isPrimary": true
       },
       {
-        "id": "commons-tech-computing",
+        "id": "commons-telephone",
         "type": "remote",
-        "filename": "First_transistor.jpg",
+        "filename": "Northern_Electric_N415H_02.jpg",
         "mimeType": "image/jpeg",
-        "caption": "The first transistor",
-        "captionPl": "Pierwszy tranzystor",
-        "captionEn": "The first transistor",
+        "caption": "Historical telephone",
+        "captionPl": "Historyczny telefon",
+        "captionEn": "Historical telephone",
+        "author": "Wikimedia Commons contributors",
+        "credit": "Wikimedia Commons contributors",
+        "license": "CC BY-SA 4.0",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Northern_Electric_N415H_02.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Northern_Electric_N415H_02.jpg",
+        "sortOrder": 0,
+        "isPrimary": true
+      },
+      {
+        "id": "commons-bulb",
+        "type": "remote",
+        "filename": "Edison_light_bulb_with_plate.jpg",
+        "mimeType": "image/jpeg",
+        "caption": "Thomas Edison light bulb",
+        "captionPl": "Żarówka Thomasa Edisona",
+        "captionEn": "Thomas Edison light bulb",
         "author": "Wikimedia Commons contributors",
         "credit": "Wikimedia Commons contributors",
         "license": "Public domain",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:First_transistor.jpg",
-        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/First_transistor.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Edison_light_bulb_with_plate.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Edison_light_bulb_with_plate.jpg",
         "sortOrder": 0,
         "isPrimary": true
       },
@@ -1218,6 +1259,22 @@
         "license": "CC BY-SA 3.0",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sputnik_asm.jpg",
         "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Sputnik_asm.jpg",
+        "sortOrder": 0,
+        "isPrimary": true
+      },
+      {
+        "id": "commons-gagarin",
+        "type": "remote",
+        "filename": "Gagarin_in_Sweden.jpg",
+        "mimeType": "image/jpeg",
+        "caption": "Yuri Gagarin",
+        "captionPl": "Jurij Gagarin",
+        "captionEn": "Yuri Gagarin",
+        "author": "Wikimedia Commons contributors",
+        "credit": "Wikimedia Commons contributors",
+        "license": "CC BY-SA 3.0",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Gagarin_in_Sweden.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Gagarin_in_Sweden.jpg",
         "sortOrder": 0,
         "isPrimary": true
       }
@@ -1257,7 +1314,10 @@
               "startDatePrecision": "year",
               "description": "Dedication of the temple of Athena on the Acropolis in Athens (completed c. 432 BCE)",
               "titlePl": "Partenon",
-              "titleEn": "Parthenon"
+              "titleEn": "Parthenon",
+              "mediaIds": [
+                "commons-parthenon"
+              ]
             },
             {
               "id": "hagia-sophia",
@@ -1291,7 +1351,10 @@
               "startDatePrecision": "year",
               "description": "Leonardo da Vinci paints the mural in Milan (c. 1495–1498)",
               "titlePl": "Ostatnia Wieczerza",
-              "titleEn": "The Last Supper"
+              "titleEn": "The Last Supper",
+              "mediaIds": [
+                "commons-last-supper"
+              ]
             },
             {
               "id": "pieta",
@@ -1324,9 +1387,6 @@
               "startDate": "1503",
               "startDatePrecision": "year",
               "description": "Leonardo da Vinci begins work on the portrait",
-              "mediaIds": [
-                "commons-ART"
-              ],
               "titlePl": "Mona Lisa",
               "titleEn": "Mona Lisa"
             },
@@ -1408,7 +1468,10 @@
               ],
               "startDate": "1642",
               "startDatePrecision": "year",
-              "description": "Rembrandt completes the group portrait"
+              "description": "Rembrandt completes the group portrait",
+              "mediaIds": [
+                "commons-night-watch"
+              ]
             },
             {
               "id": "taj-mahal",
@@ -1424,7 +1487,10 @@
               ],
               "startDate": "1653",
               "startDatePrecision": "year",
-              "description": "Completion of the main mausoleum in Agra"
+              "description": "Completion of the main mausoleum in Agra",
+              "mediaIds": [
+                "commons-taj-mahal"
+              ]
             },
             {
               "id": "meninas",
@@ -1440,7 +1506,10 @@
               ],
               "startDate": "1656",
               "startDatePrecision": "year",
-              "description": "Diego Velázquez paints the picture"
+              "description": "Diego Velázquez paints the picture",
+              "mediaIds": [
+                "commons-meninas"
+              ]
             },
             {
               "id": "pearl-earring",
@@ -2148,18 +2217,82 @@
     "projectTitleEn": "Music and Art — Humanity’s Greatest Works",
     "media": [
       {
-        "id": "commons-ART",
+        "id": "commons-parthenon",
         "type": "remote",
-        "filename": "Mona_Lisa,_by_L._da_Vinci,_from_C2RMF_retouched.jpg",
+        "filename": "The_Parthenon_in_Athens.jpg",
         "mimeType": "image/jpeg",
-        "caption": "Mona Lisa — Leonardo da Vinci",
-        "captionPl": "Mona Lisa — Leonardo da Vinci",
-        "captionEn": "Mona Lisa — Leonardo da Vinci",
+        "caption": "The Parthenon in Athens",
+        "captionPl": "Partenon w Atenach",
+        "captionEn": "The Parthenon in Athens",
+        "author": "Wikimedia Commons contributors",
+        "credit": "Wikimedia Commons contributors",
+        "license": "CC BY-SA 4.0",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_Parthenon_in_Athens.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Parthenon_in_Athens.jpg",
+        "sortOrder": 0,
+        "isPrimary": true
+      },
+      {
+        "id": "commons-last-supper",
+        "type": "remote",
+        "filename": "The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+        "mimeType": "image/jpeg",
+        "caption": "The Last Supper — Leonardo da Vinci",
+        "captionPl": "Ostatnia Wieczerza — Leonardo da Vinci",
+        "captionEn": "The Last Supper — Leonardo da Vinci",
         "author": "Wikimedia Commons contributors",
         "credit": "Wikimedia Commons contributors",
         "license": "Public domain",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Mona_Lisa%2C_by_L._da_Vinci%2C_from_C2RMF_retouched.jpg",
-        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Mona_Lisa%2C_by_L._da_Vinci%2C_from_C2RMF_retouched.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Last_Supper_-_Leonardo_Da_Vinci_-_High_Resolution_32x16.jpg",
+        "sortOrder": 0,
+        "isPrimary": true
+      },
+      {
+        "id": "commons-night-watch",
+        "type": "remote",
+        "filename": "The_Night_Watch_-_HD.jpg",
+        "mimeType": "image/jpeg",
+        "caption": "The Night Watch — Rembrandt",
+        "captionPl": "Straż nocna — Rembrandt",
+        "captionEn": "The Night Watch — Rembrandt",
+        "author": "Wikimedia Commons contributors",
+        "credit": "Wikimedia Commons contributors",
+        "license": "Public domain",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_Night_Watch_-_HD.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The_Night_Watch_-_HD.jpg",
+        "sortOrder": 0,
+        "isPrimary": true
+      },
+      {
+        "id": "commons-taj-mahal",
+        "type": "remote",
+        "filename": "Taj_Mahal_in_March_2004.jpg",
+        "mimeType": "image/jpeg",
+        "caption": "Taj Mahal",
+        "captionPl": "Taj Mahal",
+        "captionEn": "Taj Mahal",
+        "author": "Wikimedia Commons contributors",
+        "credit": "Wikimedia Commons contributors",
+        "license": "CC BY-SA 3.0",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_March_2004.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Taj_Mahal_in_March_2004.jpg",
+        "sortOrder": 0,
+        "isPrimary": true
+      },
+      {
+        "id": "commons-meninas",
+        "type": "remote",
+        "filename": "Las_Meninas,_by_Diego_Velázquez,_from_Prado_in_Google_Earth.jpg",
+        "mimeType": "image/jpeg",
+        "caption": "Las Meninas — Diego Velázquez",
+        "captionPl": "Las Meninas — Diego Velázquez",
+        "captionEn": "Las Meninas — Diego Velázquez",
+        "author": "Wikimedia Commons contributors",
+        "credit": "Wikimedia Commons contributors",
+        "license": "Public domain",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
         "sortOrder": 0,
         "isPrimary": true
       }
@@ -2198,11 +2331,11 @@
               "startDatePrecision": "day",
               "description": "Rada Regencyjna przekazuje władzę wojskową Piłsudskiemu; koniec zaborów",
               "category": "politics",
+              "titlePl": "Odzyskanie niepodległości",
+              "titleEn": "Regaining independence",
               "mediaIds": [
                 "commons-poland-modern"
-              ],
-              "titlePl": "Odzyskanie niepodległości",
-              "titleEn": "Regaining independence"
+              ]
             },
             {
               "id": "pilsudski-chief",
@@ -4497,10 +4630,7 @@
               ],
               "startDate": "1941-12-07",
               "startDatePrecision": "day",
-              "description": "Japan strikes the US base in Hawaii",
-              "mediaIds": [
-                "commons-pacific"
-              ]
+              "description": "Japan strikes the US base in Hawaii"
             },
             {
               "id": "hong-kong",
@@ -5801,10 +5931,7 @@
               "startDatePrecision": "day",
               "description": "Air battles over the United Kingdom, including No. 303 Squadron",
               "endDate": "1940-10-31",
-              "endDatePrecision": "day",
-              "mediaIds": [
-                "commons-sea-air"
-              ]
+              "endDatePrecision": "day"
             },
             {
               "id": "blitz",
@@ -5922,22 +6049,6 @@
         "isPrimary": true
       },
       {
-        "id": "commons-pacific",
-        "type": "remote",
-        "filename": "USS_Arizona_After_Pearl_Harbor.jpg",
-        "mimeType": "image/jpeg",
-        "caption": "USS Arizona after the Pearl Harbor attack",
-        "captionPl": "USS Arizona po ataku na Pearl Harbor",
-        "captionEn": "USS Arizona after the Pearl Harbor attack",
-        "author": "US Navy / Wikimedia Commons contributors",
-        "credit": "US Navy / Wikimedia Commons contributors",
-        "license": "Public domain",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:USS_Arizona_After_Pearl_Harbor.jpg",
-        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/USS_Arizona_After_Pearl_Harbor.jpg",
-        "sortOrder": 0,
-        "isPrimary": true
-      },
-      {
         "id": "commons-med-africa",
         "type": "remote",
         "filename": "Bundesarchiv_Bild_101I-785-0293-17,_Tobruk,_motorisierte_deutscher_Truppen.jpg",
@@ -5950,6 +6061,22 @@
         "license": "Public domain",
         "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-785-0293-17%2C_Tobruk%2C_motorisierte_deutscher_Truppen.jpg",
         "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Bundesarchiv_Bild_101I-785-0293-17%2C_Tobruk%2C_motorisierte_deutscher_Truppen.jpg",
+        "sortOrder": 0,
+        "isPrimary": true
+      },
+      {
+        "id": "commons-torch",
+        "type": "remote",
+        "filename": "Operation_Torch.jpg",
+        "mimeType": "image/jpeg",
+        "caption": "Operation Torch",
+        "captionPl": "Operacja Torch",
+        "captionEn": "Operation Torch",
+        "author": "US government",
+        "credit": "US government",
+        "license": "Public domain",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Operation_Torch.jpg",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Operation_Torch.jpg",
         "sortOrder": 0,
         "isPrimary": true
       },
@@ -5984,23 +6111,229 @@
         "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Yalta_Conference_(Churchill%2C_Roosevelt%2C_Stalin)_(B%26W).jpg",
         "sortOrder": 0,
         "isPrimary": true
-      },
-      {
-        "id": "commons-sea-air",
-        "type": "remote",
-        "filename": "Battle_of_Britain.jpg",
-        "mimeType": "image/jpeg",
-        "caption": "Pilots during the Battle of Britain",
-        "captionPl": "Piloci w czasie bitwy o Anglię",
-        "captionEn": "Pilots during the Battle of Britain",
-        "author": "Imperial War Museum / Wikimedia Commons contributors",
-        "credit": "Imperial War Museum / Wikimedia Commons contributors",
-        "license": "Public domain",
-        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Britain.jpg",
-        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Battle_of_Britain.jpg",
-        "sortOrder": 0,
-        "isPrimary": true
       }
     ]
+  },
+  {
+    "datasetVersion": "inventions-1",
+    "reviewDate": "2026-12-17",
+    "topic": "Inventions",
+    "period": "c. 3000 BCE-present",
+    "scope": "A starting set of milestones in writing, mechanics, energy, transport and computing. It is a reviewed overview, not a complete history.",
+    "license": "CC BY 4.0",
+    "project": {
+      "id": "showcase-inventions",
+      "title": "The history of inventions",
+      "createdAt": "2026-12-17T11:00:00Z",
+      "updatedAt": "2026-12-17T11:00:00Z",
+      "tracks": [
+        {
+          "id": "showcase-ancient",
+          "title": "Writing and mechanics",
+          "sortOrder": 0,
+          "events": [
+            {
+              "id": "showcase-invention-writing",
+              "trackId": "showcase-ancient",
+              "title": "Early writing systems emerge",
+              "category": "Writing",
+              "sources": [
+                {
+                  "citation": "World History Encyclopedia: Writing",
+                  "url": "https://www.worldhistory.org/writing/",
+                  "license": "CC BY-NC-SA"
+                }
+              ],
+              "startDate": "-3000",
+              "startDatePrecision": "year",
+              "description": "Writing developed independently in several cultures, including Mesopotamia and Egypt."
+            },
+            {
+              "id": "showcase-invention-paper",
+              "trackId": "showcase-ancient",
+              "title": "Papermaking becomes established",
+              "category": "Materials",
+              "sources": [
+                {
+                  "citation": "Britannica: Papermaking",
+                  "url": "https://www.britannica.com/topic/papermaking",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "105",
+              "startDatePrecision": "year",
+              "description": "Cai Lun is traditionally associated with an improved Chinese papermaking process."
+            },
+            {
+              "id": "showcase-invention-printing",
+              "trackId": "showcase-ancient",
+              "title": "Movable-type printing spreads",
+              "category": "Printing",
+              "sources": [
+                {
+                  "citation": "Britannica: Printing",
+                  "url": "https://www.britannica.com/technology/printing-publishing",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1450",
+              "startDatePrecision": "year",
+              "description": "Johannes Gutenberg's printing system expanded European book production."
+            }
+          ],
+          "titlePl": "Pismo i mechanika",
+          "titleEn": "Writing and Mechanics"
+        },
+        {
+          "id": "showcase-industrial",
+          "title": "Industry and transport",
+          "sortOrder": 1,
+          "events": [
+            {
+              "id": "showcase-invention-steam",
+              "trackId": "showcase-industrial",
+              "title": "Watt steam engine patented",
+              "category": "Energy",
+              "sources": [
+                {
+                  "citation": "Science Museum: James Watt",
+                  "url": "https://www.sciencemuseum.org.uk/objects-and-stories/james-watt-and-our-world",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1769",
+              "startDatePrecision": "year"
+            },
+            {
+              "id": "showcase-invention-locomotive",
+              "trackId": "showcase-industrial",
+              "title": "Steam locomotive enters regular use",
+              "category": "Transport",
+              "sources": [
+                {
+                  "citation": "National Railway Museum: Railways",
+                  "url": "https://www.railwaymuseum.org.uk/about-us",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1825",
+              "startDatePrecision": "year"
+            },
+            {
+              "id": "showcase-invention-telephone",
+              "trackId": "showcase-industrial",
+              "title": "Telephone patents are issued",
+              "category": "Communication",
+              "sources": [
+                {
+                  "citation": "Smithsonian: Telephone",
+                  "url": "https://www.si.edu/spotlight/telephone",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1876",
+              "startDatePrecision": "year"
+            },
+            {
+              "id": "showcase-invention-electricity",
+              "trackId": "showcase-industrial",
+              "title": "Commercial AC power spreads",
+              "category": "Energy",
+              "sources": [
+                {
+                  "citation": "IEEE: AC power history",
+                  "url": "https://spectrum.ieee.org/",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1896",
+              "startDatePrecision": "year"
+            }
+          ],
+          "titlePl": "Przemysł i transport",
+          "titleEn": "Industry and Transport"
+        },
+        {
+          "id": "showcase-computing",
+          "title": "Modern computing",
+          "sortOrder": 2,
+          "events": [
+            {
+              "id": "showcase-invention-transistor",
+              "trackId": "showcase-computing",
+              "title": "The transistor is demonstrated",
+              "category": "Electronics",
+              "sources": [
+                {
+                  "citation": "Nobel Prize: The transistor",
+                  "url": "https://www.nobelprize.org/prizes/physics/1956/summary/",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1947",
+              "startDatePrecision": "year"
+            },
+            {
+              "id": "showcase-invention-integrated-circuit",
+              "trackId": "showcase-computing",
+              "title": "Integrated circuit patented",
+              "category": "Electronics",
+              "sources": [
+                {
+                  "citation": "Computer History Museum: Integrated circuit",
+                  "url": "https://www.computerhistory.org/siliconengine/integrated-circuit-is-demonstrated/",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1959",
+              "startDatePrecision": "year"
+            },
+            {
+              "id": "showcase-invention-internet",
+              "trackId": "showcase-computing",
+              "title": "The Internet architecture is standardized",
+              "category": "Networks",
+              "sources": [
+                {
+                  "citation": "Internet Society: TCP/IP",
+                  "url": "https://www.internetsociety.org/internet/history-internet/brief-history-internet/",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1983",
+              "startDatePrecision": "year"
+            },
+            {
+              "id": "showcase-invention-www",
+              "trackId": "showcase-computing",
+              "title": "World Wide Web becomes public",
+              "category": "Networks",
+              "sources": [
+                {
+                  "citation": "CERN: The birth of the Web",
+                  "url": "https://home.cern/science/computing/birth-web",
+                  "license": "Copyrighted reference"
+                }
+              ],
+              "startDate": "1991",
+              "startDatePrecision": "year"
+            }
+          ],
+          "titlePl": "Nowoczesne komputerowe",
+          "titleEn": "Modern Computing"
+        }
+      ],
+      "titlePl": "Historia wynalazków",
+      "titleEn": "The History of Inventions"
+    },
+    "topicPl": "Wynalazki",
+    "topicEn": "Inventions",
+    "periodPl": "ok. 3000 p.n.e.–dziś",
+    "periodEn": "c. 3000 BCE–present",
+    "scopePl": "Kamienie milowe wynalazków w piśmie, mechanice, energii, transportie i informatyce.",
+    "scopeEn": "A focused timeline of milestones in writing, mechanics, energy, transport and computing.",
+    "projectTitlePl": "Historia wynalazków",
+    "projectTitleEn": "The History of Inventions",
+    "media": []
   }
 ]

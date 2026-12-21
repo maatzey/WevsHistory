@@ -31,11 +31,11 @@
             "startDatePrecision": "day",
             "description": "Rada Regencyjna przekazuje władzę wojskową Piłsudskiemu; koniec zaborów",
             "category": "politics",
+            "titlePl": "Odzyskanie niepodległości",
+            "titleEn": "Regaining independence",
             "mediaIds": [
               "commons-poland-modern"
-            ],
-            "titlePl": "Odzyskanie niepodległości",
-            "titleEn": "Regaining independence"
+            ]
           },
           {
             "id": "pilsudski-chief",

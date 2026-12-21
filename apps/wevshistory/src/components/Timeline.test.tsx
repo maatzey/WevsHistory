@@ -19,6 +19,8 @@ describe('Timeline', () => {
     getMediaByIdsMock.mockResolvedValue([])
     localStorage.removeItem('wevshistory-coincidence-open')
     localStorage.removeItem('wevshistory-photo-mode')
+    localStorage.removeItem('wevshistory-timeline-zoom')
+    localStorage.removeItem('wevshistory-timeline-pan')
   })
 
   it('opens the coincidence panel for a selected event and groups results by track', async () => {
@@ -115,6 +117,33 @@ describe('Timeline', () => {
     expect(screen.getByRole('heading', { name: 'Zdarzenia w tym czasie' })).toBeInTheDocument()
   })
 
+  it('includes generated showcase events in the all available track scope', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'local-track',
+      title: 'Local track',
+      sortOrder: 0,
+      events: [{
+        id: 'local-1543',
+        trackId: 'local-track',
+        title: 'Local 1543',
+        sources: [],
+        startDate: '1543',
+        startDatePrecision: 'year',
+      }],
+    }]
+    render(
+      <I18nProvider>
+        <Timeline tracks={tracks} />
+      </I18nProvider>,
+    )
+
+    await user.click(screen.getByRole('button', { name: /Local 1543, approximate point event/ }))
+    await user.click(screen.getByRole('radio', { name: 'Wszystkie dostępne linie' }))
+
+    expect(screen.getAllByText(/Fizyka i kosmos|Physics and Cosmos/).length).toBeGreaterThan(0)
+  })
+
   it('filters coincidence results and selects a result on the timeline', async () => {
     const user = userEvent.setup()
     const tracks: Track[] = [
@@ -157,7 +186,7 @@ describe('Timeline', () => {
     expect(screen.queryByText('Hidden track')).not.toBeInTheDocument()
     expect(screen.getByText('Brak innych zdarzeń w tym zakresie. Spróbuj większego okna bliskości lub zmień zakres linii.')).toBeInTheDocument()
 
-    await user.click(screen.getByRole('radio', { name: 'Wszystkie linie' }))
+    await user.click(screen.getByRole('radio', { name: 'Wszystkie dostępne linie' }))
     await user.click(screen.getByRole('button', { name: /Hidden match/ }))
     expect(screen.getByRole('status')).toHaveTextContent('Hidden match')
   })

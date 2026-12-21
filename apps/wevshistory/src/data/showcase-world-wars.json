@@ -700,10 +700,7 @@
             ],
             "startDate": "1941-12-07",
             "startDatePrecision": "day",
-            "description": "Japan strikes the US base in Hawaii",
-            "mediaIds": [
-              "commons-pacific"
-            ]
+            "description": "Japan strikes the US base in Hawaii"
           },
           {
             "id": "hong-kong",
@@ -2004,10 +2001,7 @@
             "startDatePrecision": "day",
             "description": "Air battles over the United Kingdom, including No. 303 Squadron",
             "endDate": "1940-10-31",
-            "endDatePrecision": "day",
-            "mediaIds": [
-              "commons-sea-air"
-            ]
+            "endDatePrecision": "day"
           },
           {
             "id": "blitz",
@@ -2125,22 +2119,6 @@
       "isPrimary": true
     },
     {
-      "id": "commons-pacific",
-      "type": "remote",
-      "filename": "USS_Arizona_After_Pearl_Harbor.jpg",
-      "mimeType": "image/jpeg",
-      "caption": "USS Arizona after the Pearl Harbor attack",
-      "captionPl": "USS Arizona po ataku na Pearl Harbor",
-      "captionEn": "USS Arizona after the Pearl Harbor attack",
-      "author": "US Navy / Wikimedia Commons contributors",
-      "credit": "US Navy / Wikimedia Commons contributors",
-      "license": "Public domain",
-      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:USS_Arizona_After_Pearl_Harbor.jpg",
-      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/USS_Arizona_After_Pearl_Harbor.jpg",
-      "sortOrder": 0,
-      "isPrimary": true
-    },
-    {
       "id": "commons-med-africa",
       "type": "remote",
       "filename": "Bundesarchiv_Bild_101I-785-0293-17,_Tobruk,_motorisierte_deutscher_Truppen.jpg",
@@ -2153,6 +2131,22 @@
       "license": "Public domain",
       "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-785-0293-17%2C_Tobruk%2C_motorisierte_deutscher_Truppen.jpg",
       "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Bundesarchiv_Bild_101I-785-0293-17%2C_Tobruk%2C_motorisierte_deutscher_Truppen.jpg",
+      "sortOrder": 0,
+      "isPrimary": true
+    },
+    {
+      "id": "commons-torch",
+      "type": "remote",
+      "filename": "Operation_Torch.jpg",
+      "mimeType": "image/jpeg",
+      "caption": "Operation Torch",
+      "captionPl": "Operacja Torch",
+      "captionEn": "Operation Torch",
+      "author": "US government",
+      "credit": "US government",
+      "license": "Public domain",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Operation_Torch.jpg",
+      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Operation_Torch.jpg",
       "sortOrder": 0,
       "isPrimary": true
     },
@@ -2185,22 +2179,6 @@
       "license": "Public domain",
       "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Yalta_Conference_(Churchill%2C_Roosevelt%2C_Stalin)_(B%26W).jpg",
       "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Yalta_Conference_(Churchill%2C_Roosevelt%2C_Stalin)_(B%26W).jpg",
-      "sortOrder": 0,
-      "isPrimary": true
-    },
-    {
-      "id": "commons-sea-air",
-      "type": "remote",
-      "filename": "Battle_of_Britain.jpg",
-      "mimeType": "image/jpeg",
-      "caption": "Pilots during the Battle of Britain",
-      "captionPl": "Piloci w czasie bitwy o Anglię",
-      "captionEn": "Pilots during the Battle of Britain",
-      "author": "Imperial War Museum / Wikimedia Commons contributors",
-      "credit": "Imperial War Museum / Wikimedia Commons contributors",
-      "license": "Public domain",
-      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Britain.jpg",
-      "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Battle_of_Britain.jpg",
       "sortOrder": 0,
       "isPrimary": true
     }

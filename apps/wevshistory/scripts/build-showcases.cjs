@@ -12,6 +12,7 @@ const legacyFiles = [
   'showcase-music-art.json',
   'showcase-buildings.json',
   'showcase-world-wars.json',
+  'showcase-tracks.json',
 ]
 
 const requiredColumns = [
