@@ -19,6 +19,8 @@ The start screen offers four reviewed showcase collections:
 
 Each collection is bundled as static, source-cited JSON and opens either read-only or as a separate editable local copy.
 
+Additional or updated collections can be maintained as CSV files in `showcases/csv/`. See [the CSV showcase guide](../../docs/showcase-csv.md).
+
 ## Public site and legal pages
 
 The default public route is a Polish/English product introduction. The application workspace is available at `#/app`; legal pages are available at `#/privacy`, `#/terms`, and `#/license`.

@@ -1,21 +1,23 @@
-import discoveries from '../data/showcase-discoveries.json'
-import musicArt from '../data/showcase-music-art.json'
-import buildings from '../data/showcase-buildings.json'
-import worldWars from '../data/showcase-world-wars.json'
+import showcaseData from '../data/showcases.generated.json'
 import { useI18n } from '../i18n'
+import type { ComparisonProject } from '../types/project'
 
-const showcases = [discoveries, musicArt, buildings, worldWars]
+const showcases = showcaseData
 
 interface StartScreenProps {
   onOpenExample: (showcaseId?: string) => void
   onCopyExample: (showcaseId?: string) => void
   onCreateBlank: () => void
+  localProjects?: ComparisonProject[]
+  onResumeProject?: (project: ComparisonProject) => void
 }
 
 export function StartScreen({
   onOpenExample,
   onCopyExample,
   onCreateBlank,
+  localProjects = [],
+  onResumeProject,
 }: StartScreenProps) {
   const { t, language } = useI18n()
   const showcaseLabels: Record<string, { topic: string; period: string; scope: string }> = {
@@ -51,6 +53,7 @@ export function StartScreen({
 
   return (
     <section className="start-screen" aria-labelledby="start-heading">
+      <div className="start-wrap">
       <div className="start-heading">
         <p className="eyebrow">{t('readyToCompare')}</p>
         <h1 id="start-heading">{t('startTitle')}</h1>
@@ -66,6 +69,33 @@ export function StartScreen({
           {t('createOwnHistory')}
         </button>
       </div>
+      {localProjects.length > 0 && (
+        <section className="local-projects" aria-labelledby="local-projects-heading">
+          <p className="showcase-section-label" id="local-projects-heading">
+            {t('localProjects')}
+          </p>
+          <div className="local-project-grid">
+            {localProjects.map((project) => {
+              const eventCount = project.tracks.reduce(
+                (total, track) => total + track.events.length,
+                0,
+              )
+              return (
+                <article className="local-project-card" key={project.id}>
+                  <div>
+                    <p className="showcase-index">{project.tracks.length} {t('tracks')}</p>
+                    <h2>{project.title || t('untitledComparison')}</h2>
+                    <p>{t('eventsCount', { count: eventCount })}</p>
+                  </div>
+                  <button type="button" onClick={() => onResumeProject?.(project)}>
+                    {t('continueComparison')}
+                  </button>
+                </article>
+              )
+            })}
+          </div>
+        </section>
+      )}
       <p className="showcase-section-label">{t('pickTimetrack')}</p>
       <div className="showcase-grid">
         {showcases.map((showcase, index) => {
@@ -80,6 +110,13 @@ export function StartScreen({
             className="showcase-card"
             key={localizedShowcase.project.id}
           >
+            <svg className="showcase-card-preview" viewBox="0 0 180 54" role="img" aria-label={t('timelinePreview')}>
+              <line x1="12" y1="27" x2="168" y2="27" />
+              <circle cx="42" cy="27" r="4" />
+              <circle cx="96" cy="27" r="4" />
+              <circle cx="146" cy="27" r="4" />
+              <path d="M42 23v-10M96 31v10M146 23v-10" />
+            </svg>
             <div>
               <p className="showcase-index">{String(index + 1).padStart(2, '0')}</p>
               <h2>{language === 'pl'
@@ -107,6 +144,7 @@ export function StartScreen({
           </article>
           )
         })}
+      </div>
       </div>
     </section>
   )

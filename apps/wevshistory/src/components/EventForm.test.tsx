@@ -1,9 +1,12 @@
-import { render, screen } from '@testing-library/react'
+import { useState } from 'react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { TimelineEvent } from '../types/event'
 import type { Track } from '../types/track'
+import type { MediaAsset } from '../types/media'
 import { EventForm } from './EventForm'
+import { Timeline } from './Timeline'
 
 const {
   addMediaMock,
@@ -39,6 +42,7 @@ const track: Track = {
 
 describe('EventForm', () => {
   beforeEach(() => {
+    localStorage.removeItem('wevshistory-photo-mode')
     addMediaMock.mockReset().mockResolvedValue(undefined)
     updateMediaMock.mockReset().mockResolvedValue(undefined)
     getMediaByIdsMock.mockReset().mockResolvedValue([])
@@ -163,6 +167,8 @@ describe('EventForm', () => {
     expect(await screen.findByText('Historical photograph')).toBeInTheDocument()
     expect(searchCommonsMock).toHaveBeenCalledWith('historical photograph')
     await user.click(screen.getByRole('button', { name: 'Dodaj do zdarzenia' }))
+    expect(screen.getByRole('button', { name: 'Dodano do zdarzenia' })).toBeDisabled()
+    expect(screen.getByRole('status')).toHaveTextContent('Zdjęcie dodano do formularza')
     await user.click(screen.getByRole('button', { name: 'Dodaj' }))
 
     expect(addMediaMock).toHaveBeenCalledWith(expect.objectContaining({
@@ -174,6 +180,89 @@ describe('EventForm', () => {
       license: 'CC BY-SA 4.0',
       sourcePageUrl: 'https://commons.wikimedia.org/wiki/File:Historical_photograph.jpg',
     }))
+    expect(screen.getByRole('status')).toHaveTextContent('Zdarzenie dodano do osi: Archive event.')
+    expect(screen.queryByDisplayValue('https://upload.wikimedia.org/thumb/historical.jpg/320px-historical.jpg'))
+      .not.toBeInTheDocument()
+  })
+
+  it('saves a Commons photograph and immediately shows its thumbnail on the timeline', async () => {
+    const user = userEvent.setup()
+    const storedAssets = new Map<string, MediaAsset>()
+    addMediaMock.mockImplementation(async (asset: MediaAsset) => {
+      storedAssets.set(asset.id, asset)
+    })
+    getMediaByIdsMock.mockImplementation(async (ids: string[]) =>
+      ids.flatMap((id) => {
+        const asset = storedAssets.get(id)
+        return asset ? [asset] : []
+      }),
+    )
+    searchCommonsMock.mockResolvedValue([{
+      pageId: 321,
+      title: 'File:Archive.jpg',
+      filePageUrl: 'https://commons.wikimedia.org/wiki/File:Archive.jpg',
+      thumbnailUrl: 'https://upload.wikimedia.org/archive.jpg',
+      imageUrl: 'https://upload.wikimedia.org/full.jpg',
+    }])
+
+    function TestWorkspace() {
+      const [tracks, setTracks] = useState<Track[]>([track])
+      return (
+        <>
+          <EventForm tracks={tracks} onSubmit={async (event) => {
+            setTracks([{ ...track, events: [...tracks[0].events, event] }])
+            return true
+          }} />
+          <Timeline tracks={tracks} />
+        </>
+      )
+    }
+
+    const { container } = render(<TestWorkspace />)
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Archive event')
+    await user.type(screen.getByLabelText('Data początku'), '1900')
+    await user.type(screen.getByLabelText('Słowa kluczowe'), 'archive')
+    await user.click(screen.getByRole('button', { name: 'Szukaj zdjęć' }))
+    await user.click(await screen.findByRole('button', { name: 'Dodaj do zdarzenia' }))
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+
+    await waitFor(() => {
+      expect(container.querySelector('.svg-photo-thumbnail image')).toHaveAttribute(
+        'href',
+        'https://upload.wikimedia.org/archive.jpg',
+      )
+    })
+    expect(storedAssets.size).toBe(1)
+
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Second event')
+    await user.type(screen.getByLabelText('Data początku'), '1901')
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+    expect(addMediaMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('shows a validation summary near the submit button', async () => {
+    const user = userEvent.setup()
+    render(<EventForm tracks={[track]} onSubmit={vi.fn()} />)
+
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Sprawdź wymagane pola wydarzenia')
+  })
+
+  it('keeps the form and reports a failed photo save', async () => {
+    const user = userEvent.setup()
+    const onSubmit = vi.fn()
+    addMediaMock.mockRejectedValue(new Error('Storage unavailable'))
+    render(<EventForm tracks={[track]} onSubmit={onSubmit} />)
+
+    await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Archive event')
+    await user.type(screen.getByLabelText('Data początku'), '1900')
+    await user.type(screen.getByLabelText('Adres obrazu'), 'https://example.test/photo.png')
+    await user.click(screen.getByRole('button', { name: 'Dodaj zdjęcie' }))
+    await user.click(screen.getByRole('button', { name: 'Dodaj' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Storage unavailable')
+    expect(screen.getByLabelText('Nazwa zdarzenia')).toHaveValue('Archive event')
+    expect(onSubmit).not.toHaveBeenCalled()
   })
 
   it('reorders and deletes photographs from the event editor', async () => {

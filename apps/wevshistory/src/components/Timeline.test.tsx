@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../i18n'
@@ -18,6 +18,7 @@ describe('Timeline', () => {
     getMediaByIdsMock.mockReset()
     getMediaByIdsMock.mockResolvedValue([])
     localStorage.removeItem('wevshistory-coincidence-open')
+    localStorage.removeItem('wevshistory-photo-mode')
   })
 
   it('opens the coincidence panel for a selected event and groups results by track', async () => {
@@ -700,7 +701,7 @@ describe('Timeline', () => {
     expect(container.querySelector('.svg-photo-thumbnail')).not.toBeInTheDocument()
   })
 
-  it('shows icons at zoomed-out levels and thumbnails after zooming in', async () => {
+  it('shows thumbnails at the default zoom when thumbnail mode is selected', async () => {
     const user = userEvent.setup()
     getMediaByIdsMock.mockResolvedValue([
       {
@@ -736,16 +737,85 @@ describe('Timeline', () => {
     }]
     const { container } = render(<Timeline tracks={tracks} />)
 
-    expect(container.querySelector('.svg-photo-icon')).toHaveAttribute('data-photo-count', '2')
-    expect(container.querySelector('.svg-photo-thumbnail')).not.toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
-    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
-    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
-    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
-    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
-    await user.click(screen.getByRole('button', { name: 'Powiększ' }))
+    await screen.findByLabelText('Miniatury zdjęć zdarzenia: 2')
+    expect(container.querySelector('.svg-photo-thumbnail image')).toHaveAttribute(
+      'href',
+      'https://example.test/photo.jpg',
+    )
     expect(container.querySelector('.svg-photo-icon')).not.toBeInTheDocument()
+
+    await user.selectOptions(screen.getByLabelText('Zdjęcia'), 'icon')
+    expect(container.querySelector('.svg-photo-icon')).toHaveAttribute('data-photo-count', '2')
+  })
+
+  it('refreshes a thumbnail when the existing photograph is edited', async () => {
+    const asset = {
+      id: 'photo-one',
+      type: 'remote' as const,
+      url: 'https://example.test/old.jpg',
+      mimeType: 'image/jpeg' as const,
+      sortOrder: 0,
+      isPrimary: true,
+    }
+    getMediaByIdsMock.mockResolvedValue([asset])
+    const tracks: Track[] = [{
+      id: 'track',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'event',
+        trackId: 'track',
+        title: 'Event',
+        sources: [],
+        startDate: '1900',
+        startDatePrecision: 'year',
+        mediaIds: ['photo-one'],
+      }],
+    }]
+    const { container, rerender } = render(<Timeline tracks={tracks} />)
+
+    await screen.findByLabelText('Miniatury zdjęć zdarzenia: 1')
+    getMediaByIdsMock.mockResolvedValue([{ ...asset, url: 'https://example.test/new.jpg' }])
+    rerender(<Timeline tracks={tracks} mediaVersion={1} />)
+
+    await waitFor(() => {
+      expect(container.querySelector('.svg-photo-thumbnail image')).toHaveAttribute(
+        'href',
+        'https://example.test/new.jpg',
+      )
+    })
+  })
+
+  it('marks the selected event thumbnail as selected for the pulse treatment', async () => {
+    const user = userEvent.setup()
+    getMediaByIdsMock.mockResolvedValue([{
+      id: 'photo-selected',
+      type: 'remote',
+      url: 'https://example.test/selected.jpg',
+      mimeType: 'image/jpeg',
+      sortOrder: 0,
+      isPrimary: true,
+    }])
+    const tracks: Track[] = [{
+      id: 'track',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'selected-photo-event',
+        trackId: 'track',
+        title: 'Selected photo',
+        sources: [],
+        startDate: '1900',
+        startDatePrecision: 'year',
+        mediaIds: ['photo-selected'],
+      }],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+
+    await screen.findByLabelText('Miniatury zdjęć zdarzenia: 1')
+    await user.click(screen.getByRole('button', { name: /Selected photo, approximate point event/ }))
+
+    expect(container.querySelector('.svg-photo-thumbnail')).toHaveAttribute('data-selected', 'true')
   })
 
   it('supports hiding photographs and selecting icon-only mode', async () => {

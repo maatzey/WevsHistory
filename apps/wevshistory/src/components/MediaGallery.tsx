@@ -5,9 +5,10 @@ import { useI18n } from '../i18n'
 
 interface MediaGalleryProps {
   mediaIds?: string[]
+  mediaVersion?: number
 }
 
-export function MediaGallery({ mediaIds }: MediaGalleryProps) {
+export function MediaGallery({ mediaIds, mediaVersion = 0 }: MediaGalleryProps) {
   const { t } = useI18n()
   const [assets, setAssets] = useState<MediaAsset[]>([])
   const [lightboxAsset, setLightboxAsset] = useState<MediaAsset | null>(null)
@@ -32,7 +33,7 @@ export function MediaGallery({ mediaIds }: MediaGalleryProps) {
     return () => {
       cancelled = true
     }
-  }, [mediaIdsKey, t])
+  }, [mediaIdsKey, mediaVersion, t])
 
   const localUrls = useMemo(() => {
     const urls = new Map<string, string>()

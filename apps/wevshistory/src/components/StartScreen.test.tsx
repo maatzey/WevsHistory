@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { StartScreen } from './StartScreen'
+import type { ComparisonProject } from '../types/project'
 
 describe('StartScreen', () => {
   it('shows the reviewed example and all start actions', async () => {
@@ -30,5 +31,35 @@ describe('StartScreen', () => {
     expect(onOpenExample).toHaveBeenCalledOnce()
     expect(onCopyExample).toHaveBeenCalledOnce()
     expect(onCreateBlank).toHaveBeenCalledOnce()
+  })
+
+  it('resumes a saved local project', async () => {
+    const user = userEvent.setup()
+    const project: ComparisonProject = {
+      id: 'saved-project',
+      title: 'Saved history',
+      createdAt: '2026-01-01T00:00:00.000Z',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+      tracks: [{
+        id: 'track',
+        title: 'Track',
+        sortOrder: 0,
+        events: [],
+      }],
+    }
+    const onResumeProject = vi.fn()
+    render(
+      <StartScreen
+        onOpenExample={vi.fn()}
+        onCopyExample={vi.fn()}
+        onCreateBlank={vi.fn()}
+        localProjects={[project]}
+        onResumeProject={onResumeProject}
+      />,
+    )
+
+    expect(screen.getByText('Lokalne projekty')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Kontynuuj porównanie' }))
+    expect(onResumeProject).toHaveBeenCalledWith(project)
   })
 })

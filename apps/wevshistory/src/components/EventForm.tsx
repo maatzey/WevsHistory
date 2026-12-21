@@ -63,6 +63,8 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
   const [mediaAssets, setMediaAssets] = useState<MediaAsset[]>([])
   const [newMediaIds, setNewMediaIds] = useState<Set<string>>(new Set())
   const [mediaError, setMediaError] = useState('')
+  const [formMessage, setFormMessage] = useState('')
+  const [saving, setSaving] = useState(false)
   const [remoteUrl, setRemoteUrl] = useState('')
   const [remoteCaption, setRemoteCaption] = useState('')
   const [remoteAuthor, setRemoteAuthor] = useState('')
@@ -242,6 +244,8 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
     }
     setMediaAssets(normalizeMediaOrder([...mediaAssets, asset]))
     setNewMediaIds((ids) => new Set([...ids, id]))
+    setMediaError('')
+    setFormMessage(t('photoAttachedSaveEvent'))
   }
 
   function moveMedia(assetId: string, offset: number) {
@@ -274,6 +278,8 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (saving) return
+    setFormMessage('')
     const base = {
       id: initialEvent?.id ?? crypto.randomUUID(),
       trackId,
@@ -311,6 +317,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
     }
 
     setMediaError('')
+    setSaving(true)
     const addedAssets = mediaAssets.filter((asset) => newMediaIds.has(asset.id))
     const existingAssets = mediaAssets.filter((asset) => !newMediaIds.has(asset.id))
     const addedSuccessfully: string[] = []
@@ -324,37 +331,60 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
       }
     } catch (mediaOperationError) {
       if (addedSuccessfully.length) {
-        await deleteMediaByIds(addedSuccessfully).catch(() => undefined)
+        await deleteMediaByIds(addedSuccessfully).catch((cleanupError: unknown) => {
+          console.error('Could not remove unsaved media.', cleanupError)
+        })
       }
       setMediaError(mediaOperationError instanceof Error
         ? mediaOperationError.message
         : t('mediaSaveFailed'))
+      setSaving(false)
       return
     }
 
     const removedMediaIds = (initialEvent?.mediaIds ?? [])
       .filter((mediaId) => !mediaAssets.some((asset) => asset.id === mediaId))
     setIssues([])
-    const saved = await onSubmit(candidate, removedMediaIds)
-    if (!saved) {
+    let saved: boolean
+    try {
+      saved = await onSubmit(candidate, removedMediaIds)
+    } catch (submitError) {
       if (addedSuccessfully.length) {
-        await deleteMediaByIds(addedSuccessfully).catch(() => undefined)
+        await deleteMediaByIds(addedSuccessfully).catch((cleanupError: unknown) => {
+          console.error('Could not remove unsaved media.', cleanupError)
+        })
       }
-      setMediaError(t('mediaSaveFailed'))
+      setMediaError(submitError instanceof Error ? submitError.message : t('mediaSaveFailed'))
+      setSaving(false)
       return
     }
+    if (!saved) {
+      if (addedSuccessfully.length) {
+        await deleteMediaByIds(addedSuccessfully).catch((cleanupError: unknown) => {
+          console.error('Could not remove unsaved media.', cleanupError)
+        })
+      }
+      setMediaError(t('mediaSaveFailed'))
+      setSaving(false)
+      return
+    }
+    setSaving(false)
+    setFormMessage(t('eventSavedConfirmation', { title: candidate.title }))
     setTitle('')
     setDescription('')
     setCategory('')
     setCitation('')
     setStartDate('')
     setEndDate('')
+    setMediaAssets([])
+    setNewMediaIds(new Set())
   }
 
   return (
     <form
       className="event-form"
       onSubmit={submit}
+      noValidate
       aria-label={initialEvent ? t('editEvent') : t('addEvent')}
     >
       <label htmlFor="event-track">{t('historyTrack')}</label>
@@ -483,7 +513,7 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
 
       <section className="event-media-editor" aria-label={t('photographs')}>
         <h4>{t('photographs')}</h4>
-        {mediaError && <p className="media-error" role="alert">{mediaError}</p>}
+        {mediaError && <p className="media-error">{mediaError}</p>}
 
         <label htmlFor="event-local-media">{t('addLocalPhotographs')}</label>
         <input
@@ -545,8 +575,14 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
                   <a href={result.filePageUrl} target="_blank" rel="noreferrer">
                     {t('commonsFilePage')}
                   </a>
-                  <button type="button" onClick={() => attachCommonsResult(result)}>
-                    {t('attachPhotograph')}
+                  <button
+                    type="button"
+                    disabled={mediaAssets.some((asset) => asset.sourcePageUrl === result.filePageUrl)}
+                    onClick={() => attachCommonsResult(result)}
+                  >
+                    {mediaAssets.some((asset) => asset.sourcePageUrl === result.filePageUrl)
+                      ? t('photographAttached')
+                      : t('attachPhotograph')}
                   </button>
                 </article>
               ))}
@@ -624,8 +660,13 @@ export function EventForm({ tracks, initialEvent, onCancel, onSubmit }: EventFor
         </div>
       )}
 
-      <button type="submit" disabled={!tracks.length}>
-        {initialEvent ? t('update') : t('add')}
+      {issues.length > 0 && (
+        <p className="field-error" role="alert">{t('eventFormCheckFields')}</p>
+      )}
+      {mediaError && <p className="media-error" role="alert">{mediaError}</p>}
+      {formMessage && <p className="event-form-message" role="status">{formMessage}</p>}
+      <button type="submit" disabled={!tracks.length || saving}>
+        {saving ? t('savingEvent') : initialEvent ? t('update') : t('add')}
       </button>
       {onCancel && (
         <button type="button" className="secondary-button" onClick={onCancel}>

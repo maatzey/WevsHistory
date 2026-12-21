@@ -69,6 +69,10 @@ Licenses:
 
 The default GitHub Pages route is a Polish/English product introduction. The existing application is available at `#/app`. Privacy, Terms and License/Copyright pages are available at `#/privacy`, `#/terms`, and `#/license`. Hash routes remain compatible with static GitHub Pages hosting and refreshes.
 
+## Managing timetrack showcases
+
+Reviewed timetrack collections can be updated or added through CSV files in `apps/wevshistory/showcases/csv/`. The build or development server converts these files into static showcase data. See [the CSV showcase guide](docs/showcase-csv.md) for the columns, localization fields, validation rules and update workflow.
+
 ## Licensing status
 
 No open-source license has been selected for the We vs History source code. Until the repository owner publishes an explicit licensing decision, do not assume that the code may be reused or redistributed.

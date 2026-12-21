@@ -19,7 +19,6 @@ import type { MediaAsset } from '../types/media'
 import { findCoincidentEvents, type CoincidenceTrackScope } from '../utils/coincidence'
 
 type PhotoMode = 'hide' | 'icon' | 'thumbnail'
-const THUMBNAIL_ZOOM_THRESHOLD = 1.25
 
 const UNCATEGORIZED = 'Uncategorized'
 interface TimelineProps {
@@ -28,6 +27,7 @@ interface TimelineProps {
   editingEventId?: string
   hiddenTrackIds?: Set<string>
   leadingTrackId?: string
+  mediaVersion?: number
 }
 
 function eventDateLabel(event: TimelineEvent) {
@@ -103,6 +103,7 @@ export function Timeline({
   editingEventId,
   hiddenTrackIds = new Set(),
   leadingTrackId,
+  mediaVersion = 0,
 }: TimelineProps) {
   const { t } = useI18n()
   const [zoom, setZoom] = useState(1)
@@ -166,18 +167,22 @@ export function Timeline({
     return () => mediaQuery.removeEventListener('change', updateCompactTimeline)
   }, [])
 
-  const effectivePhotoMode: PhotoMode =
-    photoMode === 'hide'
-      ? 'hide'
-      : photoMode === 'icon' || zoom < THUMBNAIL_ZOOM_THRESHOLD
-        ? 'icon'
-        : 'thumbnail'
+  const effectivePhotoMode = photoMode
   const visibleMediaIds = Array.from(new Set(
     tracks.flatMap((track) =>
       track.events.flatMap((event) => event.mediaIds ?? []),
     ),
   ))
   const visibleMediaIdsKey = visibleMediaIds.join('\u0000')
+
+  useEffect(() => {
+    photoAssetCache.current.clear()
+    photoUrlCache.current.forEach((url) => {
+      if (typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(url)
+    })
+    photoUrlCache.current.clear()
+    setFailedPhotoIds(new Set())
+  }, [mediaVersion])
 
   useEffect(() => {
     if (effectivePhotoMode !== 'thumbnail') return
@@ -210,7 +215,7 @@ export function Timeline({
     return () => {
       cancelled = true
     }
-  }, [effectivePhotoMode, t, visibleMediaIdsKey])
+  }, [effectivePhotoMode, mediaVersion, t, visibleMediaIdsKey])
 
   useEffect(() => () => {
     photoUrlCache.current.forEach((url) => {
@@ -348,8 +353,6 @@ export function Timeline({
     event: TimelineEvent,
     markerX: number,
     laneY: number,
-    labelX: number,
-    labelWidth: number,
     labelY: number,
   ) {
     const mediaIds = event.mediaIds
@@ -392,11 +395,13 @@ export function Timeline({
     if (!primary) return renderIcon()
 
     const thumbnailSize = 34
-    const preferredX = labelX + labelWidth + 6
-    const thumbnailX = preferredX + thumbnailSize <= plotLeft + plotWidth
-      ? preferredX
-      : Math.max(plotLeft, labelX - thumbnailSize - 6)
-    const thumbnailY = Math.max(axisTop - 8, labelY - thumbnailSize - 4)
+    const thumbnailX = Math.min(
+      plotLeft + plotWidth - thumbnailSize,
+      Math.max(plotLeft, markerX - thumbnailSize / 2),
+    )
+    const thumbnailY = laneY - 58 >= axisTop - axisTopExtension
+      ? laneY - 58
+      : labelY - thumbnailSize - 8
     const imageUrl = primary.type === 'local'
       ? photoUrlCache.current.get(primary.id)
       : primary.url
@@ -405,27 +410,30 @@ export function Timeline({
       <g
         className="svg-photo-thumbnail"
         data-photo-count={mediaIds.length}
+        data-selected={selectedEventId === event.id ? 'true' : 'false'}
         transform={`translate(${thumbnailX} ${thumbnailY})`}
         aria-label={t('eventPhotosThumbnail', { count: mediaIds.length })}
       >
-        <rect width={thumbnailSize} height={thumbnailSize} rx="4" fill="#efede7" stroke="#77736d" />
-        {imageUrl && (
-          <image
-            href={imageUrl}
-            x="2"
-            y="2"
-            width={thumbnailSize - 4}
-            height={thumbnailSize - 4}
-            preserveAspectRatio="xMidYMid slice"
-            onError={() => setFailedPhotoIds((current) => new Set(current).add(primary.id))}
-          />
-        )}
-        {extraCount > 0 && (
-          <g transform={`translate(${thumbnailSize - 5} ${thumbnailSize - 5})`}>
-            <circle r="8" fill="#24211e" />
-            <text x="0" y="3" textAnchor="middle" className="svg-photo-count">+{extraCount}</text>
+        <g className="svg-photo-thumbnail-pulse">
+          <rect width={thumbnailSize} height={thumbnailSize} rx="4" fill="#efede7" stroke="#77736d" />
+          {imageUrl && (
+            <image
+              href={imageUrl}
+              x="2"
+              y="2"
+              width={thumbnailSize - 4}
+              height={thumbnailSize - 4}
+              preserveAspectRatio="xMidYMid slice"
+              onError={() => setFailedPhotoIds((current) => new Set(current).add(primary.id))}
+            />
+          )}
+          {extraCount > 0 && (
+            <g transform={`translate(${thumbnailSize - 5} ${thumbnailSize - 5})`}>
+              <circle r="8" fill="#24211e" />
+              <text x="0" y="3" textAnchor="middle" className="svg-photo-count">+{extraCount}</text>
+            </g>
+          )}
           </g>
-        )}
       </g>
     )
   }
@@ -1096,8 +1104,6 @@ export function Timeline({
                             event,
                             periodLeft,
                             laneY,
-                            periodLabelX,
-                            periodPlacement.width,
                             labelY,
                           )}
                         </>
@@ -1164,8 +1170,6 @@ export function Timeline({
                           event,
                           startX,
                           laneY,
-                          pointPlacement.x,
-                          pointPlacement.width,
                           labelY,
                         )}
                       </>
@@ -1351,7 +1355,7 @@ export function Timeline({
               ) : source.citation}
             </span>
           ))}
-          <MediaGallery mediaIds={selectedEvent.mediaIds} />
+          <MediaGallery mediaIds={selectedEvent.mediaIds} mediaVersion={mediaVersion} />
           {selectedEvent.id.startsWith('showcase-') && (
             <button type="button" onClick={downloadCorrectionProposal}>
               {t('correctionProposal')}

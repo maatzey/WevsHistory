@@ -69,10 +69,10 @@ main {
 
 .start-screen {
   position: relative;
-  min-height: calc(100vh - 140px);
+  min-height: calc(100svh - 76px);
   display: grid;
   align-content: start;
-  padding: clamp(2.5rem, 5vw, 4.5rem) 0;
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
 }
 
 .start-heading h1 {
@@ -126,6 +126,32 @@ main {
   background: var(--surface);
   padding: 1rem;
   transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.start-wrap,
+.wrap {
+  width: min(100% - 8rem, 1440px);
+  margin-inline: auto;
+}
+
+.start-wrap {
+  padding: 0;
+}
+
+.showcase-card-preview {
+  width: 100%;
+  height: 96px;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+  fill: var(--rust);
+  stroke: var(--line-strong);
+  stroke-width: 1.25;
+}
+
+.showcase-card-preview circle,
+.showcase-card-preview path {
+  fill: var(--rust);
+  stroke: var(--rust);
 }
 
 .showcase-card:hover {
@@ -298,6 +324,52 @@ main {
 .copy-action {
   background: var(--surface);
   color: var(--ink);
+}
+
+.local-projects {
+  margin: 0.25rem 0 1.25rem;
+}
+
+.local-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.local-project-card {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.85rem;
+}
+
+.local-project-card h2 {
+  margin: 0 0 0.35rem;
+  overflow-wrap: anywhere;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.local-project-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.local-project-card button {
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.55rem 0.7rem;
+  white-space: nowrap;
 }
 
 
@@ -1014,6 +1086,16 @@ h2 {
   line-height: 1.35;
 }
 
+.event-form-message {
+  margin: 0;
+  border-left: 3px solid #287a4b;
+  background: #edf7ef;
+  color: #16482a;
+  padding: 0.65rem;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
 .track-event-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1322,6 +1404,29 @@ h2 {
 .svg-photo-thumbnail {
   pointer-events: none;
   vector-effect: non-scaling-stroke;
+}
+
+.svg-photo-thumbnail-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.timeline-svg [role="button"]:focus-visible .svg-point-exact,
+.timeline-svg [role="button"]:focus-visible .svg-point-approximate,
+.timeline-svg [role="button"]:focus-visible .svg-period {
+  filter: drop-shadow(0 0 4px rgb(185 28 28 / 85%));
+  stroke: #b91c1c;
+  stroke-width: 3;
+}
+
+.svg-photo-thumbnail[data-selected="true"] .svg-photo-thumbnail-pulse {
+  animation: selected-photo-pulse 700ms ease-out 1;
+}
+
+@keyframes selected-photo-pulse {
+  0% { transform: scale(1); }
+  48% { transform: scale(1.3); }
+  100% { transform: scale(1); }
 }
 
 .svg-photo-count {
@@ -2032,6 +2137,11 @@ h2 {
 }
 
 @media (max-width: 760px) {
+  .wrap,
+  .start-wrap {
+    width: calc(100% - 1.5rem);
+  }
+
   .header-note {
     display: none;
   }
@@ -2056,13 +2166,38 @@ h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .local-project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .local-project-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .local-project-card button {
+    width: 100%;
+  }
+
   .timeline-controls {
-    grid-template-columns: 44px 44px 44px 44px 44px;
+    grid-template-columns: repeat(5, minmax(44px, 44px));
     justify-content: space-between;
   }
 
   .timeline-photo-setting {
     grid-column: 1 / -1;
+  }
+
+  .timeline-coincidence-button {
+    grid-column: 1 / -1;
+    font-size: 0.72rem !important;
+  }
+
+  .timeline-controls button {
+    width: 44px;
+  }
+
+  .timeline-controls .timeline-coincidence-button {
+    width: 100%;
   }
 
   .coincidence-header,
@@ -2140,6 +2275,49 @@ h2 {
     grid-template-columns: 1fr;
   }
 
+  .workspace-grid,
+  .tracks-panel,
+  .timeline-panel {
+    min-width: 0;
+  }
+
+  .tracks-panel,
+  .timeline-panel {
+    padding: 0.75rem;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+  }
+
+  .panel-heading h2,
+  .workspace-intro h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .commons-results {
+    grid-template-columns: 1fr;
+  }
+
+  .media-editor-list,
+  .media-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .media-order-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .media-order-actions button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .media-delete-button {
+    grid-column: 1 / -1;
+  }
+
   .workspace-grid .timeline-panel {
     order: -1;
   }
@@ -2174,8 +2352,92 @@ h2 {
     width: min(100% - 1.5rem, 1440px);
   }
 
+  .site-header {
+    width: calc(100% - 2rem);
+  }
+
+  .site-header .site-brand {
+    max-width: 76px;
+  }
+
+  .site-header .site-brand span {
+    display: none;
+  }
+
+  .site-nav {
+    min-width: 0;
+  }
+
+  .site-header-cta {
+    width: 44px;
+    min-width: 44px;
+  }
+
   .showcase-grid {
     grid-template-columns: 1fr;
+  }
+
+  .showcase-card .start-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase-card .start-actions button {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    min-height: 44px;
+  }
+
+  .project-field,
+  .project-field input {
+    width: 100%;
+    max-width: none;
+  }
+
+  .workspace-intro {
+    padding-inline: 0;
+  }
+
+  .timeline-controls {
+    width: 100%;
+  }
+
+  .timeline-coincidence-button {
+    height: 44px;
+  }
+
+  .event-form fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .event-form fieldset label {
+    min-width: 0;
+  }
+
+  .commons-media-search,
+  .remote-media-fields {
+    min-width: 0;
+  }
+
+  .media-order-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .media-delete-button {
+    grid-column: 1;
+  }
+
+  .timeline-summary button {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .timeline-summary-header {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .timeline-summary button > span:nth-child(2),
+  .timeline-summary-header span:nth-child(2) {
+    overflow-wrap: anywhere;
   }
 
   .start-screen {
@@ -2232,6 +2494,8 @@ h2 {
   *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -2330,7 +2594,7 @@ h2 {
 
 .landing-hero {
   width: min(100% - 2.5rem, 1440px);
-  min-height: min(720px, calc(100vh - 76px));
+  min-height: calc(100svh - 76px);
   display: grid;
   grid-template-columns: minmax(280px, 0.78fr) minmax(520px, 1.22fr);
   align-items: center;

@@ -217,7 +217,7 @@ describe('application shell', () => {
     await user.click(screen.getByRole('button', { name: 'Dodaj' }))
 
     await waitFor(() => {
-      expect(screen.getByRole('status')).toHaveTextContent('Founding dodano do porównania.')
+      expect(screen.getByText('Founding dodano do porównania.')).toBeInTheDocument()
     })
   })
 

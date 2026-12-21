@@ -4,10 +4,7 @@ import { TrackEditor } from './components/TrackEditor'
 import { EventForm } from './components/EventForm'
 import { ImportExportPanel } from './components/ImportExportPanel'
 import { StartScreen } from './components/StartScreen'
-import discoveriesData from './data/showcase-discoveries.json'
-import musicArtData from './data/showcase-music-art.json'
-import buildingsData from './data/showcase-buildings.json'
-import worldWarsData from './data/showcase-world-wars.json'
+import showcaseData from './data/showcases.generated.json'
 import type { Track } from './types/track'
 import type { TimelineEvent } from './types/event'
 import type { ComparisonProject } from './types/project'
@@ -35,6 +32,7 @@ function WorkspaceApp() {
   const [trackNameError, setTrackNameError] = useState('')
   const [message, setMessage] = useState('')
   const [editingEvent, setEditingEvent] = useState<TimelineEvent | undefined>()
+  const [mediaVersion, setMediaVersion] = useState(0)
   const [projectId, setProjectId] = useState<string>(() => crypto.randomUUID())
   const [createdAt, setCreatedAt] = useState(() => new Date().toISOString())
   const [projectPersisted, setProjectPersisted] = useState(false)
@@ -46,9 +44,11 @@ function WorkspaceApp() {
   const [isEditorCollapsed, setIsEditorCollapsed] = useState(false)
   const [hiddenTrackIds, setHiddenTrackIds] = useState<Set<string>>(new Set())
   const [leadingTrackId, setLeadingTrackId] = useState<string | undefined>()
+  const [savedProjects, setSavedProjects] = useState<ComparisonProject[]>([])
   useEffect(() => {
     readAllProjects()
       .then((projects) => {
+        setSavedProjects(projects)
         if (projects.length) {
           const project = projects[0]
           setProjectId(project.id)
@@ -72,6 +72,21 @@ function WorkspaceApp() {
         )
       })
   }, [t])
+
+  function resumeProject(project: ComparisonProject) {
+    setProjectId(project.id)
+    setProjectTitle(project.title)
+    setCreatedAt(project.createdAt)
+    setTracks(project.tracks)
+    setProjectPersisted(true)
+    setReadOnlyExample(false)
+    setShowcaseDatasetVersion(undefined)
+    setHiddenTrackIds(new Set())
+    setLeadingTrackId(undefined)
+    setShowStartScreen(false)
+    setStorageState('ready')
+    setStorageMessage(t('projectRestored'))
+  }
 
   async function persistProject(title: string, nextTracks: Track[]) {
     const project: ComparisonProject = {
@@ -173,8 +188,8 @@ function WorkspaceApp() {
   }
 
   function openShowcase(editable: boolean, showcaseId = 'showcase-discoveries') {
-    const showcase = [discoveriesData, musicArtData, buildingsData, worldWarsData]
-      .find((item) => item.project.id === showcaseId) ?? discoveriesData
+    const showcase = showcaseData
+      .find((item) => item.project.id === showcaseId) ?? showcaseData[0]
     const showcaseMedia = ('media' in showcase ? showcase.media : []) as MediaAsset[]
     void syncMediaAssets(showcaseMedia).catch(() => undefined)
     setHiddenTrackIds(new Set())
@@ -207,7 +222,7 @@ function WorkspaceApp() {
   }
 
   function addShowcaseTracks(showcaseId: string) {
-    const showcase = [discoveriesData, musicArtData, buildingsData, worldWarsData]
+    const showcase = showcaseData
       .find((item) => item.project.id === showcaseId)
     if (!showcase) return
 
@@ -305,10 +320,12 @@ function WorkspaceApp() {
           ? { ...track, events: [...track.events, event] }
           : track,
     )
-    setTracks(nextTracks)
-    setMessage(t('eventAdded', { title: event.title }))
+    if (!event.mediaIds?.length) setTracks(nextTracks)
     const saved = await persistProject(projectTitle, nextTracks)
-    return saved || !(event.mediaIds?.length)
+    if (!saved && event.mediaIds?.length) return false
+    if (event.mediaIds?.length) setTracks(nextTracks)
+    setMessage(t('eventAdded', { title: event.title }))
+    return true
   }
 
   async function updateEvent(event: TimelineEvent) {
@@ -322,15 +339,24 @@ function WorkspaceApp() {
           ? [...track.events.filter((item) => item.id !== event.id), event]
           : track.events.filter((item) => item.id !== event.id),
       }))
-    setTracks(nextTracks)
-    setMessage(t('eventUpdated', { title: event.title }))
+    if (!event.mediaIds?.length) setTracks(nextTracks)
     const saved = await persistProject(projectTitle, nextTracks)
     if (!saved) {
       if (event.mediaIds?.length) return false
       setEditingEvent(undefined)
+      setMessage(t('eventUpdated', { title: event.title }))
       return true
     }
-    await deleteUnreferencedMedia(removedMediaIds, nextTracks)
+    if (event.mediaIds?.length) setTracks(nextTracks)
+    setMediaVersion((version) => version + 1)
+    try {
+      await deleteUnreferencedMedia(removedMediaIds, nextTracks)
+    } catch (error) {
+      setStorageState('error')
+      setStorageMessage(
+        `${t('mediaCleanupFailed')}${error instanceof Error ? ` ${error.message}` : ''}`,
+      )
+    }
     setEditingEvent(undefined)
     setMessage(t('eventUpdated', { title: event.title }))
     return true
@@ -389,12 +415,14 @@ function WorkspaceApp() {
         </div>
       </header>
 
-      <main>
+      <main className="wrap">
         {showStartScreen ? (
           <StartScreen
             onOpenExample={(showcaseId) => openShowcase(false, showcaseId)}
             onCopyExample={(showcaseId) => openShowcase(true, showcaseId)}
             onCreateBlank={createBlankProject}
+            localProjects={savedProjects}
+            onResumeProject={resumeProject}
           />
         ) : (
           <>
@@ -444,10 +472,7 @@ function WorkspaceApp() {
               tracks={tracks}
               error={trackNameError}
               showcaseOptions={[
-                discoveriesData,
-                musicArtData,
-                buildingsData,
-                worldWarsData,
+                ...showcaseData,
               ].map((showcase) => ({
                 id: showcase.project.id,
                 title: showcase.topic,
@@ -527,6 +552,7 @@ function WorkspaceApp() {
             </div>
             <Timeline
               tracks={tracks}
+              mediaVersion={mediaVersion}
               datasetVersion={showcaseDatasetVersion}
               editingEventId={editingEvent?.id}
               hiddenTrackIds={hiddenTrackIds}
