@@ -1253,19 +1253,36 @@ export function Timeline({
                 {t('visibleTracks')}
               </label>
             </fieldset>
-            <label>
-              <span>{t('coincidenceDateMode')}</span>
-              <select
-                value={coincidenceDateMode}
-                onChange={(event) => setCoincidenceDateMode(
-                  event.target.value as 'exact' | 'day' | 'proximity',
-                )}
-              >
-                <option value="exact">{t('exactDate')}</option>
-                <option value="day">{t('oneDayRange')}</option>
-                <option value="proximity">{t('proximityByYears')}</option>
-              </select>
-            </label>
+            <fieldset className="coincidence-date-mode">
+              <legend>{t('coincidenceDateMode')}</legend>
+              <label>
+                <input
+                  type="radio"
+                  name="coincidence-date-mode"
+                  checked={coincidenceDateMode === 'exact'}
+                  onChange={() => setCoincidenceDateMode('exact')}
+                />
+                {t('exactDate')}
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="coincidence-date-mode"
+                  checked={coincidenceDateMode === 'day'}
+                  onChange={() => setCoincidenceDateMode('day')}
+                />
+                {t('oneDayRange')}
+              </label>
+              <label>
+                <input
+                  type="radio"
+                  name="coincidence-date-mode"
+                  checked={coincidenceDateMode === 'proximity'}
+                  onChange={() => setCoincidenceDateMode('proximity')}
+                />
+                {t('proximityByYears')}
+              </label>
+            </fieldset>
             {coincidenceDateMode === 'proximity' && (
             <label>
               <span>{t('temporalProximityWindow')}</span>

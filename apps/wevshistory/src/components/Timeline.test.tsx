@@ -117,6 +117,33 @@ describe('Timeline', () => {
     expect(screen.getByRole('heading', { name: 'Zdarzenia w tym czasie' })).toBeInTheDocument()
   })
 
+  it('shows exact date and one-day coincidence choices', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'track-a',
+      title: 'Track A',
+      sortOrder: 0,
+      events: [{
+        id: 'anchor',
+        trackId: 'track-a',
+        title: 'Selected',
+        sources: [],
+        startDate: '2000-05-10',
+        startDatePrecision: 'day',
+      }],
+    }]
+    render(<I18nProvider><Timeline tracks={tracks} /></I18nProvider>)
+
+    await user.click(screen.getByRole('button', { name: /Selected, point event/ }))
+
+    expect(screen.getByRole('radio', { name: 'Dokładna data' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Data ±1 dzień' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Bliskość w latach' })).toBeChecked()
+
+    await user.click(screen.getByRole('radio', { name: 'Data ±1 dzień' }))
+    expect(screen.getByRole('radio', { name: 'Data ±1 dzień' })).toBeChecked()
+  })
+
   it('includes generated showcase events in the all available track scope', async () => {
     const user = userEvent.setup()
     const tracks: Track[] = [{

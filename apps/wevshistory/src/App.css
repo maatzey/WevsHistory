@@ -1688,6 +1688,36 @@ h2 {
   padding-top: 0.55rem;
 }
 
+.coincidence-date-mode {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  min-width: 0;
+  border: 1px solid var(--line) !important;
+  background: var(--paper);
+  padding: 0.45rem !important;
+}
+
+.coincidence-date-mode legend {
+  padding: 0 0.25rem;
+}
+
+.coincidence-date-mode label {
+  min-height: 40px;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.45rem;
+  text-align: center;
+}
+
+.coincidence-date-mode label:has(input:checked) {
+  border-color: #b91c1c;
+  background: #fff4f1;
+  color: #8a2f20;
+  font-weight: 700;
+}
+
 .coincidence-controls fieldset {
   display: flex;
   gap: 0.65rem;
@@ -2226,6 +2256,10 @@ h2 {
 
   .coincidence-controls fieldset {
     flex-wrap: wrap;
+  }
+
+  .coincidence-date-mode {
+    grid-template-columns: 1fr;
   }
 
   .coincidence-result-list {
