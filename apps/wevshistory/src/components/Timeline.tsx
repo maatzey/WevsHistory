@@ -812,12 +812,6 @@ export function Timeline({
     window.localStorage.setItem('wevshistory-coincidence-open', String(open))
   }
 
-  function matchTypeLabel(matchType: 'exact' | 'period' | 'proximity') {
-    if (matchType === 'exact') return t('exactMatch')
-    if (matchType === 'period') return t('periodOverlap')
-    return t('temporalProximity')
-  }
-
   return (
     <div className="timeline-lanes">
       {scale && (
@@ -1210,12 +1204,11 @@ export function Timeline({
           <div className="coincidence-header">
             <div>
               <p className="eyebrow">{t('coincidenceWindow')}</p>
-              <h3 id="coincidence-heading">{t('coincidenceAtDate')}</h3>
-              <span className="coincidence-anchor">
-                {selectedEvent.title} · {eventDateLabel(selectedEvent)}
-              </span>
+              <h3 id="coincidence-heading" aria-label={t('coincidenceAtDate')}>
+                {t('coincidenceAtDate')} <span>· {selectedEvent.title} · {eventDateLabel(selectedEvent)}</span>
+              </h3>
             </div>
-            <button type="button" onClick={() => setCoincidenceWindowOpen(false)}>
+            <button type="button" className="coincidence-close" onClick={() => setCoincidenceWindowOpen(false)}>
               {t('closeCoincidenceWindow')}
             </button>
           </div>
@@ -1297,7 +1290,10 @@ export function Timeline({
                 <thead>
                   <tr>
                     <th scope="col">{t('coincidenceAxis')}</th>
+                    <th scope="col">{t('coincidenceEvent')}</th>
                     <th scope="col">{t('summaryDate')}</th>
+                    <th scope="col">{t('category')}</th>
+                    <th scope="col">{t('coincidencePrecision')}</th>
                     <th scope="col">{t('coincidenceProximity')}</th>
                   </tr>
                 </thead>
@@ -1328,16 +1324,7 @@ export function Timeline({
                                 className="coincidence-table-event"
                                 onClick={() => selectCoincidenceEvent(result.event)}
                               >
-                                {thumbnailUrl && (
-                                  <span className="coincidence-thumbnail">
-                                    <img src={thumbnailUrl} alt="" />
-                                  </span>
-                                )}
-                                {!thumbnailUrl && additionalCount > 0 && (
-                                  <span className="coincidence-no-thumbnail-count">+{additionalCount}</span>
-                                )}
                                 <span>
-                                  <strong>{result.event.title}</strong>
                                   {track && (
                                     <small>
                                       <span
@@ -1351,16 +1338,34 @@ export function Timeline({
                                 </span>
                               </button>
                             </td>
-                            <td>{eventDateLabel(result.event)}<small>{t(result.event.startDatePrecision)}</small></td>
                             <td>
-                              <span className="coincidence-match-label">{matchTypeLabel(result.matchType)}</span>
-                              {result.matchType === 'proximity' && (
-                                <small>
-                                  {result.distance.direction === 'before'
+                              <button
+                                type="button"
+                                className="coincidence-event-name"
+                                onClick={() => selectCoincidenceEvent(result.event)}
+                              >
+                                {thumbnailUrl && (
+                                  <span className="coincidence-thumbnail">
+                                    <img src={thumbnailUrl} alt="" />
+                                  </span>
+                                )}
+                                {!thumbnailUrl && additionalCount > 0 && (
+                                  <span className="coincidence-no-thumbnail-count">+{additionalCount}</span>
+                                )}
+                                <strong>{result.event.title}</strong>
+                              </button>
+                            </td>
+                            <td>{eventDateLabel(result.event)}<small>{t(result.event.startDatePrecision)}</small></td>
+                            <td>{result.event.category || '—'}</td>
+                            <td>{t(result.event.startDatePrecision)}</td>
+                            <td>
+                              {result.matchType === 'exact'
+                                ? t('exactMatch')
+                                : result.matchType === 'period'
+                                  ? t('periodOverlap')
+                                  : result.distance.direction === 'before'
                                     ? t('yearsBefore', { count: Math.abs(result.distance.years) })
                                     : t('yearsAfter', { count: Math.abs(result.distance.years) })}
-                                </small>
-                              )}
                             </td>
                           </tr>
                         )
