@@ -19,11 +19,12 @@ describe('StartScreen', () => {
     )
 
     expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
-    expect(screen.getByText('Pick a Timetrack')).toBeInTheDocument()
+    expect(screen.getByText('Wybierz Timetrack')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Odkrycia' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Muzyka i sztuka' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Nowoczesna historia Polski' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Wojny światowe' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Statystyka dostępnych timetracków')).toBeInTheDocument()
 
     await user.click(screen.getAllByRole('button', { name: 'Otwórz' })[0])
     await user.click(screen.getAllByRole('button', { name: 'Edytuj kopię' })[0])

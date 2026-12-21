@@ -909,17 +909,6 @@ export function Timeline({
             fill={getTrackColor(track.color, trackIndex)}
           />
         ))}
-        {scale && (
-          <g className="svg-grid-major">
-            <line
-              x1={plotLeft}
-              x2={plotLeft}
-              y1={axisTop - axisTopExtension}
-              y2={svgHeight + axisBottomExtension}
-              className="svg-grid-line-major"
-            />
-          </g>
-        )}
         <defs>
           {visibleTracks.map((track, trackIndex) => {
             const trackColor = getTrackColor(track.color, trackIndex)
@@ -1303,24 +1292,18 @@ export function Timeline({
           {coincidenceResults.length === 0 ? (
             <p className="coincidence-empty">{t('noCoincidentEvents')}</p>
           ) : (
-            <div className="coincidence-results">
-              {availableTracks.map((track, trackIndex) => {
-                const trackResults = coincidenceResults.filter(
-                  (result) => result.trackId === track.id,
-                )
-                if (!trackResults.length) return null
-                return (
-                  <section className="coincidence-track" key={track.id}>
-                    <h4>
-                      <span
-                        className="coincidence-track-color"
-                        style={{ backgroundColor: getTrackColor(track.color, trackIndex) }}
-                        aria-hidden="true"
-                      />
-                      {track.title}
-                    </h4>
-                    <div className="coincidence-result-list">
-                      {trackResults.map((result) => {
+            <div className="coincidence-results coincidence-table-wrap">
+              <table className="coincidence-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{t('coincidenceAxis')}</th>
+                    <th scope="col">{t('summaryDate')}</th>
+                    <th scope="col">{t('coincidenceProximity')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {coincidenceResults.map((result) => {
+                        const track = availableTracks.find((item) => item.id === result.trackId)
                         const mediaAssets = (result.event.mediaIds ?? [])
                           .map((mediaId) => photoAssetCache.current.get(mediaId))
                           .filter((asset): asset is MediaAsset => asset !== undefined)
@@ -1338,56 +1321,52 @@ export function Timeline({
                           (result.event.mediaIds?.length ?? 0) - 1,
                         )
                         return (
-                          <button
-                            type="button"
-                            className={`coincidence-result match-${result.matchType}`}
-                            key={result.event.id}
-                            onClick={() => selectCoincidenceEvent(result.event)}
-                          >
-                            {thumbnailUrl && (
-                              <span className="coincidence-thumbnail">
-                                <img
-                                  src={thumbnailUrl}
-                                  alt=""
-                                  onError={() => {
-                                    if (primaryAsset) {
-                                      setFailedPhotoIds((current) => new Set(current).add(primaryAsset.id))
-                                    }
-                                  }}
-                                />
-                                {additionalCount > 0 && (
-                                  <span className="coincidence-thumbnail-count">+{additionalCount}</span>
+                          <tr className={`coincidence-table-row match-${result.matchType}`} key={result.event.id}>
+                            <td>
+                              <button
+                                type="button"
+                                className="coincidence-table-event"
+                                onClick={() => selectCoincidenceEvent(result.event)}
+                              >
+                                {thumbnailUrl && (
+                                  <span className="coincidence-thumbnail">
+                                    <img src={thumbnailUrl} alt="" />
+                                  </span>
                                 )}
-                              </span>
-                            )}
-                            {!thumbnailUrl && additionalCount > 0 && (
-                              <span className="coincidence-no-thumbnail-count">+{additionalCount}</span>
-                            )}
-                            <span className="coincidence-result-copy">
-                              <strong>{result.event.title}</strong>
-                              <span>
-                                {eventDateLabel(result.event)}
-                                {' · '}
-                                {t(result.event.startDatePrecision)}
-                              </span>
-                              <span className="coincidence-match-label">
-                                {matchTypeLabel(result.matchType)}
-                              </span>
-                              {result.matchType === 'proximity' && (
+                                {!thumbnailUrl && additionalCount > 0 && (
+                                  <span className="coincidence-no-thumbnail-count">+{additionalCount}</span>
+                                )}
                                 <span>
+                                  <strong>{result.event.title}</strong>
+                                  {track && (
+                                    <small>
+                                      <span
+                                        className="coincidence-track-color"
+                                        style={{ backgroundColor: getTrackColor(track.color, availableTracks.indexOf(track)) }}
+                                        aria-hidden="true"
+                                      />
+                                      {track.title}
+                                    </small>
+                                  )}
+                                </span>
+                              </button>
+                            </td>
+                            <td>{eventDateLabel(result.event)}<small>{t(result.event.startDatePrecision)}</small></td>
+                            <td>
+                              <span className="coincidence-match-label">{matchTypeLabel(result.matchType)}</span>
+                              {result.matchType === 'proximity' && (
+                                <small>
                                   {result.distance.direction === 'before'
                                     ? t('yearsBefore', { count: Math.abs(result.distance.years) })
                                     : t('yearsAfter', { count: Math.abs(result.distance.years) })}
-                                </span>
+                                </small>
                               )}
-                            </span>
-                          </button>
+                            </td>
+                          </tr>
                         )
-                      })}
-                    </div>
-                  </section>
-                )
-              })}
+                  })}
+                </tbody>
+              </table>
             </div>
           )}
         </section>
@@ -1474,6 +1453,7 @@ export function Timeline({
             <span>{t('summaryDate')}</span>
             <span>{t('summaryTrack')}</span>
             <span>{t('summaryEvent')}</span>
+            <span>{t('summaryMedia')}</span>
           </div>
           <ol>
             {chronologicalSummary.map((item) => (
@@ -1496,6 +1476,14 @@ export function Timeline({
                       </small>
                     )}
                   </span>
+                  <label className="timeline-summary-media">
+                    <input
+                      type="checkbox"
+                      checked={(item.event.mediaIds?.length ?? 0) > 0}
+                      disabled
+                      aria-label={t('eventMediaCount', { count: item.event.mediaIds?.length ?? 0 })}
+                    />
+                  </label>
                 </button>
               </li>
             ))}

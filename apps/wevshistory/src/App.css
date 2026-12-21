@@ -116,6 +116,43 @@ main {
   margin-bottom: 1rem;
 }
 
+.timetrack-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.65rem;
+}
+
+.timetrack-statistics div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+  border-right: 1px solid var(--line);
+  padding-inline: 0.45rem;
+}
+
+.timetrack-statistics div:last-child {
+  border-right: 0;
+}
+
+.timetrack-statistics strong {
+  color: var(--rust);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.timetrack-statistics span {
+  color: var(--muted);
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
 .showcase-card {
   min-width: 0;
   min-height: 180px;
@@ -1756,6 +1793,92 @@ h2 {
   scrollbar-gutter: stable;
 }
 
+.coincidence-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.coincidence-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.72rem;
+}
+
+.coincidence-table th,
+.coincidence-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.coincidence-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.coincidence-table th:nth-child(1) { width: 52%; }
+.coincidence-table th:nth-child(2) { width: 24%; }
+.coincidence-table th:nth-child(3) { width: 24%; }
+
+.coincidence-table td small,
+.coincidence-table td > small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.coincidence-table-row.match-exact td:first-child {
+  border-left: 4px solid #287a4b;
+}
+
+.coincidence-table-row.match-period td:first-child {
+  border-left: 4px solid #b54732;
+}
+
+.coincidence-table-row.match-proximity td:first-child {
+  border-left: 4px dashed #77736d;
+}
+
+.coincidence-table-event {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 58px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+
+.coincidence-table-event strong,
+.coincidence-table-event small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.coincidence-table-event small {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
 .coincidence-track h4 {
   display: flex;
   align-items: center;
@@ -1876,7 +1999,7 @@ h2 {
 
 .timeline-summary-header {
   display: grid;
-  grid-template-columns: minmax(90px, 0.48fr) minmax(120px, 0.62fr) minmax(0, 1.52fr);
+  grid-template-columns: minmax(90px, 0.48fr) minmax(120px, 0.62fr) minmax(0, 1.52fr) 56px;
   gap: 0.65rem;
   padding-bottom: 0.45rem;
   border-bottom: 1px solid var(--line);
@@ -1904,7 +2027,7 @@ h2 {
 
 .timeline-summary button {
   display: grid;
-  grid-template-columns: minmax(90px, 0.48fr) minmax(120px, 0.62fr) minmax(0, 1.52fr);
+  grid-template-columns: minmax(90px, 0.48fr) minmax(120px, 0.62fr) minmax(0, 1.52fr) 56px;
   align-items: baseline;
   gap: 0.65rem;
   width: 100%;
@@ -1959,6 +2082,18 @@ h2 {
   color: var(--muted);
   font-size: 0.68rem;
   line-height: 1.25;
+}
+
+.timeline-summary-media {
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+}
+
+.timeline-summary-media input {
+  width: 16px;
+  height: 16px;
+  accent-color: #287a4b;
 }
 
 .svg-axis-start,
@@ -2203,15 +2338,29 @@ h2 {
   }
 
   .timeline-summary button {
-    grid-template-columns: 76px minmax(92px, 0.55fr) minmax(0, 1fr);
+    grid-template-columns: 76px minmax(92px, 0.55fr) minmax(0, 1fr) 44px;
   }
 
   .timeline-summary-header {
-    grid-template-columns: 76px minmax(92px, 0.55fr) minmax(0, 1fr);
+    grid-template-columns: 76px minmax(92px, 0.55fr) minmax(0, 1fr) 44px;
   }
 
   .showcase-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timetrack-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .timetrack-statistics div {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0.45rem;
+  }
+
+  .timetrack-statistics div:last-child {
+    border-bottom: 0;
   }
 
   .local-project-grid {
@@ -2287,6 +2436,10 @@ h2 {
 
   .coincidence-result-copy {
     font-size: 0.62rem;
+  }
+
+  .coincidence-table {
+    min-width: 520px;
   }
 
   .timeline-controls button {

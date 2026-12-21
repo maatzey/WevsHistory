@@ -78,7 +78,8 @@ describe('Timeline', () => {
 
     expect(screen.getByRole('heading', { name: 'Zdarzenia w tym czasie' })).toBeInTheDocument()
     expect(screen.getAllByText('Track B').length).toBeGreaterThan(0)
-    expect(container.querySelector('.coincidence-result.match-exact')).toBeInTheDocument()
+    expect(container.querySelector('.coincidence-table')).toBeInTheDocument()
+    expect(container.querySelector('.coincidence-table-row.match-exact')).toBeInTheDocument()
     expect(container.querySelector('.svg-coincidence-window')).toBeInTheDocument()
     const coincidencePanel = container.querySelector('#coincidence-window')!
     const detailsPanel = container.querySelector('.timeline-details')!
@@ -738,6 +739,27 @@ describe('Timeline', () => {
     ).toBe(true)
   })
 
+  it('adds a media checkbox column to chronological summary', () => {
+    const tracks: Track[] = [{
+      id: 'track-media',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'event-with-media',
+        trackId: 'track-media',
+        title: 'With media',
+        sources: [],
+        startDate: '1900',
+        startDatePrecision: 'year',
+        mediaIds: ['photo-a'],
+      }],
+    }]
+    render(<Timeline tracks={tracks} />)
+
+    expect(screen.getByText('Media')).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: '1 zdjęć przypisanych do zdarzenia' })).toBeChecked()
+  })
+
   it('shows no photograph indicator for events without photographs', () => {
     const tracks: Track[] = [{
       id: 'track-no-photo',
@@ -917,8 +939,7 @@ describe('Timeline', () => {
     }]
 
     const { container } = render(<Timeline tracks={tracks} />)
-    expect(container.querySelectorAll('.svg-grid-major')).not.toHaveLength(0)
-    expect(container.querySelectorAll('.svg-grid-minor')).not.toHaveLength(0)
+    expect(container.querySelectorAll('.svg-grid-line-minor')).not.toHaveLength(0)
     expect(container.querySelectorAll('.svg-grid-line-month').length).toBeGreaterThan(0)
     expect(container.querySelectorAll('.svg-event-leader')).toHaveLength(1)
     const period = container.querySelector('.svg-period')
@@ -933,8 +954,9 @@ describe('Timeline', () => {
     expect(period).toHaveAttribute('height', '28')
     expect(period).toHaveAttribute('fill-opacity', '0.34')
     expect(container.querySelector('.timeline-svg')).toHaveAttribute('viewBox', expect.stringMatching(/^0 0 900 \d+$/))
-    const gridLine = container.querySelector('.svg-grid-line-major')
-    expect(gridLine).toHaveAttribute('y1', '0')
+    const gridLine = container.querySelector('.svg-grid-line-minor')
+      ?? container.querySelector('.svg-grid-line-month')
+    expect(gridLine).not.toBeNull()
 
     const controls = container.querySelectorAll('.timeline-controls button')
     expect(Array.from(controls).map((button) => button.textContent)).toEqual([

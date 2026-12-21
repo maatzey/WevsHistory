@@ -97,6 +97,24 @@ export function StartScreen({
         </section>
       )}
       <p className="showcase-section-label">{t('pickTimetrack')}</p>
+      <div className="timetrack-statistics" aria-label={t('timetrackStatistics')}>
+        <div>
+          <strong>{showcases.length}</strong>
+          <span>{t('statTimetracks')}</span>
+        </div>
+        <div>
+          <strong>{showcases.reduce((total, showcase) => total + showcase.project.tracks.length, 0)}</strong>
+          <span>{t('statTracks')}</span>
+        </div>
+        <div>
+          <strong>{showcases.reduce((total, showcase) =>
+            total + showcase.project.tracks.reduce(
+              (trackTotal, track) => trackTotal + track.events.length,
+              0,
+            ), 0)}</strong>
+          <span>{t('statEvents')}</span>
+        </div>
+      </div>
       <div className="showcase-grid">
         {showcases.map((showcase, index) => {
           const localizedShowcase = showcase as typeof showcase & {
