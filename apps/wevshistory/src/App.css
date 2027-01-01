@@ -1580,13 +1580,28 @@ h2 {
 }
 
 .timeline-category-picker {
-  width: 28px;
-  height: 28px;
-  min-width: 28px;
-  border: 1px solid var(--line);
-  background: transparent;
-  padding: 2px;
+  width: 44px;
+  height: 32px;
+  min-width: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--paper);
+  padding: 3px;
   cursor: pointer;
+}
+
+.timeline-category-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.timeline-category-picker::-webkit-color-swatch {
+  border: 0;
+  border-radius: 1px;
+}
+
+.timeline-category-picker::-moz-color-swatch {
+  border: 0;
+  border-radius: 1px;
 }
 
 .timeline-category-name {
@@ -3128,6 +3143,7 @@ h2 {
 .landing-preview .timeline-controls,
 .landing-preview .timeline-summary,
 .landing-preview .timeline-category-filters,
+.landing-preview .timeline-category-controls,
 .landing-preview .timeline-legend,
 .landing-preview .timeline-details,
 .landing-preview .timeline-scroll > .timeline-coincidence-window {

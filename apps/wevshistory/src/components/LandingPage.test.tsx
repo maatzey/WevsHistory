@@ -17,6 +17,9 @@ describe('LandingPage', () => {
 
     expect(screen.getByRole('heading', { name: 'Historia nie dzieje się w izolacji.' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Od osobnych wątków do wspólnego obrazu' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Heliocentryzm, approximate point event/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Podwójna helisa DNA, approximate point event/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /World Wide Web, approximate point event/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'We vs History home' }).querySelector('img'))
       .toHaveAttribute('src', expect.stringContaining('wevshistory-header-logo.png'))
   })

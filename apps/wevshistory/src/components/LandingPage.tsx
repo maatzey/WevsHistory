@@ -14,57 +14,127 @@ export function LandingPage({ onStart }: LandingPageProps) {
   const previewTracks: Track[] = language === 'pl'
     ? [
         {
-          id: 'preview-cosmos',
-          title: 'Kosmos',
+          id: 'preview-science',
+          title: 'Nauka',
           sortOrder: 0,
           events: [
-            { id: 'preview-copernicus', trackId: 'preview-cosmos', title: 'Heliocentryzm', sources: [], startDate: '1543', startDatePrecision: 'year' },
-            { id: 'preview-special', trackId: 'preview-cosmos', title: 'Specjalna teoria względności', sources: [], startDate: '1905', startDatePrecision: 'year' },
+            { id: 'preview-copernicus', trackId: 'preview-science', title: 'Heliocentryzm', category: 'science', sources: [], startDate: '1543', startDatePrecision: 'year' },
+            { id: 'preview-newton', trackId: 'preview-science', title: 'Prawa ruchu i grawitacji', category: 'science', sources: [], startDate: '1687', startDatePrecision: 'year' },
+            { id: 'preview-einstein', trackId: 'preview-science', title: 'Ogólna teoria względności', category: 'science', sources: [], startDate: '1915', startDatePrecision: 'year' },
           ],
         },
         {
-          id: 'preview-life',
-          title: 'Życie i medycyna',
+          id: 'preview-politics',
+          title: 'Polityka',
           sortOrder: 1,
           events: [
-            { id: 'preview-dna', trackId: 'preview-life', title: 'Podwójna helisa DNA', sources: [], startDate: '1953', startDatePrecision: 'year' },
+            { id: 'preview-westphalia', trackId: 'preview-politics', title: 'Pokój westfalski', category: 'politics', sources: [], startDate: '1648', startDatePrecision: 'year' },
+            { id: 'preview-french-revolution', trackId: 'preview-politics', title: 'Rewolucja francuska', category: 'politics', sources: [], startDate: '1789', startDatePrecision: 'year' },
+            { id: 'preview-un', trackId: 'preview-politics', title: 'Powstanie ONZ', category: 'politics', sources: [], startDate: '1945', startDatePrecision: 'year' },
+          ],
+        },
+        {
+          id: 'preview-wars',
+          title: 'Wojny',
+          sortOrder: 2,
+          events: [
+            { id: 'preview-lepanto', trackId: 'preview-wars', title: 'Bitwa pod Lepanto', category: 'war', sources: [], startDate: '1571', startDatePrecision: 'year' },
+            { id: 'preview-napoleon', trackId: 'preview-wars', title: 'Upadek Napoleona', category: 'war', sources: [], startDate: '1815', startDatePrecision: 'year' },
+            { id: 'preview-world-war-one', trackId: 'preview-wars', title: 'I wojna światowa', category: 'war', sources: [], startDate: '1914', startDatePrecision: 'year' },
+            { id: 'preview-moon', trackId: 'preview-wars', title: 'Lądowanie na Księżycu', category: 'culture', sources: [], startDate: '1969', startDatePrecision: 'year' },
+          ],
+        },
+        {
+          id: 'preview-culture',
+          title: 'Kultura',
+          sortOrder: 3,
+          events: [
+            { id: 'preview-michelangelo', trackId: 'preview-culture', title: 'David Michała Anioła', category: 'culture', sources: [], startDate: '1504', startDatePrecision: 'year' },
+            { id: 'preview-mozart', trackId: 'preview-culture', title: 'Pierwsza symfonia Mozarta', category: 'culture', sources: [], startDate: '1764', startDatePrecision: 'year' },
+            { id: 'preview-bauhaus', trackId: 'preview-culture', title: 'Powstanie Bauhausu', category: 'culture', sources: [], startDate: '1919', startDatePrecision: 'year' },
           ],
         },
         {
           id: 'preview-tech',
           title: 'Technologia',
-          sortOrder: 2,
+          sortOrder: 4,
           events: [
-            { id: 'preview-telephone', trackId: 'preview-tech', title: 'Telefon', sources: [], startDate: '1876', startDatePrecision: 'year' },
-            { id: 'preview-www', trackId: 'preview-tech', title: 'World Wide Web', sources: [], startDate: '1991', startDatePrecision: 'year' },
+            { id: 'preview-printing', trackId: 'preview-tech', title: 'Rewolucja druku', category: 'technology', sources: [], startDate: '1455', startDatePrecision: 'year' },
+            { id: 'preview-telephone', trackId: 'preview-tech', title: 'Telefon', category: 'technology', sources: [], startDate: '1876', startDatePrecision: 'year' },
+            { id: 'preview-www', trackId: 'preview-tech', title: 'World Wide Web', category: 'technology', sources: [], startDate: '1989', startDatePrecision: 'year' },
+          ],
+        },
+        {
+          id: 'preview-medicine',
+          title: 'Medycyna',
+          sortOrder: 5,
+          events: [
+            { id: 'preview-blood', trackId: 'preview-medicine', title: 'Krążenie krwi', category: 'medicine', sources: [], startDate: '1628', startDatePrecision: 'year' },
+            { id: 'preview-vaccine', trackId: 'preview-medicine', title: 'Pierwsza szczepionka', category: 'medicine', sources: [], startDate: '1796', startDatePrecision: 'year' },
+            { id: 'preview-dna', trackId: 'preview-medicine', title: 'Podwójna helisa DNA', category: 'medicine', sources: [], startDate: '1953', startDatePrecision: 'year' },
           ],
         },
       ]
     : [
         {
-          id: 'preview-cosmos',
-          title: 'Cosmos',
+          id: 'preview-science',
+          title: 'Science',
           sortOrder: 0,
           events: [
-            { id: 'preview-copernicus', trackId: 'preview-cosmos', title: 'Heliocentrism', sources: [], startDate: '1543', startDatePrecision: 'year' },
-            { id: 'preview-special', trackId: 'preview-cosmos', title: 'Special relativity', sources: [], startDate: '1905', startDatePrecision: 'year' },
+            { id: 'preview-copernicus', trackId: 'preview-science', title: 'Heliocentrism', category: 'science', sources: [], startDate: '1543', startDatePrecision: 'year' },
+            { id: 'preview-newton', trackId: 'preview-science', title: 'Laws of motion and gravitation', category: 'science', sources: [], startDate: '1687', startDatePrecision: 'year' },
+            { id: 'preview-einstein', trackId: 'preview-science', title: 'General relativity', category: 'science', sources: [], startDate: '1915', startDatePrecision: 'year' },
           ],
         },
         {
-          id: 'preview-life',
-          title: 'Life and medicine',
+          id: 'preview-politics',
+          title: 'Politics',
           sortOrder: 1,
           events: [
-            { id: 'preview-dna', trackId: 'preview-life', title: 'DNA double helix', sources: [], startDate: '1953', startDatePrecision: 'year' },
+            { id: 'preview-westphalia', trackId: 'preview-politics', title: 'Peace of Westphalia', category: 'politics', sources: [], startDate: '1648', startDatePrecision: 'year' },
+            { id: 'preview-french-revolution', trackId: 'preview-politics', title: 'French Revolution', category: 'politics', sources: [], startDate: '1789', startDatePrecision: 'year' },
+            { id: 'preview-un', trackId: 'preview-politics', title: 'United Nations founded', category: 'politics', sources: [], startDate: '1945', startDatePrecision: 'year' },
+          ],
+        },
+        {
+          id: 'preview-wars',
+          title: 'Wars',
+          sortOrder: 2,
+          events: [
+            { id: 'preview-lepanto', trackId: 'preview-wars', title: 'Battle of Lepanto', category: 'war', sources: [], startDate: '1571', startDatePrecision: 'year' },
+            { id: 'preview-napoleon', trackId: 'preview-wars', title: 'Napoleon defeated', category: 'war', sources: [], startDate: '1815', startDatePrecision: 'year' },
+            { id: 'preview-world-war-one', trackId: 'preview-wars', title: 'First World War', category: 'war', sources: [], startDate: '1914', startDatePrecision: 'year' },
+          ],
+        },
+        {
+          id: 'preview-culture',
+          title: 'Culture',
+          sortOrder: 3,
+          events: [
+            { id: 'preview-michelangelo', trackId: 'preview-culture', title: 'Michelangelo’s David', category: 'culture', sources: [], startDate: '1504', startDatePrecision: 'year' },
+            { id: 'preview-mozart', trackId: 'preview-culture', title: 'Mozart’s first symphony', category: 'culture', sources: [], startDate: '1764', startDatePrecision: 'year' },
+            { id: 'preview-bauhaus', trackId: 'preview-culture', title: 'Bauhaus founded', category: 'culture', sources: [], startDate: '1919', startDatePrecision: 'year' },
+            { id: 'preview-moon', trackId: 'preview-culture', title: 'Moon landing', category: 'culture', sources: [], startDate: '1969', startDatePrecision: 'year' },
           ],
         },
         {
           id: 'preview-tech',
           title: 'Technology',
-          sortOrder: 2,
+          sortOrder: 4,
           events: [
-            { id: 'preview-telephone', trackId: 'preview-tech', title: 'Telephone', sources: [], startDate: '1876', startDatePrecision: 'year' },
-            { id: 'preview-www', trackId: 'preview-tech', title: 'World Wide Web', sources: [], startDate: '1991', startDatePrecision: 'year' },
+            { id: 'preview-printing', trackId: 'preview-tech', title: 'Printing revolution', category: 'technology', sources: [], startDate: '1455', startDatePrecision: 'year' },
+            { id: 'preview-telephone', trackId: 'preview-tech', title: 'Telephone', category: 'technology', sources: [], startDate: '1876', startDatePrecision: 'year' },
+            { id: 'preview-www', trackId: 'preview-tech', title: 'World Wide Web', category: 'technology', sources: [], startDate: '1989', startDatePrecision: 'year' },
+          ],
+        },
+        {
+          id: 'preview-medicine',
+          title: 'Medicine',
+          sortOrder: 5,
+          events: [
+            { id: 'preview-blood', trackId: 'preview-medicine', title: 'Circulation of blood', category: 'medicine', sources: [], startDate: '1628', startDatePrecision: 'year' },
+            { id: 'preview-vaccine', trackId: 'preview-medicine', title: 'First vaccine', category: 'medicine', sources: [], startDate: '1796', startDatePrecision: 'year' },
+            { id: 'preview-dna', trackId: 'preview-medicine', title: 'DNA double helix', category: 'medicine', sources: [], startDate: '1953', startDatePrecision: 'year' },
           ],
         },
       ]
