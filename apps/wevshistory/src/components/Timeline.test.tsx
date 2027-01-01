@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../i18n'
@@ -78,11 +78,12 @@ describe('Timeline', () => {
 
     expect(screen.getByRole('heading', { name: 'Zdarzenia w tym czasie' })).toBeInTheDocument()
     expect(container.querySelector('.coincidence-table')).toBeInTheDocument()
-    expect(within(container.querySelector('.coincidence-table')!).queryByRole('button', { name: /Matching event/ })).not.toBeInTheDocument()
-    expect(container.querySelectorAll('.coincidence-table thead th')).toHaveLength(5)
+    expect(within(container.querySelector('.coincidence-table')!).getByRole('button', { name: 'Matching event' })).toBeInTheDocument()
+    expect(container.querySelectorAll('.coincidence-table thead th')).toHaveLength(4)
     const dateCell = container.querySelector('.coincidence-table tbody tr td:nth-child(2)')
     expect(dateCell).not.toBeEmptyDOMElement()
-    expect(dateCell?.querySelector('small')).not.toBeInTheDocument()
+    expect(dateCell?.querySelector('small')).toBeInTheDocument()
+    expect(container.querySelector('.coincidence-thumbnail')).not.toBeInTheDocument()
     expect(container.querySelector('.coincidence-table-row.match-exact')).toBeInTheDocument()
     expect(container.querySelector('.svg-coincidence-window')).toBeInTheDocument()
     const coincidencePanel = container.querySelector('#coincidence-window')!
@@ -222,7 +223,7 @@ describe('Timeline', () => {
 
     await user.click(screen.getByRole('radio', { name: 'Wszystkie dostępne linie' }))
     expect(screen.getByText('Hidden match')).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /Hidden match/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Hidden match' })).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent('Anchor')
   })
   it('hides a track from the timeline when its track ID is excluded', () => {
@@ -354,9 +355,13 @@ describe('Timeline', () => {
 
     await user.click(screen.getByRole('radio', { name: 'Koloruj według kategorii' }))
 
-    expect(container.querySelectorAll('.svg-lane-background--paper')).toHaveLength(1)
-    expect(container.querySelectorAll('.timeline-category-swatch')).toHaveLength(2)
+    expect(container.querySelectorAll('.svg-lane-background--paper').length).toBeGreaterThanOrEqual(2)
+    expect(container.querySelectorAll('.timeline-category-picker')).toHaveLength(2)
     expect(container.querySelector('.svg-lane-line')).toHaveAttribute('stroke', '#24211e')
+
+    const technologyPicker = screen.getByLabelText('Technology kolor kategorii')
+    fireEvent.change(technologyPicker, { target: { value: '#123456' } })
+    expect(technologyPicker).toHaveValue('#123456')
   })
 
   it('keeps yearly labels visible while the timeline is panned', () => {

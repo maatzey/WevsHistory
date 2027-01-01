@@ -14,7 +14,6 @@ import {
   getTrackFontWeight,
 } from '../utils/trackAppearance'
 import { useI18n } from '../i18n'
-import { MediaGallery } from './MediaGallery'
 import { getMediaByIds } from '../services/storage'
 import type { MediaAsset } from '../types/media'
 import { findCoincidentEvents, type CoincidenceTrackScope } from '../utils/coincidence'
@@ -158,6 +157,7 @@ export function Timeline({
   const dragPan = useRef(0)
   const panFrame = useRef<number | null>(null)
   const pendingPan = useRef<number | null>(null)
+  const timelineScrollRef = useRef<HTMLDivElement | null>(null)
   const photoAssetCache = useRef(new Map<string, MediaAsset>())
   const photoUrlCache = useRef(new Map<string, string>())
   const [, setPhotoAssetVersion] = useState(0)
@@ -167,12 +167,11 @@ export function Timeline({
   )).sort((left, right) => left.localeCompare(right))
   const [hiddenCategories, setHiddenCategories] = useState<string[]>([])
   const [categoryColorMode, setCategoryColorMode] = useState(false)
-  const categoryColors = new Map(
-    categories.map((category, index) => [
-      category,
-      CATEGORY_COLORS[index % CATEGORY_COLORS.length],
-    ]),
-  )
+  const [categoryCustomColors, setCategoryCustomColors] = useState<Record<string, string>>({})
+  const categoryColors = new Map(categories.map((category, index) => [
+    category,
+    categoryCustomColors[category] ?? CATEGORY_COLORS[index % CATEGORY_COLORS.length],
+  ]))
   const visibleTracks = tracks.filter((track) => !hiddenTrackIds.has(track.id)).map((track) => ({
     ...track,
     events: track.events.filter((event) =>
@@ -896,9 +895,9 @@ export function Timeline({
       const details = detailsRef.current
       if (details) {
         details.focus({ preventScroll: true })
-        if (typeof details.scrollIntoView === 'function') {
-          details.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-        }
+      }
+      if (typeof timelineScrollRef.current?.scrollIntoView === 'function') {
+        timelineScrollRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
       }
     })
   }
@@ -976,7 +975,7 @@ export function Timeline({
           </label>
         </div>
       )}
-      <div className="timeline-scroll">
+      <div ref={timelineScrollRef} className="timeline-scroll">
       <svg
         className="timeline-svg"
         viewBox={`0 0 ${renderedViewWidth} ${renderedSvgHeight}`}
@@ -988,6 +987,17 @@ export function Timeline({
         onPointerCancel={endPan}
       >
         <title>{t('timelineAria')}</title>
+        {categoryColorMode && (
+          <rect
+            className="svg-lane-background svg-lane-background--paper"
+            x="0"
+            y={axisTop - axisTopExtension}
+            width={renderedViewWidth}
+            height={svgHeight + axisBottomExtension - (axisTop - axisTopExtension)}
+            fill="#fbfaf6"
+            aria-hidden="true"
+          />
+        )}
         {visibleTracks.map((track, trackIndex) => (
           <rect
             key={`lane-background-${track.id}`}
@@ -1391,50 +1401,29 @@ export function Timeline({
                 <thead>
                   <tr>
                     <th scope="col">{t('coincidenceEvent')}</th>
-                    <th scope="col">{t('summaryDate')}</th>
+                    <th scope="col">{t('summaryDate')} · {t('coincidencePrecision')}</th>
                     <th scope="col">{t('category')}</th>
-                    <th scope="col">{t('coincidencePrecision')}</th>
                     <th scope="col">{t('coincidenceProximity')}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {coincidenceResults.map((result) => {
-                        const mediaAssets = (result.event.mediaIds ?? [])
-                          .map((mediaId) => photoAssetCache.current.get(mediaId))
-                          .filter((asset): asset is MediaAsset => asset !== undefined)
-                          .sort((left, right) => Number(right.isPrimary) - Number(left.isPrimary)
-                            || left.sortOrder - right.sortOrder)
-                        const primaryAsset = mediaAssets.find((asset) => (
-                          !failedPhotoIds.has(asset.id)
-                          && (asset.type === 'remote' || photoUrlCache.current.has(asset.id))
-                        ))
-                        const thumbnailUrl = primaryAsset?.type === 'local'
-                          ? photoUrlCache.current.get(primaryAsset.id)
-                          : primaryAsset?.url
-                        const additionalCount = Math.max(
-                          0,
-                          (result.event.mediaIds?.length ?? 0) - 1,
-                        )
                         return (
                           <tr className={`coincidence-table-row match-${result.matchType}`} key={result.event.id}>
                             <td>
-                              <span
+                              <button
+                                type="button"
                                 className="coincidence-event-name"
+                                onClick={() => revealEvent(result.event)}
                               >
-                                {thumbnailUrl && (
-                                  <span className="coincidence-thumbnail">
-                                    <img src={thumbnailUrl} alt="" />
-                                  </span>
-                                )}
-                                {!thumbnailUrl && additionalCount > 0 && (
-                                  <span className="coincidence-no-thumbnail-count">+{additionalCount}</span>
-                                )}
-                                <strong>{result.event.title}</strong>
-                              </span>
+                                <strong>{result.event.description || result.event.title}</strong>
+                              </button>
                             </td>
-                            <td>{eventDateLabel(result.event)}</td>
+                            <td>
+                              {eventDateLabel(result.event)}
+                              <small>{t(result.event.startDatePrecision)}</small>
+                            </td>
                             <td>{result.event.category || '—'}</td>
-                            <td>{t(result.event.startDatePrecision)}</td>
                             <td>
                               {result.matchType === 'exact'
                                 ? t('exactMatch')
@@ -1481,7 +1470,6 @@ export function Timeline({
               ) : source.citation}
             </span>
           ))}
-          <MediaGallery mediaIds={selectedEvent.mediaIds} mediaVersion={mediaVersion} />
           {selectedEvent.id.startsWith('showcase-') && (
             <button type="button" onClick={downloadCorrectionProposal}>
               {t('correctionProposal')}
@@ -1552,13 +1540,35 @@ export function Timeline({
                   }}
                 />
                 {categoryColorMode && (
-                  <span
-                    className="timeline-category-swatch"
-                    style={{ backgroundColor: categoryColors.get(category) ?? CATEGORY_COLORS[0] }}
-                    aria-hidden="true"
+                  <input
+                    type="color"
+                    className="timeline-category-picker"
+                    id={`category-color-${category.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`}
+                    value={categoryColors.get(category) ?? CATEGORY_COLORS[0]}
+                    aria-label={`${category} ${t('categoryColor')}`}
+                    onClick={(event) => event.stopPropagation()}
+                    onChange={(event) => {
+                      const nextColor = event.target.value
+                      setCategoryCustomColors((current) => ({
+                        ...current,
+                        [category]: nextColor,
+                      }))
+                    }}
                   />
                 )}
-                {category}
+                <button
+                  type="button"
+                  className="timeline-category-name"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    document
+                      .getElementById(`category-color-${category.replace(/[^a-z0-9]/gi, '-').toLowerCase()}`)
+                      ?.click()
+                  }}
+                >
+                  {category}
+                </button>
               </label>
             ))}
           </fieldset>
