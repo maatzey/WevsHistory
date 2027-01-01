@@ -12,7 +12,6 @@ const legacyFiles = [
   'showcase-music-art.json',
   'showcase-buildings.json',
   'showcase-world-wars.json',
-  'showcase-tracks.json',
 ]
 
 const requiredColumns = [
@@ -201,7 +200,16 @@ function parseCsvShowcase(filePath) {
       })
     }
 
-    tracks.get(trackId).events.push(event)
+    const trackEvents = tracks.get(trackId).events
+    const existingEvent = trackEvents.find((item) => item.id === eventId)
+    if (existingEvent) {
+      existingEvent.mediaIds = Array.from(new Set([
+        ...(existingEvent.mediaIds || []),
+        ...(event.mediaIds || []),
+      ]))
+    } else {
+      trackEvents.push(event)
+    }
   })
 
   showcase.project.tracks = Array.from(tracks.values())

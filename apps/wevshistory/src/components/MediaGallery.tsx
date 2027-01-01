@@ -15,7 +15,7 @@ export function MediaGallery({ mediaIds, mediaVersion = 0 }: MediaGalleryProps) 
   const [error, setError] = useState('')
   const [failedAssetIds, setFailedAssetIds] = useState<Set<string>>(() => new Set())
   const mediaIdsKey = (mediaIds ?? []).join('\u0000')
-  const resolvedMediaIds = mediaIds ?? []
+  const resolvedMediaIds = Array.from(new Set(mediaIds ?? []))
 
   useEffect(() => {
     let cancelled = false
@@ -25,7 +25,12 @@ export function MediaGallery({ mediaIds, mediaVersion = 0 }: MediaGalleryProps) 
     if (!resolvedMediaIds.length) return
     void getMediaByIds(resolvedMediaIds)
       .then((nextAssets) => {
-        if (!cancelled) setAssets(nextAssets.sort((left, right) => left.sortOrder - right.sortOrder))
+        if (!cancelled) {
+          const uniqueAssets = Array.from(
+            new Map(nextAssets.map((asset) => [asset.id, asset])).values(),
+          )
+          setAssets(uniqueAssets.sort((left, right) => left.sortOrder - right.sortOrder))
+        }
       })
       .catch((loadError) => {
         if (!cancelled) setError(loadError instanceof Error ? loadError.message : t('mediaLoadFailed'))

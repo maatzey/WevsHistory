@@ -34,6 +34,26 @@ describe('StartScreen', () => {
     expect(onCreateBlank).toHaveBeenCalledOnce()
   })
 
+  it('searches ready-made timelines by name, period and track title', async () => {
+    const user = userEvent.setup()
+    render(
+      <StartScreen
+        onOpenExample={vi.fn()}
+        onCopyExample={vi.fn()}
+        onCreateBlank={vi.fn()}
+      />,
+    )
+
+    const search = screen.getByRole('searchbox', { name: 'Szukaj osi czasu' })
+    await user.type(search, 'Polski')
+    expect(screen.getByRole('heading', { name: 'Nowoczesna historia Polski' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Odkrycia' })).not.toBeInTheDocument()
+
+    await user.clear(search)
+    await user.type(search, '1945')
+    expect(screen.getByRole('heading', { name: 'Wojny światowe' })).toBeInTheDocument()
+  })
+
   it('resumes a saved local project', async () => {
     const user = userEvent.setup()
     const project: ComparisonProject = {

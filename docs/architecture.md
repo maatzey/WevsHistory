@@ -385,7 +385,7 @@ For Phase 1, use a **small catalog of reviewed JSON showcase collections**, rath
 flowchart LR
     WD["Wikidata or reputable references"] --> Candidates["Candidate facts"]
     Candidates --> Review["Human checks date, meaning, and source"]
-    Review --> Dataset["Versioned showcase-tracks.json"]
+    Review --> Dataset["Versioned CSV showcase files"]
     Dataset --> Build["Static application build"]
     Build --> Browser["Timeline works without a data API"]
 ```

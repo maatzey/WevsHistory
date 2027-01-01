@@ -24,6 +24,16 @@ import { localizeProject } from '../utils/showcaseLocalization'
 type PhotoMode = 'hide' | 'icon' | 'thumbnail'
 
 const UNCATEGORIZED = 'Uncategorized'
+const CATEGORY_COLORS = [
+  '#b54732',
+  '#286a8a',
+  '#657a35',
+  '#7d5790',
+  '#a76524',
+  '#2e7d73',
+  '#9b4f96',
+  '#47765b',
+] as const
 interface TimelineProps {
   tracks: Track[]
   datasetVersion?: string
@@ -120,6 +130,8 @@ export function Timeline({
     return Number.isFinite(saved) ? Math.min(0, saved) : 0
   })
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null)
+  const [detailsPulse, setDetailsPulse] = useState(0)
+  const detailsRef = useRef<HTMLDivElement | null>(null)
   const [exportMode, setExportMode] = useState(false)
   const [coincidenceOpen, setCoincidenceOpen] = useState(() =>
     typeof window === 'undefined'
@@ -127,7 +139,7 @@ export function Timeline({
   )
   const [coincidenceScope, setCoincidenceScope] = useState<CoincidenceTrackScope>('all')
   const [proximityYears, setProximityYears] = useState<1 | 5 | 10>(5)
-  const [coincidenceDateMode, setCoincidenceDateMode] = useState<'exact' | 'day' | 'proximity'>('proximity')
+  const [coincidenceDateMode, setCoincidenceDateMode] = useState<'exact' | 'day' | 'proximity'>('day')
   const [photoLoadError, setPhotoLoadError] = useState('')
   const [failedPhotoIds, setFailedPhotoIds] = useState<Set<string>>(() => new Set())
   const [photoMode, setPhotoMode] = useState<PhotoMode>(() => {
@@ -149,10 +161,18 @@ export function Timeline({
   const photoAssetCache = useRef(new Map<string, MediaAsset>())
   const photoUrlCache = useRef(new Map<string, string>())
   const [, setPhotoAssetVersion] = useState(0)
+  const [photoThumbnailScales, setPhotoThumbnailScales] = useState<Record<string, number>>({})
   const categories = Array.from(new Set(
     tracks.flatMap((track) => track.events.map((event) => event.category?.trim() || UNCATEGORIZED)),
   )).sort((left, right) => left.localeCompare(right))
   const [hiddenCategories, setHiddenCategories] = useState<string[]>([])
+  const [categoryColorMode, setCategoryColorMode] = useState(false)
+  const categoryColors = new Map(
+    categories.map((category, index) => [
+      category,
+      CATEGORY_COLORS[index % CATEGORY_COLORS.length],
+    ]),
+  )
   const visibleTracks = tracks.filter((track) => !hiddenTrackIds.has(track.id)).map((track) => ({
     ...track,
     events: track.events.filter((event) =>
@@ -408,7 +428,7 @@ export function Timeline({
     ))
     if (!primary) return renderIcon()
 
-    const thumbnailSize = 34
+    const thumbnailSize = 44 * (photoThumbnailScales[event.id] ?? 1)
     const thumbnailX = Math.min(
       plotLeft + plotWidth - thumbnailSize,
       Math.max(plotLeft, markerX - thumbnailSize / 2),
@@ -427,6 +447,34 @@ export function Timeline({
         data-selected={selectedEventId === event.id ? 'true' : 'false'}
         transform={`translate(${thumbnailX} ${thumbnailY})`}
         aria-label={t('eventPhotosThumbnail', { count: mediaIds.length })}
+        role="button"
+        tabIndex={0}
+        onPointerDown={(pointerEvent) => pointerEvent.stopPropagation()}
+        onClick={(clickEvent) => {
+          clickEvent.stopPropagation()
+          setPhotoThumbnailScales((current) => ({
+            ...current,
+            [event.id]: (current[event.id] ?? 1) * 1.5,
+          }))
+        }}
+        onKeyDown={(keyEvent) => {
+          if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
+            keyEvent.preventDefault()
+            keyEvent.stopPropagation()
+            setPhotoThumbnailScales((current) => ({
+              ...current,
+              [event.id]: (current[event.id] ?? 1) * 1.5,
+            }))
+          }
+        }}
+        onBlur={() => {
+          setPhotoThumbnailScales((current) => {
+            if (!(event.id in current)) return current
+            const next = { ...current }
+            delete next[event.id]
+            return next
+          })
+        }}
       >
         <g className="svg-photo-thumbnail-pulse">
           <rect width={thumbnailSize} height={thumbnailSize} rx="4" fill="#efede7" stroke="#77736d" />
@@ -495,6 +543,32 @@ export function Timeline({
   function plotX(position: number) {
     return plotLeft + (position / 100) * plotWidth * zoom + pan
   }
+  const fitZoom = (() => {
+    if (!scale || visibleEventCount < 2) return 1
+    const eventUnits = Array.from(new Set(
+      visibleTracks.flatMap((track) => track.events.flatMap((event) => {
+        const start = dateToTimelineUnit(event, 'start')
+        const end = dateToTimelineUnit(event, 'end')
+        return [start, end].filter((unit): unit is number => unit !== null)
+      })),
+    )).sort((left, right) => left - right)
+
+    let nearestUnitDistance = Infinity
+    for (let index = 1; index < eventUnits.length; index += 1) {
+      nearestUnitDistance = Math.min(
+        nearestUnitDistance,
+        eventUnits[index] - eventUnits[index - 1],
+      )
+    }
+    if (!Number.isFinite(nearestUnitDistance) || nearestUnitDistance <= 0) return 1
+    const nearestPixelDistance = (
+      nearestUnitDistance / Math.max(1, scale.end - scale.start)
+    ) * plotWidth
+    return nearestPixelDistance < 220
+      ? Math.min(48, Math.max(1.25, 220 / nearestPixelDistance))
+      : 1
+  })()
+
   function unitAtPlotX(x: number) {
     const position = ((x - plotLeft - pan) / (plotWidth * zoom)) * 100
     return scale
@@ -619,8 +693,8 @@ export function Timeline({
   }
 
   const axisTop = 48
-  const axisTopExtension = 48
-  const axisBottomExtension = 48
+  const axisTopExtension = 72
+  const axisBottomExtension = 72
 
   const chronologicalSummary: ChronologicalSummaryItem[] = []
   for (const track of visibleTracks) {
@@ -726,16 +800,22 @@ export function Timeline({
   const selectedX = selectedUnit !== null && scale && isVisibleRange(selectedUnit)
     ? plotX(getTimelinePosition(selectedUnit, scale))
     : null
-  const coincidenceWindowStartX = selectedIntervalStartUnit !== null && scale && selectedEndUnit !== null
+  const coincidenceWindowOffset =
+    coincidenceDateMode === 'exact'
+      ? 0
+      : coincidenceDateMode === 'day'
+        ? 1
+        : proximityYears * 372
+  const coincidenceWindowStartX = selectedIntervalStartUnit !== null && scale
     ? Math.max(
         plotLeft,
-        plotX(getTimelinePosition(selectedIntervalStartUnit - proximityYears * 372, scale)),
+        plotX(getTimelinePosition(selectedIntervalStartUnit - coincidenceWindowOffset, scale)),
       )
     : null
-  const coincidenceWindowEndX = selectedUnit !== null && scale && selectedEndUnit !== null
+  const coincidenceWindowEndX = selectedEndUnit !== null && scale
     ? Math.min(
         plotLeft + plotWidth,
-        plotX(getTimelinePosition(selectedEndUnit + proximityYears * 372, scale)),
+        plotX(getTimelinePosition(selectedEndUnit + coincidenceWindowOffset, scale)),
       )
     : null
   const nearbyEventIds = new Set<string>()
@@ -789,22 +869,38 @@ export function Timeline({
       })
     : []
 
-  function selectCoincidenceEvent(event: TimelineEvent) {
+  function revealEvent(event: TimelineEvent) {
     setSelectedEventId(event.id)
-    setCoincidenceOpen(true)
+    setDetailsPulse((value) => value + 1)
     if (scale) {
       const unit = dateToTimelineUnit(event, 'start')
       if (unit !== null) {
         const position = getTimelinePosition(unit, scale)
         const eventX = plotX(position)
-        if (eventX < plotLeft || eventX > plotLeft + plotWidth) {
+        const viewportLeft = plotLeft
+        const viewportRight = plotLeft + plotWidth
+        if (eventX < viewportLeft || eventX > viewportRight) {
           const nextPan = plotLeft + plotWidth / 2
             - plotLeft
             - (position / 100) * plotWidth * zoom
           setPan(constrainPan(nextPan, zoom))
+        } else {
+          const centerPan = plotLeft + plotWidth / 2
+            - plotLeft
+            - (position / 100) * plotWidth * zoom
+          setPan(constrainPan(centerPan, zoom))
         }
       }
     }
+    requestAnimationFrame(() => {
+      const details = detailsRef.current
+      if (details) {
+        details.focus({ preventScroll: true })
+        if (typeof details.scrollIntoView === 'function') {
+          details.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+        }
+      }
+    })
   }
 
   function setCoincidenceWindowOpen(open: boolean) {
@@ -831,7 +927,7 @@ export function Timeline({
           <button type="button" className="timeline-zoom-out" onClick={() => changeZoom(-1)}>
             {t('zoomOut')}
           </button>
-          <button type="button" className="timeline-reset" onClick={() => { setZoom(1); setPan(0) }}>
+          <button type="button" className="timeline-reset" onClick={() => { setZoom(fitZoom); setPan(0) }}>
             {t('resetView')}
           </button>
           <button type="button" className="timeline-zoom-in" onClick={() => changeZoom(1)}>
@@ -895,17 +991,17 @@ export function Timeline({
         {visibleTracks.map((track, trackIndex) => (
           <rect
             key={`lane-background-${track.id}`}
-            className="svg-lane-background"
+            className={`svg-lane-background${categoryColorMode ? ' svg-lane-background--paper' : ''}`}
             x="0"
             y={trackLayouts[trackIndex].top}
             width={renderedViewWidth}
             height={trackLayouts[trackIndex].height}
-            fill={getTrackColor(track.color, trackIndex)}
+            fill={categoryColorMode ? '#fbfaf6' : getTrackColor(track.color, trackIndex)}
           />
         ))}
         <defs>
           {visibleTracks.map((track, trackIndex) => {
-            const trackColor = getTrackColor(track.color, trackIndex)
+            const trackColor = categoryColorMode ? '#24211e' : getTrackColor(track.color, trackIndex)
             return (
               <g key={track.id}>
                 <marker
@@ -998,7 +1094,7 @@ export function Timeline({
         {visibleTracks.map((track, trackIndex) => {
           const trackLayout = trackLayouts[trackIndex]
           const laneY = trackLayout.top + trackLayout.height / 2
-          const trackColor = getTrackColor(track.color, trackIndex)
+          const trackColor = categoryColorMode ? '#24211e' : getTrackColor(track.color, trackIndex)
           const fontFamily = getTrackFontFamily(track.fontFamily)
           const fontWeight = getTrackFontWeight(trackIndex, track.bold)
           const fontStyle = getTrackFontStyle(trackIndex, track.italic)
@@ -1039,6 +1135,10 @@ export function Timeline({
                 const eventVisible = isVisibleRange(startUnit, endUnit)
                 const startPosition = getTimelinePosition(startUnit, scale)
                 const startX = plotX(startPosition)
+                const eventCategory = event.category?.trim() || UNCATEGORIZED
+                const eventColor = categoryColorMode
+                  ? (categoryColors.get(eventCategory) ?? CATEGORY_COLORS[0])
+                  : trackColor
                 const labelY = eventLabelY(trackLayout.rowByEvent.get(event) ?? 0, laneY)
                 const pointPlacement = labelPlacement(startX, event, plotLeft + plotWidth)
                 const pointLeaderX = pointPlacement.leftFacing
@@ -1080,9 +1180,9 @@ export function Timeline({
                         width={Math.max(8, periodRight - periodLeft)}
                         height="28"
                         rx="4"
-                        fill={trackColor}
+                        fill={eventColor}
                         fillOpacity="0.34"
-                        stroke={trackColor}
+                        stroke={eventColor}
                         strokeOpacity="0.7"
                       />
                       {eventVisible && (
@@ -1091,7 +1191,7 @@ export function Timeline({
                             className="svg-event-leader"
                             points={`${periodLeft},${laneY} ${periodLeft},${labelY} ${periodLeaderX},${labelY}`}
                             fill="none"
-                            stroke={trackColor}
+                            stroke={eventColor}
                           />
                           <text
                             className="svg-event-label"
@@ -1141,7 +1241,7 @@ export function Timeline({
                   >
                     <title>{`${event.title}: ${eventDateLabel(event)}${event.category ? `, ${event.category}` : ''}`}</title>
                     {event.startDatePrecision === 'day' ? (
-                      <circle className="svg-point svg-point-exact" cx={startX} cy={laneY} r="7" fill={trackColor} />
+                      <circle className="svg-point svg-point-exact" cx={startX} cy={laneY} r="7" fill={eventColor} />
                     ) : (
                       <>
                         <circle
@@ -1149,10 +1249,10 @@ export function Timeline({
                           cx={startX}
                           cy={laneY}
                           r={event.startDatePrecision === 'year' ? 18 : 15}
-                          fill={`url(#approximate-point-${trackIndex})`}
+                          fill={categoryColorMode ? eventColor : `url(#approximate-point-${trackIndex})`}
                           stroke="none"
                         />
-                        <circle cx={startX} cy={laneY} r="4" fill={trackColor} />
+                        <circle cx={startX} cy={laneY} r="4" fill={eventColor} />
                       </>
                     )}
                     {eventVisible && (
@@ -1212,6 +1312,7 @@ export function Timeline({
               {t('closeCoincidenceWindow')}
             </button>
           </div>
+          <p className="coincidence-guide">{t('selectionGuideHint')}</p>
 
           <div className="coincidence-controls">
             <fieldset>
@@ -1289,7 +1390,6 @@ export function Timeline({
               <table className="coincidence-table">
                 <thead>
                   <tr>
-                    <th scope="col">{t('coincidenceAxis')}</th>
                     <th scope="col">{t('coincidenceEvent')}</th>
                     <th scope="col">{t('summaryDate')}</th>
                     <th scope="col">{t('category')}</th>
@@ -1299,7 +1399,6 @@ export function Timeline({
                 </thead>
                 <tbody>
                   {coincidenceResults.map((result) => {
-                        const track = availableTracks.find((item) => item.id === result.trackId)
                         const mediaAssets = (result.event.mediaIds ?? [])
                           .map((mediaId) => photoAssetCache.current.get(mediaId))
                           .filter((asset): asset is MediaAsset => asset !== undefined)
@@ -1319,30 +1418,8 @@ export function Timeline({
                         return (
                           <tr className={`coincidence-table-row match-${result.matchType}`} key={result.event.id}>
                             <td>
-                              <button
-                                type="button"
-                                className="coincidence-table-event"
-                                onClick={() => selectCoincidenceEvent(result.event)}
-                              >
-                                <span>
-                                  {track && (
-                                    <small>
-                                      <span
-                                        className="coincidence-track-color"
-                                        style={{ backgroundColor: getTrackColor(track.color, availableTracks.indexOf(track)) }}
-                                        aria-hidden="true"
-                                      />
-                                      {track.title}
-                                    </small>
-                                  )}
-                                </span>
-                              </button>
-                            </td>
-                            <td>
-                              <button
-                                type="button"
+                              <span
                                 className="coincidence-event-name"
-                                onClick={() => selectCoincidenceEvent(result.event)}
                               >
                                 {thumbnailUrl && (
                                   <span className="coincidence-thumbnail">
@@ -1353,9 +1430,9 @@ export function Timeline({
                                   <span className="coincidence-no-thumbnail-count">+{additionalCount}</span>
                                 )}
                                 <strong>{result.event.title}</strong>
-                              </button>
+                              </span>
                             </td>
-                            <td>{eventDateLabel(result.event)}<small>{t(result.event.startDatePrecision)}</small></td>
+                            <td>{eventDateLabel(result.event)}</td>
                             <td>{result.event.category || '—'}</td>
                             <td>{t(result.event.startDatePrecision)}</td>
                             <td>
@@ -1377,11 +1454,17 @@ export function Timeline({
         </section>
       )}
       {selectedEvent && (
-        <div className="timeline-details" role="status" aria-live="polite">
+        <div
+          key={`${selectedEvent.id}-${detailsPulse}`}
+          ref={detailsRef}
+          className="timeline-details"
+          role="status"
+          aria-live="polite"
+          tabIndex={-1}
+        >
           <strong>{selectedEvent.title}</strong>
           {selectedTrack && <span>{t('summaryTrack')}: {selectedTrack.title}</span>}
           <span>{eventDateLabel(selectedEvent)}</span>
-          <span>{t('selectionGuideHint')}</span>
           {selectedEvent.description && <p>{selectedEvent.description}</p>}
           {selectedEvent.category && <span>{t('category')}: {selectedEvent.category}</span>}
           {selectedEvent.sources.map((source, index) => (
@@ -1430,26 +1513,56 @@ export function Timeline({
         </span>
       </div>
       {categories.length > 0 && (
-        <fieldset className="timeline-category-filters" aria-label={t('eventCategories')}>
-          <legend>{t('eventCategories')}</legend>
-          {categories.map((category) => (
-            <label key={category}>
+        <div className="timeline-category-controls">
+          <fieldset className="timeline-color-mode" aria-label={t('eventCategories')}>
+            <legend>{t('eventCategories')}</legend>
+            <label>
               <input
-                type="checkbox"
-                checked={!hiddenCategories.includes(category)}
-                onChange={(event) => {
-                  const checked = event.target.checked
-                  setHiddenCategories((hidden) =>
-                    checked
-                      ? hidden.filter((item) => item !== category)
-                      : [...hidden, category],
-                  )
-                }}
+                type="radio"
+                name="timeline-color-mode"
+                checked={!categoryColorMode}
+                onChange={() => setCategoryColorMode(false)}
               />
-              {category}
+              {t('colorByTrack')}
             </label>
-          ))}
-        </fieldset>
+            <label>
+              <input
+                type="radio"
+                name="timeline-color-mode"
+                checked={categoryColorMode}
+                onChange={() => setCategoryColorMode(true)}
+              />
+              {t('colorByCategory')}
+            </label>
+          </fieldset>
+          <fieldset className="timeline-category-filters" aria-label={t('eventCategories')}>
+            <legend>{t('eventCategories')}</legend>
+            {categories.map((category) => (
+              <label key={category}>
+                <input
+                  type="checkbox"
+                  checked={!hiddenCategories.includes(category)}
+                  onChange={(event) => {
+                    const checked = event.target.checked
+                    setHiddenCategories((hidden) =>
+                      checked
+                        ? hidden.filter((item) => item !== category)
+                        : [...hidden, category],
+                    )
+                  }}
+                />
+                {categoryColorMode && (
+                  <span
+                    className="timeline-category-swatch"
+                    style={{ backgroundColor: categoryColors.get(category) ?? CATEGORY_COLORS[0] }}
+                    aria-hidden="true"
+                  />
+                )}
+                {category}
+              </label>
+            ))}
+          </fieldset>
+        </div>
       )}
       {chronologicalSummary.length > 0 && (
         <section className="timeline-summary" aria-labelledby="timeline-summary-heading">
@@ -1463,7 +1576,7 @@ export function Timeline({
           <ol>
             {chronologicalSummary.map((item) => (
               <li key={`${item.event.id}-${item.kind}`}>
-                <button type="button" onClick={() => setSelectedEventId(item.event.id)}>
+                <button type="button" onClick={() => revealEvent(item.event)}>
                   <span className="timeline-summary-date">{item.event.startDate}</span>
                   <span className="timeline-summary-track">
                     <span

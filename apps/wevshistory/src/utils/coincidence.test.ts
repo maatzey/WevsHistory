@@ -98,6 +98,19 @@ describe('findCoincidentEvents', () => {
     expect(result.find((item) => item.event.id === 'overlap')?.matchType).toBe('period')
   })
 
+  it('places period events after point events', () => {
+    const anchor = point('anchor', 'track-a', 'Selected date', '2026-06-12', 'day')
+    const events = [
+      period('whole-year', 'track-b', 'Whole year', '2026-01-01', 'day', '2026-12-31', 'day'),
+      point('same-day', 'track-c', 'Same day', '2026-06-12', 'day'),
+      point('nearby', 'track-c', 'Nearby', '2026-06-13', 'day'),
+    ]
+
+    const result = findCoincidentEvents(events, anchor, { dateMatchMode: 'day' })
+
+    expect(result.map((item) => item.event.id)).toEqual(['same-day', 'nearby', 'whole-year'])
+  })
+
   it('marks period events overlapping a selected point by period or exact containment', () => {
     const anchor = point('anchor', 'track-a', 'Selected day', '1943-03-10', 'day')
     const events = [

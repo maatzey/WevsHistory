@@ -16,6 +16,8 @@ interface EventDetails {
   descriptionPl?: string
   descriptionEn?: string
   category?: string
+  categoryPl?: string
+  categoryEn?: string
   sources: SourceCitation[]
   mediaIds?: string[]
 }

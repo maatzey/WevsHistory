@@ -12,6 +12,16 @@ describe('application shell', () => {
     window.location.hash = '/app'
     localStorage.setItem('wevshistory-language', 'pl')
   })
+
+  it('opens a read-only showcase through a shareable app link', async () => {
+    window.location.hash = '/app/showcase-poland-modern'
+    render(<App />)
+
+    expect(await screen.findByText('PRZYKŁAD · TYLKO ODCZYT')).toBeInTheDocument()
+    expect(window.location.hash).toBe('#/app/showcase-poland-modern')
+    expect(screen.getByRole('heading', { name: 'Nowoczesna historia Polski 1918–dziś' })).toBeInTheDocument()
+  })
+
   it('switches the interface between Polish and English', async () => {
     const user = userEvent.setup()
     render(
@@ -35,6 +45,7 @@ describe('application shell', () => {
     render(<App />)
 
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Temporary')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
     await user.click(screen.getByRole('button', { name: 'Zamknij projekt' }))
@@ -48,19 +59,20 @@ describe('application shell', () => {
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
     expect(screen.getByText('TRYB EDYCJI')).toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: 'Ukryj edytor' }))
     expect(screen.getByRole('button', { name: 'Pokaż edytor' })).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('heading', { name: 'Linie historii' })).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
     expect(screen.getByRole('heading', { name: 'Linie historii' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ukryj edytor' }))
+    expect(screen.queryByRole('heading', { name: 'Linie historii' })).not.toBeInTheDocument()
   })
 
   it('collapses and restores the project data import and export tools', async () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
 
@@ -80,6 +92,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getAllByRole('button', { name: 'Otwórz' })[0])
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
 
     expect(screen.getByLabelText('Kolor dla Fizyka i kosmos')).toBeDisabled()
 
@@ -117,6 +130,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
 
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
@@ -131,6 +145,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
 
     await user.selectOptions(
       screen.getByLabelText('Dodaj do porównania z gotowych'),
@@ -148,6 +163,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
     await user.selectOptions(
@@ -173,6 +189,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Rodzina')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
     await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Narodziny')
@@ -188,6 +205,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
 
@@ -213,6 +231,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
 
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
 
@@ -224,6 +243,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
 
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
@@ -240,6 +260,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
 
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Gdansk')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
@@ -272,6 +293,7 @@ describe('application shell', () => {
     const user = userEvent.setup()
     render(<App />)
     await user.click(screen.getByRole('button', { name: 'Utwórz własną linię historii' }))
+    await user.click(screen.getByRole('button', { name: 'Pokaż edytor' }))
     await user.type(screen.getByPlaceholderText('Historia będzie dotyczyć...'), 'Rodzina')
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
     await user.type(screen.getByLabelText('Nazwa zdarzenia'), 'Narodziny')

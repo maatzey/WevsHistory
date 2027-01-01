@@ -25,7 +25,7 @@ import { useI18n } from './i18n'
 import { LandingPage } from './components/LandingPage'
 import { LegalPage } from './components/LegalPage'
 import './App.css'
-function WorkspaceApp() {
+function WorkspaceApp({ initialShowcaseId }: { initialShowcaseId?: string } = {}) {
   const { t, language, setLanguage } = useI18n()
   const [projectTitle, setProjectTitle] = useState('')
   const [tracks, setTracks] = useState<Track[]>([])
@@ -39,10 +39,10 @@ function WorkspaceApp() {
   const [projectPersisted, setProjectPersisted] = useState(false)
   const [storageState, setStorageState] = useState<'loading' | 'empty' | 'ready' | 'error'>('loading')
   const [storageMessage, setStorageMessage] = useState('')
-  const [showStartScreen, setShowStartScreen] = useState(true)
+  const [showStartScreen, setShowStartScreen] = useState(!initialShowcaseId)
   const [readOnlyExample, setReadOnlyExample] = useState(false)
   const [showcaseDatasetVersion, setShowcaseDatasetVersion] = useState<string | undefined>()
-  const [isEditorCollapsed, setIsEditorCollapsed] = useState(false)
+  const [isEditorCollapsed, setIsEditorCollapsed] = useState(true)
   const [hiddenTrackIds, setHiddenTrackIds] = useState<Set<string>>(new Set())
   const [leadingTrackId, setLeadingTrackId] = useState<string | undefined>()
   const [savedProjects, setSavedProjects] = useState<ComparisonProject[]>([])
@@ -50,7 +50,7 @@ function WorkspaceApp() {
     readAllProjects()
       .then((projects) => {
         setSavedProjects(projects)
-        if (projects.length) {
+        if (!initialShowcaseId && projects.length) {
           const project = projects[0]
           setProjectId(project.id)
           setProjectTitle(project.title)
@@ -73,6 +73,10 @@ function WorkspaceApp() {
         )
       })
   }, [t])
+
+  useEffect(() => {
+    if (initialShowcaseId) openShowcase(false, initialShowcaseId)
+  }, [initialShowcaseId, language])
 
   function resumeProject(project: ComparisonProject) {
     setProjectId(project.id)
@@ -110,6 +114,7 @@ function WorkspaceApp() {
     setProjectPersisted(false)
     setShowStartScreen(true)
     setMessage('')
+    window.location.hash = '/app'
     try {
       setSavedProjects(await readAllProjects())
     } catch {
@@ -231,6 +236,14 @@ function WorkspaceApp() {
     setTracks(project.tracks)
     setReadOnlyExample(!editable)
     setProjectPersisted(editable)
+    if (!editable) {
+      const nextHash = `/app/${encodeURIComponent(showcase.project.id)}`
+      if (window.location.hash !== `#${nextHash}`) {
+        window.location.hash = nextHash
+      }
+    } else if (window.location.hash.startsWith('#/app/')) {
+      window.location.hash = '/app'
+    }
     setShowStartScreen(false)
     setMessage(editable
       ? t('editableCopyOpened')
@@ -238,6 +251,7 @@ function WorkspaceApp() {
   }
 
   function createBlankProject() {
+    window.location.hash = '/app'
     setShowcaseDatasetVersion(undefined)
     setProjectId(crypto.randomUUID())
     setProjectTitle(t('untitledComparison'))
@@ -507,7 +521,9 @@ function WorkspaceApp() {
                 ...showcaseData,
               ].map((showcase) => ({
                 id: showcase.project.id,
-                title: showcase.topic,
+                title: language === 'pl'
+                  ? (showcase.topicPl || showcase.project.titlePl || showcase.topic)
+                  : (showcase.topicEn || showcase.project.titleEn || showcase.topic),
                 trackCount: showcase.project.tracks.length,
               }))}
               onAddShowcase={readOnlyExample ? undefined : addShowcaseTracks}
@@ -608,10 +624,11 @@ function WorkspaceApp() {
   )
 }
 
-type PublicRoute = '/' | '/app' | '/privacy' | '/terms' | '/license'
+type PublicRoute = '/' | '/app' | '/privacy' | '/terms' | '/license' | `/app/${string}`
 
 function readPublicRoute(): PublicRoute {
   const hash = window.location.hash.replace(/^#/, '')
+  if (hash.startsWith('/app/')) return hash as `/app/${string}`
   if (hash === '/app') return '/app'
   if (hash === '/privacy') return '/privacy'
   if (hash === '/terms') return '/terms'
@@ -631,7 +648,7 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = language
-    const descriptions: Record<PublicRoute, string> = {
+    const descriptions: Record<string, string> = {
       '/': language === 'pl'
         ? 'Porównuj różne historie na jednej wspólnej osi czasu.'
         : 'Compare different histories on one shared timeline.',
@@ -648,7 +665,7 @@ function App() {
         ? 'Informacje o licencji i prawach autorskich We vs History.'
         : 'License and copyright information for We vs History.',
     }
-    const titles: Record<PublicRoute, string> = {
+    const titles: Record<string, string> = {
       '/': 'We vs History',
       '/app': language === 'pl' ? 'Aplikacja — We vs History' : 'Application — We vs History',
       '/privacy': language === 'pl' ? 'Polityka prywatności — We vs History' : 'Privacy Policy — We vs History',
@@ -656,8 +673,17 @@ function App() {
       '/license': language === 'pl' ? 'Licencja i prawa autorskie — We vs History' : 'License and Copyright — We vs History',
     }
     document.title = titles[route]
+      ?? (route.startsWith('/app/')
+        ? (language === 'pl' ? 'Timetrack — We vs History' : 'Timetrack — We vs History')
+        : titles['/app'])
     const description = document.querySelector('meta[name="description"]')
-    if (description) description.setAttribute('content', descriptions[route])
+    if (description) {
+      description.setAttribute(
+        'content',
+        descriptions[route]
+          ?? (route.startsWith('/app/') ? descriptions['/app'] : descriptions['/']),
+      )
+    }
   }, [language, route])
 
   function startExploring() {
@@ -676,6 +702,10 @@ function App() {
   }
   if (route === '/license') {
     return <LegalPage kind="license" onStart={startExploring} />
+  }
+  if (route.startsWith('/app/')) {
+    const showcaseId = decodeURIComponent(route.slice('/app/'.length))
+    return <WorkspaceApp initialShowcaseId={showcaseId} />
   }
   return <WorkspaceApp />
 }

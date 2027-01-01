@@ -4,9 +4,39 @@ import discoveriesData from '../data/showcase-discoveries.json'
 import musicArtData from '../data/showcase-music-art.json'
 import polandData from '../data/showcase-buildings.json'
 import worldWarsData from '../data/showcase-world-wars.json'
-import inventionsData from '../data/showcase-tracks.json'
+import generatedShowcases from '../data/showcases.generated.json'
 
 describe('data schema', () => {
+  it('keeps generated showcases translated and excludes the inventions showcase', () => {
+    expect(generatedShowcases.some((showcase) =>
+      showcase.project.id === 'showcase-inventions',
+    )).toBe(false)
+
+    for (const showcase of generatedShowcases) {
+      expect(showcase.topicPl).toBeTruthy()
+      expect(showcase.topicEn).toBeTruthy()
+      expect(showcase.periodPl).toBeTruthy()
+      expect(showcase.periodEn).toBeTruthy()
+      expect(showcase.scopePl).toBeTruthy()
+      expect(showcase.scopeEn).toBeTruthy()
+      expect(showcase.project.titlePl).toBeTruthy()
+      expect(showcase.project.titleEn).toBeTruthy()
+
+      for (const track of showcase.project.tracks) {
+        expect(track.titlePl).toBeTruthy()
+        expect(track.titleEn).toBeTruthy()
+        for (const event of track.events) {
+          expect(event.titlePl).toBeTruthy()
+          expect(event.titleEn).toBeTruthy()
+          expect(event.descriptionPl).toBeTruthy()
+          expect(event.descriptionEn).toBeTruthy()
+          expect(event.categoryPl).toBeTruthy()
+          expect(event.categoryEn).toBeTruthy()
+        }
+      }
+    }
+  })
+
   it('uses a stable, unique CSV header list for format version 1', () => {
     expect(DATA_FORMAT_VERSION).toBe(1)
     expect(new Set(CSV_COLUMNS).size).toBe(CSV_COLUMNS.length)
@@ -30,7 +60,6 @@ describe('data schema', () => {
       musicArtData,
       polandData,
       worldWarsData,
-      inventionsData,
     ]
     let totalAssets = 0
     let eventsWithMedia = 0

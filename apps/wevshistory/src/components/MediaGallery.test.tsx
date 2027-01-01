@@ -44,6 +44,26 @@ describe('MediaGallery', () => {
     expect(screen.getByText(/Zdjęcie główne/)).toBeInTheDocument()
   })
 
+  it('renders repeated media IDs only once', async () => {
+    const photograph: RemoteMediaAsset = {
+      id: 'photo-repeat',
+      type: 'remote',
+      url: 'https://example.test/repeat.jpg',
+      mimeType: 'image/jpeg',
+      sortOrder: 0,
+      isPrimary: true,
+    }
+    getMediaByIdsMock.mockResolvedValue([photograph, photograph])
+
+    render(
+      <I18nProvider>
+        <MediaGallery mediaIds={['photo-repeat', 'photo-repeat']} />
+      </I18nProvider>,
+    )
+
+    expect(await screen.findAllByRole('img', { name: 'Zdjęcie' })).toHaveLength(1)
+  })
+
   it('opens a responsive image preview and closes it', async () => {
     const user = userEvent.setup()
     const photograph: RemoteMediaAsset = {

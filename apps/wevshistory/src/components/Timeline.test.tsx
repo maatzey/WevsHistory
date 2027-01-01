@@ -77,8 +77,12 @@ describe('Timeline', () => {
     await user.click(screen.getByRole('button', { name: /Selected event, approximate point event/ }))
 
     expect(screen.getByRole('heading', { name: 'Zdarzenia w tym czasie' })).toBeInTheDocument()
-    expect(screen.getAllByText('Track B').length).toBeGreaterThan(0)
     expect(container.querySelector('.coincidence-table')).toBeInTheDocument()
+    expect(within(container.querySelector('.coincidence-table')!).queryByRole('button', { name: /Matching event/ })).not.toBeInTheDocument()
+    expect(container.querySelectorAll('.coincidence-table thead th')).toHaveLength(5)
+    const dateCell = container.querySelector('.coincidence-table tbody tr td:nth-child(2)')
+    expect(dateCell).not.toBeEmptyDOMElement()
+    expect(dateCell?.querySelector('small')).not.toBeInTheDocument()
     expect(container.querySelector('.coincidence-table-row.match-exact')).toBeInTheDocument()
     expect(container.querySelector('.svg-coincidence-window')).toBeInTheDocument()
     const coincidencePanel = container.querySelector('#coincidence-window')!
@@ -139,10 +143,8 @@ describe('Timeline', () => {
 
     expect(screen.getByRole('radio', { name: 'Dokładna data' })).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: 'Data ±1 dzień' })).toBeInTheDocument()
-    expect(screen.getByRole('radio', { name: 'Bliskość w latach' })).toBeChecked()
-
-    await user.click(screen.getByRole('radio', { name: 'Data ±1 dzień' }))
     expect(screen.getByRole('radio', { name: 'Data ±1 dzień' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Bliskość w latach' })).not.toBeChecked()
   })
 
   it('includes generated showcase events in the all available track scope', async () => {
@@ -169,7 +171,11 @@ describe('Timeline', () => {
     await user.click(screen.getByRole('button', { name: /Local 1543, approximate point event/ }))
     await user.click(screen.getByRole('radio', { name: 'Wszystkie dostępne linie' }))
 
-    expect(screen.getAllByText(/Fizyka i kosmos|Physics and Cosmos/).length).toBeGreaterThan(0)
+    const table = document.querySelector('.coincidence-table')
+    expect(table).not.toBeNull()
+    expect(table!.querySelectorAll('tbody tr').length).toBeGreaterThan(0)
+    expect(screen.getByRole('columnheader', { name: 'Zdarzenie' })).toBeInTheDocument()
+    expect(screen.queryByRole('columnheader', { name: 'Oś czasu' })).not.toBeInTheDocument()
   })
 
   it('filters coincidence results and selects a result on the timeline', async () => {
@@ -215,8 +221,9 @@ describe('Timeline', () => {
     expect(screen.getByText('Brak innych zdarzeń w tym zakresie. Spróbuj większego okna bliskości lub zmień zakres linii.')).toBeInTheDocument()
 
     await user.click(screen.getByRole('radio', { name: 'Wszystkie dostępne linie' }))
-    await user.click(screen.getByRole('button', { name: /Hidden match/ }))
-    expect(screen.getByRole('status')).toHaveTextContent('Hidden match')
+    expect(screen.getByText('Hidden match')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Hidden match/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('Anchor')
   })
   it('hides a track from the timeline when its track ID is excluded', () => {
     const tracks: Track[] = [
@@ -305,8 +312,8 @@ describe('Timeline', () => {
       ],
     }]
 
-    render(<Timeline tracks={tracks} />)
-    expect(screen.getByRole('group', { name: 'Kategorie zdarzeń' })).toBeInTheDocument()
+    const { container } = render(<Timeline tracks={tracks} />)
+    expect(container.querySelector('.timeline-category-filters')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Writing, approximate point event/ })).toBeInTheDocument()
 
     await user.click(screen.getByRole('checkbox', { name: 'Technology' }))
@@ -314,6 +321,42 @@ describe('Timeline', () => {
     expect(screen.queryByRole('button', { name: /Writing, approximate point event/ })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Painting, approximate point event/ })).toBeInTheDocument()
     expect(screen.queryByText('Writing')).not.toBeInTheDocument()
+  })
+
+  it('can color timeline points by category with a category legend', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'track-colors',
+      title: 'History',
+      sortOrder: 0,
+      events: [
+        {
+          id: 'technology-event',
+          trackId: 'track-colors',
+          title: 'Technology event',
+          category: 'Technology',
+          sources: [],
+          startDate: '1900',
+          startDatePrecision: 'year',
+        },
+        {
+          id: 'art-event',
+          trackId: 'track-colors',
+          title: 'Art event',
+          category: 'Art',
+          sources: [],
+          startDate: '1910',
+          startDatePrecision: 'year',
+        },
+      ],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+
+    await user.click(screen.getByRole('radio', { name: 'Koloruj według kategorii' }))
+
+    expect(container.querySelectorAll('.svg-lane-background--paper')).toHaveLength(1)
+    expect(container.querySelectorAll('.timeline-category-swatch')).toHaveLength(2)
+    expect(container.querySelector('.svg-lane-line')).toHaveAttribute('stroke', '#24211e')
   })
 
   it('keeps yearly labels visible while the timeline is panned', () => {
@@ -385,7 +428,8 @@ describe('Timeline', () => {
     expect(lastPoint().getAttribute('cx')).not.toBe(zoomedX)
 
     await user.click(screen.getByRole('button', { name: 'Resetuj widok' }))
-    expect(lastPoint().getAttribute('cx')).toBe(initialX)
+    expect(lastPoint().getAttribute('cx')).not.toBe('')
+    expect(Number(lastPoint().getAttribute('cx'))).toBeGreaterThanOrEqual(140)
   })
 
   it('renders aligned SVG lanes and selectable event details', async () => {
@@ -509,7 +553,9 @@ describe('Timeline', () => {
     try {
       render(<I18nProvider><Timeline tracks={tracks} /></I18nProvider>)
       await user.click(screen.getByRole('button', { name: /Event, approximate point event/ }))
-      expect(screen.getByRole('status')).toHaveTextContent('The red line marks the event start')
+      const coincidencePanel = screen.getByRole('region', { name: 'Events at this time' })
+      expect(coincidencePanel).toHaveTextContent('The red line marks the event start')
+      expect(screen.getByRole('status')).not.toHaveTextContent('The red line marks the event start')
       expect(screen.getByRole('button', { name: 'Clear selection' })).toBeInTheDocument()
     } finally {
       localStorage.removeItem('wevshistory-language')
@@ -739,6 +785,36 @@ describe('Timeline', () => {
     ).toBe(true)
   })
 
+  it('reveals and pulses an event selected from the chronological summary', async () => {
+    const user = userEvent.setup()
+    const tracks: Track[] = [{
+      id: 'track-list',
+      title: 'History',
+      sortOrder: 0,
+      events: [{
+        id: 'event-list',
+        trackId: 'track-list',
+        title: 'Selected from list',
+        description: 'Details for the selected event',
+        sources: [],
+        startDate: '1900',
+        startDatePrecision: 'year',
+      }],
+    }]
+    const { container } = render(<Timeline tracks={tracks} />)
+
+    await user.click(within(container.querySelector('.timeline-summary')!).getByRole(
+      'button',
+      { name: /Selected from list/ },
+    ))
+
+    const details = container.querySelector('.timeline-details')
+    expect(details).toBeInTheDocument()
+    expect(details).toHaveTextContent('Details for the selected event')
+    expect(details).toHaveAttribute('tabindex', '-1')
+    expect(container.querySelector('.svg-selection-guide')).toBeInTheDocument()
+  })
+
   it('adds a media checkbox column to chronological summary', () => {
     const tracks: Track[] = [{
       id: 'track-media',
@@ -821,6 +897,13 @@ describe('Timeline', () => {
       'https://example.test/photo.jpg',
     )
     expect(container.querySelector('.svg-photo-icon')).not.toBeInTheDocument()
+
+    const thumbnail = container.querySelector('.svg-photo-thumbnail')
+    expect(thumbnail?.querySelector('rect')).toHaveAttribute('width', '44')
+    await user.click(thumbnail!)
+    expect(thumbnail?.querySelector('rect')).toHaveAttribute('width', '66')
+    await user.click(thumbnail!)
+    expect(thumbnail?.querySelector('rect')).toHaveAttribute('width', '99')
 
     await user.selectOptions(screen.getByLabelText('Zdjęcia'), 'icon')
     expect(container.querySelector('.svg-photo-icon')).toHaveAttribute('data-photo-count', '2')

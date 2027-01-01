@@ -8,6 +8,8 @@ interface LocalizedFields {
   titleEn?: string
   descriptionPl?: string
   descriptionEn?: string
+  categoryPl?: string
+  categoryEn?: string
 }
 
 function localizedValue(
@@ -28,6 +30,9 @@ function localizeEvent(event: TimelineEvent, language: Language): TimelineEvent 
     description: language === 'pl'
       ? fields.descriptionPl ?? event.description
       : fields.descriptionEn ?? event.description,
+    category: language === 'pl'
+      ? fields.categoryPl ?? event.category
+      : fields.categoryEn ?? event.category,
   }
 }
 

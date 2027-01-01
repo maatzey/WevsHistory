@@ -131,7 +131,6 @@ enrich(
   },
   {},
 )
-
 enrich(
   'showcase-music-art.json',
   {
@@ -166,7 +165,6 @@ enrich(
     'last-supper': ['Ostatnia Wieczerza', 'The Last Supper'],
   },
 )
-
 enrich(
   'showcase-world-wars.json',
   {
@@ -237,22 +235,4 @@ enrich(
     ind: ['Odzyskanie niepodległości', 'Regaining independence'],
     solidarity: ['Rejestracja „Solidarności”', 'Registration of “Solidarity”'],
   },
-)
-
-enrich(
-  'showcase-tracks.json',
-  {
-    topicPl: 'Wynalazki',
-    topicEn: 'Inventions',
-    periodPl: 'ok. 3000 p.n.e.–dziś',
-    periodEn: 'c. 3000 BCE–present',
-    scopePl: 'Kamienie milowe wynalazków w piśmie, mechanice, energii, transportie i informatyce.',
-    scopeEn: 'A focused timeline of milestones in writing, mechanics, energy, transport and computing.',
-    projectTitlePl: 'Historia wynalazków',
-    projectTitleEn: 'The History of Inventions',
-  },
-  [
-  ],
-  {},
-  {},
 )

@@ -108,6 +108,35 @@ main {
   text-transform: uppercase;
 }
 
+.showcase-search {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 520px;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.showcase-search input {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+}
+
+.showcase-empty {
+  margin: 0 0 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .showcase-grid {
   width: 100%;
   display: grid;
@@ -1457,8 +1486,11 @@ h2 {
 
 .svg-photo-icon,
 .svg-photo-thumbnail {
-  pointer-events: none;
   vector-effect: non-scaling-stroke;
+}
+
+.svg-photo-icon {
+  pointer-events: none;
 }
 
 .svg-photo-thumbnail-pulse {
@@ -1513,6 +1545,45 @@ h2 {
   padding-top: 0.8rem;
   color: #77736d;
   font-size: 0.75rem;
+}
+
+.timeline-category-controls {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+}
+
+.timeline-color-mode {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.timeline-color-mode legend {
+  width: 100%;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.timeline-color-mode label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  cursor: pointer;
+}
+
+.timeline-category-swatch {
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid rgb(36 33 30 / 35%);
+  border-radius: 50%;
 }
 
 .timeline-category-filters {
@@ -1659,6 +1730,25 @@ h2 {
   line-height: 1.45;
 }
 
+.timeline-details {
+  animation: timeline-details-pulse 900ms ease-out 1;
+}
+
+@keyframes timeline-details-pulse {
+  0% {
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 0 rgb(185 28 28 / 45%);
+  }
+  45% {
+    border-color: #b91c1c;
+    box-shadow: 0 0 0 7px rgb(185 28 28 / 12%);
+  }
+  100% {
+    border-color: var(--line);
+    box-shadow: 0 0 0 0 rgb(185 28 28 / 0%);
+  }
+}
+
 .media-image-fallback {
   display: grid;
   min-height: 96px;
@@ -1733,6 +1823,13 @@ h2 {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.05rem;
   font-weight: 400;
+}
+
+.coincidence-guide {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
 }
 
 .coincidence-anchor {
@@ -1875,15 +1972,14 @@ h2 {
   text-transform: uppercase;
 }
 
-.coincidence-table th:nth-child(1) { width: 18%; }
-.coincidence-table th:nth-child(2) { width: 30%; }
-.coincidence-table th:nth-child(3) { width: 16%; }
-.coincidence-table th:nth-child(4) { width: 13%; }
-.coincidence-table th:nth-child(5) { width: 11%; }
-.coincidence-table th:nth-child(6) { width: 12%; }
+.coincidence-table th:nth-child(1) { width: 30%; }
+.coincidence-table th:nth-child(2) { width: 16%; }
+.coincidence-table th:nth-child(3) { width: 18%; }
+.coincidence-table th:nth-child(4) { width: 16%; }
+.coincidence-table th:nth-child(5) { width: 20%; }
 
 .coincidence-table tr {
-  height: 42px;
+  min-height: 42px;
 }
 
 .coincidence-table tbody tr:hover {
@@ -1910,18 +2006,6 @@ h2 {
   border-left: 4px dashed #77736d;
 }
 
-.coincidence-table-event {
-  display: block;
-  width: 100%;
-  min-height: 34px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  padding: 0;
-}
-
 .coincidence-event-name {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr);
@@ -1929,18 +2013,15 @@ h2 {
   gap: 0.35rem;
   width: 100%;
   min-height: 34px;
-  border: 0;
-  background: transparent;
   color: var(--ink);
   text-align: left;
-  cursor: pointer;
   padding: 0;
 }
 
 .coincidence-event-name strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 .coincidence-event-name .coincidence-thumbnail,
@@ -1950,16 +2031,6 @@ h2 {
   height: 34px;
 }
 
-.coincidence-table-event strong,
-.coincidence-table-event small {
-  display: block;
-  overflow-wrap: anywhere;
-}
-
-.coincidence-table-event small {
-  margin-top: 0.25rem;
-  color: var(--muted);
-}
 
 .coincidence-track h4 {
   display: flex;
@@ -2241,6 +2312,11 @@ h2 {
   pointer-events: none;
 }
 
+.svg-lane-background--paper {
+  opacity: 1;
+  fill: var(--paper);
+}
+
 .svg-coincidence-window {
   pointer-events: none;
 }
@@ -2399,6 +2475,76 @@ h2 {
 .app-footer {
   min-height: 64px;
   border-top: 1px solid var(--line);
+}
+
+@media (max-width: 980px) {
+  .workspace-intro {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .project-field {
+    flex-basis: auto;
+    width: min(100%, 420px);
+  }
+
+  .workspace-grid,
+  .workspace-grid--editor-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace-grid .timeline-panel {
+    order: -1;
+  }
+
+  .workspace-grid .tracks-panel {
+    order: 1;
+  }
+
+  .timeline-controls {
+    grid-template-columns: repeat(5, minmax(44px, 44px));
+    justify-content: space-between;
+  }
+
+  .timeline-controls button {
+    width: 44px;
+  }
+
+  .timeline-photo-setting,
+  .timeline-coincidence-button {
+    grid-column: 1 / -1;
+  }
+
+  .timeline-controls .timeline-coincidence-button,
+  .timeline-photo-setting select {
+    width: 100%;
+  }
+
+  .timeline-controls button {
+    min-height: 44px;
+    padding: 0;
+    font-size: 0;
+  }
+
+  .timeline-controls .timeline-zoom-out::before {
+    content: '−';
+    font-size: 1rem;
+  }
+
+  .timeline-controls .timeline-reset::before {
+    content: '↺';
+    font-size: 1.05rem;
+  }
+
+  .timeline-controls .timeline-zoom-in::before {
+    content: '+';
+    font-size: 1rem;
+  }
+
+  .timeline-controls .timeline-pan-button {
+    font-size: 0.72rem;
+  }
 }
 
 @media (max-width: 760px) {
@@ -2719,16 +2865,26 @@ h2 {
   }
 
   .timeline-summary button {
-    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr) 44px;
   }
 
   .timeline-summary-header {
-    grid-template-columns: 68px minmax(0, 1fr);
+    grid-template-columns: 68px minmax(0, 1fr) 44px;
   }
 
   .timeline-summary button > span:nth-child(2),
   .timeline-summary-header span:nth-child(2) {
-    overflow-wrap: anywhere;
+    display: none;
+  }
+
+  .timeline-summary button > span:nth-child(3),
+  .timeline-summary-header span:nth-child(3) {
+    grid-column: 2;
+  }
+
+  .timeline-summary button > span:nth-child(4),
+  .timeline-summary-header span:nth-child(4) {
+    grid-column: 3;
   }
 
   .start-screen {

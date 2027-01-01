@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import showcaseData from '../data/showcases.generated.json'
 import { useI18n } from '../i18n'
 import type { ComparisonProject } from '../types/project'
@@ -20,6 +21,7 @@ export function StartScreen({
   onResumeProject,
 }: StartScreenProps) {
   const { t, language } = useI18n()
+  const [showcaseSearch, setShowcaseSearch] = useState('')
   const showcaseLabels: Record<string, { topic: string; period: string; scope: string }> = {
     'showcase-discoveries': {
       topic: language === 'pl' ? 'Odkrycia' : 'Discoveries',
@@ -50,6 +52,37 @@ export function StartScreen({
         : 'Key military and political turning points of both world wars.',
     },
   }
+
+  const normalizedSearch = showcaseSearch.trim().toLocaleLowerCase()
+  const filteredShowcases = normalizedSearch
+    ? showcases.filter((showcase) => {
+        const localizedShowcase = showcase as typeof showcase & {
+          topicPl?: string
+          topicEn?: string
+          periodPl?: string
+          periodEn?: string
+          scopePl?: string
+          scopeEn?: string
+        }
+        const searchable = [
+          localizedShowcase.topic,
+          localizedShowcase.topicPl,
+          localizedShowcase.topicEn,
+          localizedShowcase.period,
+          localizedShowcase.periodPl,
+          localizedShowcase.periodEn,
+          localizedShowcase.scope,
+          localizedShowcase.scopePl,
+          localizedShowcase.scopeEn,
+          ...localizedShowcase.project.tracks.map((track) => [
+            track.title,
+            (track as typeof track & { titlePl?: string }).titlePl,
+            (track as typeof track & { titleEn?: string }).titleEn,
+          ].join(' ')),
+        ].filter(Boolean).join(' ').toLocaleLowerCase()
+        return searchable.includes(normalizedSearch)
+      })
+    : showcases
 
   return (
     <section className="start-screen" aria-labelledby="start-heading">
@@ -115,8 +148,20 @@ export function StartScreen({
           <span>{t('statEvents')}</span>
         </div>
       </div>
+      <label className="showcase-search">
+        <span>{t('searchTimetracks')}</span>
+        <input
+          type="search"
+          value={showcaseSearch}
+          onChange={(event) => setShowcaseSearch(event.target.value)}
+          placeholder={t('searchTimetracksPlaceholder')}
+        />
+      </label>
+      {filteredShowcases.length === 0 ? (
+        <p className="showcase-empty">{t('noTimetracksFound')}</p>
+      ) : (
       <div className="showcase-grid">
-        {showcases.map((showcase, index) => {
+        {filteredShowcases.map((showcase, index) => {
           const localizedShowcase = showcase as typeof showcase & {
             topicPl?: string
             topicEn?: string
@@ -151,7 +196,7 @@ export function StartScreen({
               <button
                 type="button"
                 className="read-only-action"
-                onClick={() => index === 0 ? onOpenExample() : onOpenExample(localizedShowcase.project.id)}
+                onClick={() => onOpenExample(localizedShowcase.project.id)}
               >
                 {t('openReadOnly')}
               </button>
@@ -163,6 +208,7 @@ export function StartScreen({
           )
         })}
       </div>
+      )}
       </div>
     </section>
   )

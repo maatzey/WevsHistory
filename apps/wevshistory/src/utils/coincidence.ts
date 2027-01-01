@@ -350,6 +350,10 @@ export function findCoincidentEvents(
   }
 
   return results.sort((left, right) => {
+    const leftIsPeriod = candidateHasPeriod(left.event)
+    const rightIsPeriod = candidateHasPeriod(right.event)
+    if (leftIsPeriod !== rightIsPeriod) return leftIsPeriod ? 1 : -1
+
     const rank = { exact: 0, period: 1, proximity: 2 }
     const rankDifference = rank[left.matchType] - rank[right.matchType]
     if (rankDifference !== 0) return rankDifference
