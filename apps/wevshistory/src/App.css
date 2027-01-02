@@ -1989,6 +1989,16 @@ h2 {
   vertical-align: middle;
 }
 
+.coincidence-window,
+.coincidence-results,
+.coincidence-table,
+.coincidence-table td,
+.coincidence-event-name,
+.coincidence-event-name strong {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 .coincidence-table th {
   position: sticky;
   top: 0;
@@ -2043,6 +2053,7 @@ h2 {
   color: var(--ink);
   text-align: left;
   padding: 0;
+  cursor: text;
 }
 
 .coincidence-event-name strong {
@@ -2660,11 +2671,20 @@ h2 {
   }
 
   .coincidence-controls fieldset {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
   }
 
   .coincidence-date-mode {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .coincidence-controls fieldset label {
+    min-width: 0;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
   }
 
   .coincidence-result-list {
@@ -2672,9 +2692,49 @@ h2 {
   }
 
   .coincidence-window {
-    max-height: min(58vh, 480px);
+    height: min(72vh, 620px);
+    max-height: none;
+    grid-template-rows: auto auto auto minmax(0, 1fr);
     padding: 0.55rem;
   }
+
+  .coincidence-header h3 {
+    white-space: normal;
+    line-height: 1.15;
+  }
+
+  .coincidence-guide {
+    font-size: 0.68rem;
+  }
+
+  .coincidence-results,
+  .coincidence-table-wrap {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .coincidence-results {
+    overflow-y: auto;
+  }
+
+  .coincidence-table-wrap {
+    overflow-x: hidden;
+  }
+
+  .coincidence-table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .coincidence-table th,
+  .coincidence-table td {
+    padding-inline: 0.35rem;
+  }
+
+  .coincidence-table th:nth-child(1) { width: 42%; }
+  .coincidence-table th:nth-child(2) { width: 24%; }
+  .coincidence-table th:nth-child(3) { width: 16%; }
+  .coincidence-table th:nth-child(4) { width: 18%; }
 
   .coincidence-result {
     grid-template-columns: 40px minmax(0, 1fr);
@@ -2695,7 +2755,33 @@ h2 {
   }
 
   .coincidence-table {
-    min-width: 520px;
+    min-width: 0;
+  }
+
+  .coincidence-table th:nth-child(3),
+  .coincidence-table td:nth-child(3) {
+    display: none;
+  }
+
+  .coincidence-table th:nth-child(1) { width: 42%; }
+  .coincidence-table th:nth-child(2) { width: 24%; }
+  .coincidence-table th:nth-child(4) { width: 34%; }
+
+  .coincidence-table th {
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+  }
+
+  .coincidence-table td {
+    font-size: 0.64rem;
+  }
+
+  .coincidence-event-name strong {
+    font-size: 0.68rem;
+  }
+
+  .coincidence-results {
+    padding-right: 0;
   }
 
   .timeline-controls button {

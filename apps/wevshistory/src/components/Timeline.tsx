@@ -1411,13 +1411,20 @@ export function Timeline({
                         return (
                           <tr className={`coincidence-table-row match-${result.matchType}`} key={result.event.id}>
                             <td>
-                              <button
-                                type="button"
+                              <span
+                                role="button"
+                                tabIndex={0}
                                 className="coincidence-event-name"
                                 onClick={() => revealEvent(result.event)}
+                                onKeyDown={(keyEvent) => {
+                                  if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
+                                    keyEvent.preventDefault()
+                                    revealEvent(result.event)
+                                  }
+                                }}
                               >
                                 <strong>{result.event.description || result.event.title}</strong>
-                              </button>
+                              </span>
                             </td>
                             <td>
                               {eventDateLabel(result.event)}
