@@ -237,9 +237,9 @@ function WorkspaceApp({ initialShowcaseId }: { initialShowcaseId?: string } = {}
     setReadOnlyExample(!editable)
     setProjectPersisted(editable)
     if (!editable) {
-      const nextHash = `/app/${encodeURIComponent(showcase.project.id)}`
-      if (window.location.hash !== `#${nextHash}`) {
-        window.location.hash = nextHash
+      const nextPath = `/WevsHistory/app/${encodeURIComponent(showcase.project.id)}/`
+      if (window.location.pathname !== nextPath) {
+        window.history.replaceState({}, '', nextPath)
       }
     } else if (window.location.hash.startsWith('#/app/')) {
       window.location.hash = '/app'
@@ -628,6 +628,18 @@ type PublicRoute = '/' | '/app' | '/privacy' | '/terms' | '/license' | `/app/${s
 
 function readPublicRoute(): PublicRoute {
   const hash = window.location.hash.replace(/^#/, '')
+  if (!hash) {
+    const path = window.location.pathname
+    const directPrefix = '/WevsHistory/app/'
+    if (path.startsWith(directPrefix)) {
+      const showcaseId = path.slice(directPrefix.length).replace(/\/$/, '')
+      return showcaseId ? `/app/${encodeURIComponent(decodeURIComponent(showcaseId))}` : '/app'
+    }
+    if (path.startsWith('/app/')) {
+      const showcaseId = path.slice('/app/'.length).replace(/\/$/, '')
+      return showcaseId ? `/app/${encodeURIComponent(decodeURIComponent(showcaseId))}` : '/app'
+    }
+  }
   if (hash.startsWith('/app/')) return hash as `/app/${string}`
   if (hash === '/app') return '/app'
   if (hash === '/privacy') return '/privacy'
@@ -684,6 +696,16 @@ function App() {
           ?? (route.startsWith('/app/') ? descriptions['/app'] : descriptions['/']),
       )
     }
+
+    const analytics = (window as typeof window & {
+      goatcounter?: {
+        count: (options: { path: string; title?: string }) => void
+      }
+    }).goatcounter
+    analytics?.count({
+      path: route,
+      title: document.title,
+    })
   }, [language, route])
 
   function startExploring() {

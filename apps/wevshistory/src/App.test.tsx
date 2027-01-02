@@ -9,6 +9,7 @@ import { I18nProvider } from './i18n'
 describe('application shell', () => {
   beforeEach(() => {
     vi.restoreAllMocks()
+    window.history.replaceState({}, '', '/')
     window.location.hash = '/app'
     localStorage.setItem('wevshistory-language', 'pl')
   })
@@ -18,8 +19,16 @@ describe('application shell', () => {
     render(<App />)
 
     expect(await screen.findByText('PRZYKŁAD · TYLKO ODCZYT')).toBeInTheDocument()
-    expect(window.location.hash).toBe('#/app/showcase-poland-modern')
-    expect(screen.getByRole('heading', { name: 'Nowoczesna historia Polski 1918–dziś' })).toBeInTheDocument()
+    expect(window.location.pathname).toBe('/WevsHistory/app/showcase-poland-modern/')
+  })
+
+  it('opens a showcase directly from a generated social path', async () => {
+    window.history.replaceState({}, '', '/WevsHistory/app/year-2026/')
+    window.location.hash = ''
+    render(<App />)
+
+    expect(await screen.findByText('PRZYKŁAD · TYLKO ODCZYT')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Kalendarium 2026' })).toBeInTheDocument()
   })
 
   it('switches the interface between Polish and English', async () => {

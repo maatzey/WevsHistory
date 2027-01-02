@@ -9,6 +9,7 @@
     "dev": "vite",
     "prebuild": "npm run showcases:build",
     "build": "tsc -b && vite build",
+    "postbuild": "node scripts/generate-social-pages.cjs",
     "lint": "oxlint",
     "preview": "vite preview",
     "pretest": "npm run showcases:build",
@@ -34,6 +35,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^31.0.1",
     "oxlint": "^1.94.0",
+    "sharp": "^0.35.6",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
