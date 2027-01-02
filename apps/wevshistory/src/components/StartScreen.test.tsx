@@ -18,7 +18,7 @@ describe('StartScreen', () => {
       />,
     )
 
-    expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wiele osi, wiele perspektyw.' })).toBeInTheDocument()
     expect(screen.getByText('Wybierz Timetrack')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Odkrycia' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Muzyka i sztuka' })).toBeInTheDocument()

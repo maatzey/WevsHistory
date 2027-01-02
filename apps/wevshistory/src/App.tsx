@@ -650,8 +650,8 @@ function App() {
     document.documentElement.lang = language
     const descriptions: Record<string, string> = {
       '/': language === 'pl'
-        ? 'Porównuj różne historie na jednej wspólnej osi czasu.'
-        : 'Compare different histories on one shared timeline.',
+        ? 'Odkrywaj tematyczne linie czasu i dodawaj własne perspektywy w prostym pliku tekstowym.'
+        : 'Explore thematic timelines and add your own perspectives in a plain text file.',
       '/app': language === 'pl'
         ? 'Twórz i porównuj własne linie historii.'
         : 'Create and compare your own history timelines.',

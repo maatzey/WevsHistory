@@ -31,12 +31,12 @@ describe('application shell', () => {
     )
 
     await user.click(screen.getByRole('button', { name: 'EN' }))
-    expect(screen.getByRole('heading', { name: 'Compare histories on one shared time scale.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Many axes, many perspectives.' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Create your own history line' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'We vs History home' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'PL' }))
-    expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wiele osi, wiele perspektyw.' })).toBeInTheDocument()
   })
 
   it('closes the active project and returns to the start screen', async () => {
@@ -50,7 +50,7 @@ describe('application shell', () => {
     await user.click(screen.getByRole('button', { name: 'Dodaj nową perspektywę historii' }))
     await user.click(screen.getByRole('button', { name: 'Zamknij projekt' }))
 
-    expect(screen.getByRole('heading', { name: 'Porównuj historie na jednej wspólnej osi czasu.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Wiele osi, wiele perspektyw.' })).toBeInTheDocument()
     expect(screen.queryByText('Temporary')).not.toBeInTheDocument()
   })
 

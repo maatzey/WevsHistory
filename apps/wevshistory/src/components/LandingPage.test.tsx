@@ -15,8 +15,8 @@ describe('LandingPage', () => {
       </I18nProvider>,
     )
 
-    expect(screen.getByRole('heading', { name: 'Historia nie dzieje się w izolacji.' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Od osobnych wątków do wspólnego obrazu' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Wiele osi, wiele perspektyw.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Od własnego pliku do porównania perspektyw' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Heliocentryzm, approximate point event/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Podwójna helisa DNA, approximate point event/ })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /World Wide Web, approximate point event/ })).toBeInTheDocument()
@@ -36,6 +36,6 @@ describe('LandingPage', () => {
     await user.click(screen.getAllByRole('button', { name: 'Rozpocznij eksplorację' })[0])
     expect(onStart).toHaveBeenCalled()
     await user.click(screen.getByRole('button', { name: 'EN' }))
-    expect(screen.getByRole('heading', { name: 'History doesn’t happen in isolation.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'Many axes, many perspectives.' })).toBeInTheDocument()
   })
 })
